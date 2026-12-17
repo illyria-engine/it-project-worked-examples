@@ -1,0 +1,18 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-05,Risk,Clients refuse to pay for the upgrade and the sites stay on an unsupported version,Account manager,4,4,16,Open,2027-02-05,"One letter per client with the date, the work, the price and the risk of doing nothing; a signed refusal kept on file"
+R-01,Risk,"A plugin, theme or package the site depends on has no release that runs on the new version",Lead developer,4,4,16,Open,2027-02-12,Run a compatibility scan per site; list every blocker with its maker's answer; replace or fork what has no maintainer
+R-02,Risk,"A site passes the scan but breaks on a page nobody tested: the payment page, a form, a scheduled job",QA lead,4,4,16,Open,2027-03-05,"A short test script per site, written with the client: the five things that must work, run before and after the switch"
+R-08,Risk,Work runs late into the autumn and the last sites are rushed in December,Delivery manager,3,5,15,Open,2027-04-02,All switches planned to end by September 2027; progress counted per site every two weeks
+R-07,Risk,The upgrade window collides with a client's busy season,Delivery manager,3,4,12,Open,2027-02-12,Each client's busy months asked for and put in the plan; shops switched outside November and December
+R-04,Risk,A shared host does not offer the target version before the end of 2027,Hosting lead,3,4,12,Open,2027-02-19,Ask each host for its date in writing; plan a move to another host for sites where the answer is late or vague
+R-03,Risk,Deprecation notices fill the error log and hide the real errors after the switch,Lead developer,4,3,12,Open,2027-03-05,"Fix the notices on staging first; alert on new error types, not on log volume"
+R-06,Risk,Old custom code written for PHP 7 hides behaviour that changed since,Lead developer,3,4,12,Open,2027-03-12,Static analysis on every custom module; the oldest five sites get a code review before any switch
+R-09,Risk,A rollback is needed and the old version is no longer offered on the server,Hosting lead,2,4,8,Monitoring,2027-03-19,Keep 8.3 installed beside the new version until each site has run a month without trouble
+A-02,Assumption,The maintenance contracts cover a runtime upgrade as routine work,Account manager,,,,Open,2027-01-22,"Read each contract; where it does not, the upgrade is quoted as a change"
+A-01,Assumption,The content system and the framework both support PHP 8.5 in a release we can move to,Lead developer,,,,Open,2027-01-29,Check each project's own support table; fall back to 8.4 for any site where they do not
+A-03,Assumption,Staging copies of every site exist and can be refreshed from live,Hosting lead,,,,Open,2027-01-29,Prove on ten sites; build a staging copy for any site without one
+I-01,Issue,Nobody has a list of which site runs which PHP version on which host,Hosting lead,5,4,20,Open,2027-01-15,Inventory from the hosts' panels and a version check on each site; one sheet owned by hosting
+I-02,Issue,"Six sites use a premium plugin whose licence has lapsed, so no update can be downloaded",Account manager,5,3,15,Open,2027-01-29,Ask each client to renew or approve a replacement
+D-02,Dependency,Each shared host enables the target version on our plans,Hosting lead,,,,Open,2027-02-19,Written requests sent; replies tracked in the inventory
+D-03,Dependency,Clients approve their upgrade window and the quote,Account manager,,,,Open,2027-02-26,Letters out in January; a reminder at two weeks
+D-01,Dependency,Plugin and package makers release versions that run on the target version,Lead developer,,,,Monitoring,2027-03-26,Blockers listed with each maker's stated date; checked every month

@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,"The scope is larger than anyone thought: sites, portals and documents nobody owns",Web manager,5,4,20,Open,2027-01-15,"Crawl every public domain the city uses; list each site, app and document store with an owning department"
+R-02,Risk,Supplier-run portals for permits and payments are not accessible and the contract says nothing,Procurement lead,4,5,20,Open,2027-01-29,Ask each supplier for a conformance report and a fix date; add accessibility terms at every renewal
+R-03,Risk,Thousands of PDF files cannot be fixed one by one before the date,Records manager,5,4,20,Open,2027-02-05,Sort by use and age; convert the most used to web pages; archive or retire what nobody opens
+R-08,Risk,Departments treat it as the web team's job and do not fix their own content,Project sponsor,4,4,16,Open,2027-01-22,A named owner per department with a monthly count of open issues reported to the sponsor
+R-04,Risk,Automated scanners report a pass while keyboard and screen reader use still fails,Accessibility lead,4,4,16,Open,2027-02-12,"Manual tests of the main tasks with a keyboard and a screen reader, by people trained to do them"
+R-10,Risk,Effort and cost of the work are estimated before the audit is done,Project manager,3,4,12,Open,2027-02-12,Budget the audit first; re-estimate the fixes from its findings
+R-06,Risk,The mobile app needs a rebuild the budget does not cover,Application owner,3,4,12,Open,2027-02-19,"Test the app's main tasks first; decide between fixing, rebuilding or retiring it with the council"
+R-07,Risk,Video and recorded meetings have no captions,Communications lead,4,3,12,Open,2027-02-26,Captions on every new recording; a plan and a budget for the archive
+R-05,Risk,Fixes are undone by the next content edit,Web manager,4,3,12,Open,2027-03-05,Training for every editor; accessibility checks in the content system before publishing
+R-09,Risk,"Third-party widgets (maps, forms, chat) fail tests and cannot be changed by us",Web manager,3,3,9,Monitoring,2027-03-12,List each widget; ask its maker; replace or offer the same service another accessible way
+A-01,Assumption,"The city serves more than 50,000 people, so the earlier compliance date applies",Legal counsel,,,,Open,2027-01-15,Counsel to confirm which date applies and what the rule covers
+A-03,Assumption,Archived documents that meet the rule's conditions can stay as they are,Legal counsel,,,,Open,2027-01-29,Counsel to list the conditions; records manager to tag the archive to match
+A-02,Assumption,The content system can be configured to block publishing pages that fail basic checks,Web manager,,,,Open,2027-02-05,Prove on one department site
+I-01,Issue,No one owns forty of the department sites' pages and files,Web manager,5,4,20,Open,2027-01-22,Pages without an owner by the date given are unpublished
+I-02,Issue,The payments supplier's last test report is three years old,Procurement lead,5,4,20,Open,2027-01-29,A current report requested; an independent test if none arrives
+D-01,Dependency,An audit firm or trained testers available before the fixes start,Accessibility lead,,,,Open,2027-01-22,Quotes requested from three firms
+D-02,Dependency,The content system upgrade that adds the publishing checks,Web manager,,,,Open,2027-02-26,Upgrade planned with the hosting supplier
+D-03,Dependency,Council approves the budget for fixes after the audit,Project sponsor,,,,Open,2027-03-05,Paper to council with the audit's numbers

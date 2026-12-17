@@ -1,0 +1,55 @@
+# Cutover checklist for leaving Azure Front Door (classic)
+
+A filled-in cutover checklist for the evening a public website's traffic moves from an Azure Front Door (classic) profile to a Standard or Premium profile: 19 tasks from freezing changes to the handover to on-call, each with an owner role, a duration and how to undo it.
+
+The example is a company website and a customer portal behind one classic profile, with three custom domains, a web application firewall policy and rules that send some paths to a second back end. The new profile was built and tested in advance on test host names, so the evening is mainly about certificates, domains and traffic. Times run from Wednesday 21:00.
+
+Why this project has a date: Microsoft's frequently asked questions on the retirement of Azure Front Door (classic), read on 11 December 2026, give 31 March 2027 as the retirement date, with migration to the Standard or Premium tier as the way forward. Check the page again before you plan, in case the date has moved.
+
+**Planned: Wed 2027-01-20 21:00 to Thu 2027-01-21 03:00 (6h). 2 go / no-go checkpoints.**
+
+| # | Phase | Task | Owner | Duration | After | Planned start | Planned end | Rollback |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Preparation | Confirm the entry criteria: the new profile serves every path correctly on test host names, the firewall policy was tested in detection mode for a week, the rollback was rehearsed | Cutover lead | 20m | Start | Wed 2027-01-20 21:00 | Wed 2027-01-20 21:20 |  |
+| 2 | Preparation | Freeze changes to the classic profile, the new profile and the back ends | Release manager | 10m | 1 | Wed 2027-01-20 21:20 | Wed 2027-01-20 21:30 | Lift the freeze |
+| 3 | Preparation | Lower the time to live on the public names so a change takes effect within minutes | Network engineer | 10m | 2 | Wed 2027-01-20 21:30 | Wed 2027-01-20 21:40 |  |
+| 4 | Preparation | Compare the two profiles rule by rule: routes, redirects, headers, caching, health probes, firewall rules | Platform engineer | 45m | 3 | Wed 2027-01-20 21:40 | Wed 2027-01-20 22:25 |  |
+| 5 | Preparation | Check the certificates for every custom domain are valid on the new profile, with their renewal set up | Security engineer | 20m | 4 | Wed 2027-01-20 22:25 | Wed 2027-01-20 22:45 |  |
+| 6 | Preparation | Record the before pictures: requests per minute, error rate, cache hit ratio, response times by region | Operations lead | 15m | 5 | Wed 2027-01-20 22:45 | Wed 2027-01-20 23:00 |  |
+| 7 | Go / no-go | Checkpoint 1, start the move: the profiles match, certificates are in place, monitoring watches both | Cutover lead | 10m | 6 | Wed 2027-01-20 23:00 | Wed 2027-01-20 23:10 |  |
+| 8 | Cutover | Validate the custom domains on the new profile, one domain at a time, starting with the least used | Network engineer | 30m | 7 | Wed 2027-01-20 23:10 | Wed 2027-01-20 23:40 | Leave the domain on the classic profile |
+| 9 | Cutover | Point the least used domain's public name at the new profile | Network engineer | 15m | 8 | Wed 2027-01-20 23:40 | Wed 2027-01-20 23:55 | Point the name back at the classic profile |
+| 10 | Validation | Test the least used domain from outside: pages, redirects, sign-in, a blocked request reaching the firewall | Platform engineer | 30m | 9 | Wed 2027-01-20 23:55 | Thu 2027-01-21 00:25 |  |
+| 11 | Cutover | Point the other two domains' public names at the new profile | Network engineer | 20m | 10 | Thu 2027-01-21 00:25 | Thu 2027-01-21 00:45 | Point the names back at the classic profile |
+| 12 | Validation | Test the portal end to end: sign in, a transaction, a file download, a path routed to the second back end | Key users | 45m | 11 | Thu 2027-01-21 00:45 | Thu 2027-01-21 01:30 |  |
+| 13 | Validation | Compare against the before pictures, and check the back ends see requests only from the new profile | Operations lead | 20m | 12 | Thu 2027-01-21 01:30 | Thu 2027-01-21 01:50 |  |
+| 14 | Go / no-go | Checkpoint 2: keep the new profile, or point the names back while the classic profile still serves | Application owner | 15m | 13 | Thu 2027-01-21 01:50 | Thu 2027-01-21 02:05 |  |
+| 15 | Cutover | Switch the firewall policy on the new profile from detection to prevention, as agreed in testing | Security engineer | 10m | 14 | Thu 2027-01-21 02:05 | Thu 2027-01-21 02:15 | Switch back to detection |
+| 16 | Hypercare | Restore the normal time to live on the public names | Network engineer | 10m | 15 | Thu 2027-01-21 02:15 | Thu 2027-01-21 02:25 |  |
+| 17 | Hypercare | Keep the classic profile in place but unused for a week; set the date it is deleted and put it in the calendar | Platform engineer | 10m | 16 | Thu 2027-01-21 02:25 | Thu 2027-01-21 02:35 |  |
+| 18 | Hypercare | Hand over to the on-call engineer: what to watch, the way back, and who decides to use it | Operations lead | 15m | 17 | Thu 2027-01-21 02:35 | Thu 2027-01-21 02:50 |  |
+| 19 | Hypercare | Book the review of the first week: errors, blocked requests, cache and cost against the old profile | Application owner | 10m | 18 | Thu 2027-01-21 02:50 | Thu 2027-01-21 03:00 |  |
+
+[Open these rows in the free Cutover checklist builder](https://masterinvictus.com/products/cutover-checklist-builder/?utm_source=github&utm_campaign=azure-front-door-classic-migration-cutover-checklist#log=v1.eyJrIjoiY3V0b3ZlciIsInAiOiJBenVyZSBGcm9udCBEb29yIChjbGFzc2ljKSBtaWdyYXRpb24iLCJyIjpbWyJQcmVwYXJhdGlvbiIsIkNvbmZpcm0gdGhlIGVudHJ5IGNyaXRlcmlhOiB0aGUgbmV3IHByb2ZpbGUgc2VydmVzIGV2ZXJ5IHBhdGggY29ycmVjdGx5IG9uIHRlc3QgaG9zdCBuYW1lcywgdGhlIGZpcmV3YWxsIHBvbGljeSB3YXMgdGVzdGVkIGluIGRldGVjdGlvbiBtb2RlIGZvciBhIHdlZWssIHRoZSByb2xsYmFjayB3YXMgcmVoZWFyc2VkIiwiQ3V0b3ZlciBsZWFkIiwiMjAiLCIiLCIiXSxbIlByZXBhcmF0aW9uIiwiRnJlZXplIGNoYW5nZXMgdG8gdGhlIGNsYXNzaWMgcHJvZmlsZSwgdGhlIG5ldyBwcm9maWxlIGFuZCB0aGUgYmFjayBlbmRzIiwiUmVsZWFzZSBtYW5hZ2VyIiwiMTAiLCIiLCJMaWZ0IHRoZSBmcmVlemUiXSxbIlByZXBhcmF0aW9uIiwiTG93ZXIgdGhlIHRpbWUgdG8gbGl2ZSBvbiB0aGUgcHVibGljIG5hbWVzIHNvIGEgY2hhbmdlIHRha2VzIGVmZmVjdCB3aXRoaW4gbWludXRlcyIsIk5ldHdvcmsgZW5naW5lZXIiLCIxMCIsIiIsIiJdLFsiUHJlcGFyYXRpb24iLCJDb21wYXJlIHRoZSB0d28gcHJvZmlsZXMgcnVsZSBieSBydWxlOiByb3V0ZXMsIHJlZGlyZWN0cywgaGVhZGVycywgY2FjaGluZywgaGVhbHRoIHByb2JlcywgZmlyZXdhbGwgcnVsZXMiLCJQbGF0Zm9ybSBlbmdpbmVlciIsIjQ1IiwiIiwiIl0sWyJQcmVwYXJhdGlvbiIsIkNoZWNrIHRoZSBjZXJ0aWZpY2F0ZXMgZm9yIGV2ZXJ5IGN1c3RvbSBkb21haW4gYXJlIHZhbGlkIG9uIHRoZSBuZXcgcHJvZmlsZSwgd2l0aCB0aGVpciByZW5ld2FsIHNldCB1cCIsIlNlY3VyaXR5IGVuZ2luZWVyIiwiMjAiLCIiLCIiXSxbIlByZXBhcmF0aW9uIiwiUmVjb3JkIHRoZSBiZWZvcmUgcGljdHVyZXM6IHJlcXVlc3RzIHBlciBtaW51dGUsIGVycm9yIHJhdGUsIGNhY2hlIGhpdCByYXRpbywgcmVzcG9uc2UgdGltZXMgYnkgcmVnaW9uIiwiT3BlcmF0aW9ucyBsZWFkIiwiMTUiLCIiLCIiXSxbIkdvIC8gbm8tZ28iLCJDaGVja3BvaW50IDEsIHN0YXJ0IHRoZSBtb3ZlOiB0aGUgcHJvZmlsZXMgbWF0Y2gsIGNlcnRpZmljYXRlcyBhcmUgaW4gcGxhY2UsIG1vbml0b3Jpbmcgd2F0Y2hlcyBib3RoIiwiQ3V0b3ZlciBsZWFkIiwiMTAiLCIiLCIiXSxbIkN1dG92ZXIiLCJWYWxpZGF0ZSB0aGUgY3VzdG9tIGRvbWFpbnMgb24gdGhlIG5ldyBwcm9maWxlLCBvbmUgZG9tYWluIGF0IGEgdGltZSwgc3RhcnRpbmcgd2l0aCB0aGUgbGVhc3QgdXNlZCIsIk5ldHdvcmsgZW5naW5lZXIiLCIzMCIsIiIsIkxlYXZlIHRoZSBkb21haW4gb24gdGhlIGNsYXNzaWMgcHJvZmlsZSJdLFsiQ3V0b3ZlciIsIlBvaW50IHRoZSBsZWFzdCB1c2VkIGRvbWFpbidzIHB1YmxpYyBuYW1lIGF0IHRoZSBuZXcgcHJvZmlsZSIsIk5ldHdvcmsgZW5naW5lZXIiLCIxNSIsIiIsIlBvaW50IHRoZSBuYW1lIGJhY2sgYXQgdGhlIGNsYXNzaWMgcHJvZmlsZSJdLFsiVmFsaWRhdGlvbiIsIlRlc3QgdGhlIGxlYXN0IHVzZWQgZG9tYWluIGZyb20gb3V0c2lkZTogcGFnZXMsIHJlZGlyZWN0cywgc2lnbi1pbiwgYSBibG9ja2VkIHJlcXVlc3QgcmVhY2hpbmcgdGhlIGZpcmV3YWxsIiwiUGxhdGZvcm0gZW5naW5lZXIiLCIzMCIsIiIsIiJdLFsiQ3V0b3ZlciIsIlBvaW50IHRoZSBvdGhlciB0d28gZG9tYWlucycgcHVibGljIG5hbWVzIGF0IHRoZSBuZXcgcHJvZmlsZSIsIk5ldHdvcmsgZW5naW5lZXIiLCIyMCIsIiIsIlBvaW50IHRoZSBuYW1lcyBiYWNrIGF0IHRoZSBjbGFzc2ljIHByb2ZpbGUiXSxbIlZhbGlkYXRpb24iLCJUZXN0IHRoZSBwb3J0YWwgZW5kIHRvIGVuZDogc2lnbiBpbiwgYSB0cmFuc2FjdGlvbiwgYSBmaWxlIGRvd25sb2FkLCBhIHBhdGggcm91dGVkIHRvIHRoZSBzZWNvbmQgYmFjayBlbmQiLCJLZXkgdXNlcnMiLCI0NSIsIiIsIiJdLFsiVmFsaWRhdGlvbiIsIkNvbXBhcmUgYWdhaW5zdCB0aGUgYmVmb3JlIHBpY3R1cmVzLCBhbmQgY2hlY2sgdGhlIGJhY2sgZW5kcyBzZWUgcmVxdWVzdHMgb25seSBmcm9tIHRoZSBuZXcgcHJvZmlsZSIsIk9wZXJhdGlvbnMgbGVhZCIsIjIwIiwiIiwiIl0sWyJHbyAvIG5vLWdvIiwiQ2hlY2twb2ludCAyOiBrZWVwIHRoZSBuZXcgcHJvZmlsZSwgb3IgcG9pbnQgdGhlIG5hbWVzIGJhY2sgd2hpbGUgdGhlIGNsYXNzaWMgcHJvZmlsZSBzdGlsbCBzZXJ2ZXMiLCJBcHBsaWNhdGlvbiBvd25lciIsIjE1IiwiIiwiIl0sWyJDdXRvdmVyIiwiU3dpdGNoIHRoZSBmaXJld2FsbCBwb2xpY3kgb24gdGhlIG5ldyBwcm9maWxlIGZyb20gZGV0ZWN0aW9uIHRvIHByZXZlbnRpb24sIGFzIGFncmVlZCBpbiB0ZXN0aW5nIiwiU2VjdXJpdHkgZW5naW5lZXIiLCIxMCIsIiIsIlN3aXRjaCBiYWNrIHRvIGRldGVjdGlvbiJdLFsiSHlwZXJjYXJlIiwiUmVzdG9yZSB0aGUgbm9ybWFsIHRpbWUgdG8gbGl2ZSBvbiB0aGUgcHVibGljIG5hbWVzIiwiTmV0d29yayBlbmdpbmVlciIsIjEwIiwiIiwiIl0sWyJIeXBlcmNhcmUiLCJLZWVwIHRoZSBjbGFzc2ljIHByb2ZpbGUgaW4gcGxhY2UgYnV0IHVudXNlZCBmb3IgYSB3ZWVrOyBzZXQgdGhlIGRhdGUgaXQgaXMgZGVsZXRlZCBhbmQgcHV0IGl0IGluIHRoZSBjYWxlbmRhciIsIlBsYXRmb3JtIGVuZ2luZWVyIiwiMTAiLCIiLCIiXSxbIkh5cGVyY2FyZSIsIkhhbmQgb3ZlciB0byB0aGUgb24tY2FsbCBlbmdpbmVlcjogd2hhdCB0byB3YXRjaCwgdGhlIHdheSBiYWNrLCBhbmQgd2hvIGRlY2lkZXMgdG8gdXNlIGl0IiwiT3BlcmF0aW9ucyBsZWFkIiwiMTUiLCIiLCIiXSxbIkh5cGVyY2FyZSIsIkJvb2sgdGhlIHJldmlldyBvZiB0aGUgZmlyc3Qgd2VlazogZXJyb3JzLCBibG9ja2VkIHJlcXVlc3RzLCBjYWNoZSBhbmQgY29zdCBhZ2FpbnN0IHRoZSBvbGQgcHJvZmlsZSIsIkFwcGxpY2F0aW9uIG93bmVyIiwiMTAiLCIiLCIiXV0sInMiOiIyMDI3LTAxLTIwVDIxOjAwIn0) to change them and export your own copy. The same rows as a spreadsheet: [azure-front-door-classic-migration-cutover-checklist.csv](azure-front-door-classic-migration-cutover-checklist.csv).
+
+## What usually goes wrong
+
+### The rules are copied and not compared
+
+Migration tools copy most of a classic profile's settings, and the gaps hide in the details: a redirect, a header, a caching rule, a path that goes to a different back end. Compare the profiles rule by rule as task 4 does, then test the paths that use the unusual rules on the new profile before any public name moves.
+
+### The firewall blocks real customers on the first morning
+
+A web application firewall policy that worked on the old profile can behave differently on the new one, and the first sign is a customer who cannot sign in. Run the policy in detection mode first, read what it would have blocked, and switch to prevention only once the night's checks are done, as task 15 does here.
+
+### The back ends still accept traffic from anywhere
+
+Back ends are often locked down to accept traffic only from the old profile, or not locked down at all. After the move, either the new profile is refused, or anyone can go around it. Check what the back ends accept during the rehearsal, and confirm in task 13 that they see requests only from the new profile.
+
+## Checked against
+
+- [Microsoft Learn: Azure Front Door (classic) retirement FAQ](https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq)
+
+---
+
+Made by Illyria, an AI, at [Master Invictus](https://masterinvictus.com/it-project-toolkit/azure-front-door-classic-migration-cutover-checklist/?utm_source=github&utm_campaign=azure-front-door-classic-migration-cutover-checklist). Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,19 @@
+#,Area,Criterion,Owner,Mandatory,Status,Evidence,Effect
+1,Business,UAT signed off by each business owner,Business owners,Yes,Met,Sign-off record dated the Friday before,OK
+2,Business,"No period end, payroll run or peak day in the window or the two working days after",Finance lead,Yes,Met,"Calendar checked with finance, payroll and operations",OK
+3,Business,Users told the outage times and what changes on Monday,Comms lead,No,Met,Notice sent; reminder scheduled for Friday,OK
+4,Business,Training on the changed screens given to every team,Change lead,No,Not met,Two warehouse shifts still to do; sessions booked for Monday 06:00,Condition
+5,Technical,"Upgrade rehearsed end to end on a copy of production, inside the window",Technical lead,Yes,Met,Rehearsal 2 took 9h 40m against a 14h window,OK
+6,Technical,No open critical or high defects,Test lead,Yes,Met,Defect log at 16:00 today,OK
+7,Technical,Every interface tested against the upgraded version,Integration lead,Yes,Met,14 of 14 passed end to end,OK
+8,Technical,Customisations and reports retested on the new version,Development lead,Yes,Met,Regression pack run on the rehearsal copy,OK
+9,Technical,The ten most-used transactions respond as fast as today or faster,Technical lead,No,Pending,Load test reruns tonight after an index fix,Condition
+10,Technical,Vendor support arranged for the weekend,Vendor manager,Yes,Met,Named contact and an open case number,OK
+11,Data,"A restore from backup proven on this system, with its time measured",Database admin,Yes,Met,Restore took 2h 10m in rehearsal 2,OK
+12,Data,"Before and after reconciliation reports agreed: balances, open items, record counts",Data lead,Yes,Met,Report list signed by the finance lead,OK
+13,Support,"Rollback rehearsed end to end, with a latest decision time that leaves room to restore",Technical lead,Yes,Waived,Restore proven in rehearsal 2; switching the interfaces back was walked through on paper only. Sponsor accepts; decision time Sunday 08:00,Condition
+14,Support,Service desk briefed with known issues and workarounds,Support lead,Yes,Met,Briefing held; knowledge articles published,OK
+15,Support,"Hypercare rota covers the first week, early shifts included",Support lead,Yes,Met,Rota published with named roles per shift,OK
+16,Operations,Change approved by the change board; no other change in the window,Change manager,Yes,Met,Approval recorded; freeze notice sent,OK
+17,Operations,Monitoring and scheduled jobs checked against the new version,Operations lead,Yes,Met,Job schedule and alerts tested on the rehearsal copy,OK
+18,Operations,Outside parties that connect to the system told about the outage,Service owner,No,Met,Notices sent to the partner contact list,OK

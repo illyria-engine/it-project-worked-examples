@@ -1,0 +1,13 @@
+Workstream,RAG,Trend,Done this week,Next week,Ask,Check
+Interfaces,Red,Worsening,The payment interface failed its end-to-end test: the bank rejected the file format,Retest as soon as the bank gives a test slot,"Sponsor calls the bank this week: without a test slot before the 12th, week-one payments are made by hand",OK
+Data migration,Amber,Improving,Trial load 3 loaded 99.2% of records; the 410 failures trace to two address rules,Fix the two rules; final rehearsal load on the 13th,Business owners approve by the 12th the list of records to fix by hand,OK
+Cutover plan,Amber,Steady,Rehearsal 1 ran three hours over the window; the two longest steps are known,Rehearsal 2 with the loads run side by side,"Decide by Wednesday: a four-hour longer outage, or history loaded after go-live",OK
+Reporting,Amber,Improving,14 of the 18 day-one reports rebuilt and checked against the old system,The last four reports; sign-off by the report owners,Finance confirms by the 10th whether two of the four can wait until after go-live,OK
+Support readiness,Amber,Steady,Hypercare rota drafted; the service desk has no access to the new system yet,Access and knowledge articles for the desk,,Amber with no ask
+Testing,Green,Improving,UAT cycle 2 closed at 97% passed with no open critical or high defect; sign-off received,Regression test of the last three fixes,,OK
+Infrastructure,Green,Steady,Production environment built and handed over; backup and restore proven,Set monitoring thresholds; change freeze from the 15th,,OK
+Security and access,Green,Steady,Roles assigned to 92% of users; access review signed by audit,Assign the remaining users; test sign-in with each site,,OK
+Training,Green,Worsening,60% of users trained; two site sessions cancelled for lack of rooms,Rebook both sites; publish the quick guides,,Green but worsening
+Business readiness,Green,Steady,Each department named its go-live contact; manual fallback steps written for orders and payments,Walk through the first-day plan with each department,,OK
+Decommissioning,Green,Steady,Retention period for the old system agreed with finance and audit,Plan read-only access from go-live,,OK
+Go-live decision,Green,Steady,Go / no-go criteria agreed at the steering group; 11 of 18 met today,Checkpoint on the 12th; decision meeting on the 18th,Steering members hold the 18th at 16:00 for the decision,OK

@@ -1,0 +1,23 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the last rehearsal on a production copy fitted the window, pre-checks clean, custom code fixes ready to import",Cutover lead,30m,Start,Fri 2027-06-04 18:00,Fri 2027-06-04 18:30,
+2,Preparation,"Finish open work: nothing parked, no unposted updates, queues empty",Finance lead,1h 30m,1,Fri 2027-06-04 18:30,Fri 2027-06-04 20:00,
+3,Preparation,Lock business users and stop the scheduled jobs,Basis lead,30m,2,Fri 2027-06-04 20:00,Fri 2027-06-04 20:30,Unlock the users and release the jobs
+4,Preparation,Stop the interfaces; partner systems queue their messages,Integration lead,30m,3,Fri 2027-06-04 20:30,Fri 2027-06-04 21:00,Restart the interfaces
+5,Preparation,"Run the before pictures: trial balance, open items, stock value, asset values, document counts",Finance lead,1h,4,Fri 2027-06-04 21:00,Fri 2027-06-04 22:00,
+6,Preparation,Take a full backup and confirm it can be restored,Database admin,2h,4,Fri 2027-06-04 21:00,Fri 2027-06-04 23:00,This is the restore point for the whole conversion
+7,Go / no-go,"Checkpoint 1, start the downtime: before pictures saved, backup confirmed",Cutover lead,15m,6,Fri 2027-06-04 23:00,Fri 2027-06-04 23:15,
+8,Cutover,"Run the conversion tool's downtime phase: software update, database move if there is one, data conversion",Basis lead,16h,7,Fri 2027-06-04 23:15,Sat 2027-06-05 15:15,Restore the backup from task 6
+9,Cutover,Run the technical post-steps and the tool's follow-up activities,Basis lead,2h,8,Sat 2027-06-05 15:15,Sat 2027-06-05 17:15,
+10,Cutover,Check the finance data conversion and clear its error log,Finance lead,2h,9,Sat 2027-06-05 17:15,Sat 2027-06-05 19:15,
+11,Cutover,Import the custom code fixes and configuration transports in the rehearsed order,Development lead,1h 30m,9,Sat 2027-06-05 17:15,Sat 2027-06-05 18:45,
+12,Cutover,"Activate roles, the new launchpad apps and output forms",Security lead,1h 30m,11,Sat 2027-06-05 18:45,Sat 2027-06-05 20:15,
+13,Validation,Run the after pictures and reconcile them to the before pictures,Finance lead,2h,10,Sat 2027-06-05 19:15,Sat 2027-06-05 21:15,
+14,Validation,"Technical checks: jobs, queues, printing, the system log, response of the most-used transactions",Basis lead,1h,12,Sat 2027-06-05 20:15,Sat 2027-06-05 21:15,
+15,Validation,"Business smoke test by process: order to cash, procure to pay, record to report, plan to produce",Key users,3h,13,Sat 2027-06-05 21:15,Sun 2027-06-06 00:15,
+16,Validation,Test each interface with one real message in and one out,Integration lead,1h 30m,14,Sat 2027-06-05 21:15,Sat 2027-06-05 22:45,
+17,Go / no-go,"Checkpoint 2: release to the business, or restore. Once users post, a restore loses their work",Sponsor,30m,15,Sun 2027-06-06 00:15,Sun 2027-06-06 00:45,
+18,Cutover,Restart the interfaces and release the held messages in order,Integration lead,1h,17,Sun 2027-06-06 00:45,Sun 2027-06-06 01:45,Stop the interfaces again and hold the messages
+19,Cutover,Release the scheduled jobs in the planned order,Basis lead,30m,18,Sun 2027-06-06 01:45,Sun 2027-06-06 02:15,
+20,Cutover,Unlock the users,Basis lead,15m,19,Sun 2027-06-06 02:15,Sun 2027-06-06 02:30,
+21,Hypercare,Open the bridge and the issue log; key users on the floor from Monday,Cutover lead,30m,20,Sun 2027-06-06 02:30,Sun 2027-06-06 03:00,
+22,Hypercare,Put the first month-end close on the new system in the hypercare plan as an event of its own,Finance lead,15m,21,Sun 2027-06-06 03:00,Sun 2027-06-06 03:15,

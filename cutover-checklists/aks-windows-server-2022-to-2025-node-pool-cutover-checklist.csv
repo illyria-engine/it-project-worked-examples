@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the cluster is on a Kubernetes version that supports Windows Server 2025, the four images built on the 2025 base passed their tests, the move was rehearsed in the test cluster",Cutover lead,15m,Start,Tue 2027-09-14 19:00,Tue 2027-09-14 19:15,
+2,Preparation,Freeze changes: no deployment of the four Windows services and no change to the cluster until the window closes,Release manager,10m,1,Tue 2027-09-14 19:15,Tue 2027-09-14 19:25,
+3,Preparation,"Record the before pictures: pods and nodes of each Windows service, requests a minute, error rate and response times, and the batch queue lengths",Platform engineer,20m,2,Tue 2027-09-14 19:25,Tue 2027-09-14 19:45,
+4,Preparation,"Add the Windows Server 2025 node pool with six nodes, a taint so nothing lands on it yet, and the same network and identity settings as the old pool",Platform engineer,40m,3,Tue 2027-09-14 19:45,Tue 2027-09-14 20:25,Delete the new node pool
+5,Preparation,"Check the new nodes are ready, report the right Windows version, and can pull the 2025 images from the registry",Platform engineer,15m,4,Tue 2027-09-14 20:25,Tue 2027-09-14 20:40,
+6,Go / no-go,"Checkpoint 1: the new pool ready, the old pool healthy, the rollback steps read through, the application owners present",Cutover lead,10m,5,Tue 2027-09-14 20:40,Tue 2027-09-14 20:50,
+7,Cutover,"Move the document generator: deploy its 2025 image with a node selector and toleration for the new pool, and wait for its pods to be ready",Platform engineer,20m,6,Tue 2027-09-14 20:50,Tue 2027-09-14 21:10,Deploy its 2022 image with the old node selector again
+8,Validation,Generate a test policy document of each type and compare it with the same document made before the window,Key users,20m,7,Tue 2027-09-14 21:10,Tue 2027-09-14 21:30,
+9,Go / no-go,"Checkpoint 2: move the other three services, or send the document generator back to the old pool and stop. The old pool still runs the rest either way",Cutover lead,10m,8,Tue 2027-09-14 21:30,Tue 2027-09-14 21:40,
+10,Cutover,"Move the policy administration API the same way, one replica at a time, so it keeps serving throughout",Platform engineer,25m,9,Tue 2027-09-14 21:40,Tue 2027-09-14 22:05,Deploy its 2022 image with the old node selector again
+11,Cutover,"Stop the two batch workers on the old pool after their current jobs, then move them the same way",Platform engineer,30m,10,Tue 2027-09-14 22:05,Tue 2027-09-14 22:35,Deploy their 2022 images with the old node selector again
+12,Validation,"Run the test script: a quote and a policy change through the API, a document, a small batch run through both workers",Key users,30m,11,Tue 2027-09-14 22:35,Tue 2027-09-14 23:05,
+13,Validation,"Check that logs, metrics and alerts arrive from the new nodes and that no Windows pod is still on the old pool",Platform engineer,15m,12,Tue 2027-09-14 23:05,Tue 2027-09-14 23:20,
+14,Cutover,"Remove the taint from the new pool, then cordon the old pool so nothing new is scheduled on it",Platform engineer,10m,13,Tue 2027-09-14 23:20,Tue 2027-09-14 23:30,Uncordon the old pool
+15,Hypercare,Lift the change freeze and tell the service desk and the application owners what changed,Release manager,10m,14,Tue 2027-09-14 23:30,Tue 2027-09-14 23:40,
+16,Hypercare,"Watch errors, response times and the overnight batch run on the new pool",Application owner,4h,15,Tue 2027-09-14 23:40,Wed 2027-09-15 03:40,
+17,Hypercare,Change the deployment templates so the Windows services always build on the 2025 base image and select the new pool,Platform engineer,20m,16,Wed 2027-09-15 03:40,Wed 2027-09-15 04:00,
+18,Hypercare,"Set a date, after a week without a rollback, to delete the Windows Server 2022 node pool",Cutover lead,10m,17,Wed 2027-09-15 04:00,Wed 2027-09-15 04:10,
+19,Hypercare,"Add the Kubernetes 1.37 upgrade to the plan, now that no Windows Server 2022 node is left to block it",Platform engineer,10m,18,Wed 2027-09-15 04:10,Wed 2027-09-15 04:20,
+20,Hypercare,Hand over to on call with the rollback steps and close the window,Cutover lead,10m,19,Wed 2027-09-15 04:20,Wed 2027-09-15 04:30,

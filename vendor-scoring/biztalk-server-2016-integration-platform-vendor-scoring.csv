@@ -1,0 +1,19 @@
+#,Requirement,Priority,Weight,Option A,Option B,Option C
+1,"Every live interface is listed with an owner, a volume and a target before anything is scored",Must,5,5,4,4
+2,The mainframe order system stays reachable on a supported route after Host Integration Server 2016 ends,Must,5,5,3,0
+3,"Messages keep their order, are not lost and are not delivered twice when a step fails and restarts",Must,5,5,4,4
+4,"EDI X12 and EDIFACT for the trading partners, without custom code",Must,5,5,4,3
+5,"Supported on the day we go live, with a published end date we can plan against",Must,5,4,5,4
+6,Existing maps and orchestrations reused or converted by a tested method,Should,3,5,3,1
+7,"Five-year cost: subscription or servers, run costs, partner retesting, migration work",Should,5,3,4,3
+8,"First interfaces live before 11 January 2027, the rest on a plan",Should,3,5,2,2
+9,"Partners keep their endpoints and certificates, or each change is agreed with them",Should,3,5,3,3
+10,"Failed messages can be found, fixed and resubmitted by the support team without a developer",Should,3,4,4,4
+11,Monitoring and alerts feed the ticketing system,Should,3,3,4,4
+12,Our own team can build and change interfaces after training,Should,3,5,4,3
+13,Scales for the month-end order peak without new servers,Should,3,2,5,4
+14,All interface definitions and message history exportable if we leave,Should,3,4,3,4
+15,APIs for the new customer portal from the same platform,Could,1,1,5,5
+16,Low-code flows for simple business requests,Could,1,1,4,4
+,Weighted score,,,84.3%,76.1%,62.1%
+,Rank,,,1,2,3 (fails a Must)

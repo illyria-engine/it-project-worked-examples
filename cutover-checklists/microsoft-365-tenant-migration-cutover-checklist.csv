@@ -1,0 +1,20 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Checkpoint: every mailbox pre-copied, target accounts licensed, the MX and autodiscover TTLs lowered earlier in the week",Cutover lead,30m,Start,Fri 2027-03-12 18:00,Fri 2027-03-12 18:30,
+2,Preparation,"Freeze the source tenant: no new users, groups, mailboxes or sharing changes",Source tenant admin,15m,1,Fri 2027-03-12 18:30,Fri 2027-03-12 18:45,Lift the freeze
+3,Preparation,"Send users the note on what changes on Monday, from both tenants",Comms lead,15m,2,Fri 2027-03-12 18:45,Fri 2027-03-12 19:00,
+4,Preparation,"Export what does not copy across: mail flow rules, connectors, allow and block lists, forwarding, shared mailbox and calendar permissions",Messaging engineer,1h,3,Fri 2027-03-12 19:00,Fri 2027-03-12 20:00,The export is the reference for a rebuild in either tenant
+5,Preparation,"List every source object that still holds the domain: users, aliases, groups, shared mailboxes, rooms, apps",Identity engineer,45m,2,Fri 2027-03-12 18:45,Fri 2027-03-12 19:30,
+6,Cutover,Change the MX record so new mail waits at the sending servers instead of landing in the source,DNS admin,15m,4,Fri 2027-03-12 20:00,Fri 2027-03-12 20:15,Point the MX record back at the source tenant
+7,Cutover,Block sign-in to the source tenant and stop directory sync for the moving users,Identity engineer,30m,6,Fri 2027-03-12 20:15,Fri 2027-03-12 20:45,Unblock sign-in and restart the sync
+8,Cutover,"Run the final delta copy of mailboxes, files and sites; review the error list",Migration engineer,4h,7,Fri 2027-03-12 20:45,Sat 2027-03-13 00:45,None needed: the copy leaves the source as it was
+9,Go / no-go,"Decide to move the domain: delta complete, failures understood, exports saved, the object list from task 5 ready",Cutover lead,30m,8,Sat 2027-03-13 00:45,Sat 2027-03-13 01:15,
+10,Cutover,"Remove the domain from every source object, then remove it from the source tenant",Identity engineer,2h 30m,9,Sat 2027-03-13 01:15,Sat 2027-03-13 03:45,Add the domain back to the source and restore the addresses from the export; the slowest step to undo
+11,Cutover,Add and verify the domain in the target tenant; allow for a wait after the removal,Target tenant admin,1h,10,Sat 2027-03-13 03:45,Sat 2027-03-13 04:45,Remove it from the target before adding it back to the source
+12,Cutover,"Set the domain as sign-in name and primary address on the migrated users, groups, shared mailboxes and rooms",Identity engineer,2h,11,Sat 2027-03-13 04:45,Sat 2027-03-13 06:45,
+13,Cutover,"Recreate mail flow rules, connectors, allow lists and forwarding in the target from the export",Messaging engineer,1h 30m,11,Sat 2027-03-13 04:45,Sat 2027-03-13 06:15,
+14,Cutover,"Point MX, autodiscover, SPF and the mail signing records at the target tenant",DNS admin,30m,12,Sat 2027-03-13 06:45,Sat 2027-03-13 07:15,Restore the saved DNS zone values
+15,Validation,"Send and receive test mail with an outside address; check a shared mailbox, a room booking and a delegated calendar",Messaging engineer,1h,14,Sat 2027-03-13 07:15,Sat 2027-03-13 08:15,
+16,Validation,"Pilot users sign in on a laptop and a phone: mail profile, chat and meetings, file sync, multi-factor sign-in",Pilot users,1h 30m,15,Sat 2027-03-13 08:15,Sat 2027-03-13 09:45,
+17,Go / no-go,"Confirm Monday on the target tenant, or roll back while the source is still intact",Sponsor,30m,16,Sat 2027-03-13 09:45,Sat 2027-03-13 10:15,
+18,Hypercare,Publish the Monday instructions; brief the service desk and floor walkers,Service desk lead,45m,17,Sat 2027-03-13 10:15,Sat 2027-03-13 11:00,
+19,Hypercare,Open the bridge and the issue log; set the time of the first daily status,Cutover lead,15m,18,Sat 2027-03-13 11:00,Sat 2027-03-13 11:15,

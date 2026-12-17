@@ -1,0 +1,20 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: end-to-end tests passed with test partners, the security review signed off, the privacy officer approved the go-live",Cutover lead,20m,Start,Sun 2026-12-27 18:00,Sun 2026-12-27 18:20,
+2,Preparation,"Freeze changes to the APIs, the data feeds and the identity service",Release manager,10m,1,Sun 2026-12-27 18:20,Sun 2026-12-27 18:30,Lift the freeze
+3,Preparation,"Check the production certificates, keys and client registrations for the first partners",Security engineer,30m,2,Sun 2026-12-27 18:30,Sun 2026-12-27 19:00,
+4,Preparation,"Check the live data feeds from claims, member and authorization systems ran today and are complete",Data lead,30m,3,Sun 2026-12-27 19:00,Sun 2026-12-27 19:30,
+5,Go / no-go,"Checkpoint 1, start the go-live: tests, security, privacy and data feeds all green",Cutover lead,10m,4,Sun 2026-12-27 19:30,Sun 2026-12-27 19:40,
+6,Cutover,Switch the APIs' data sources from the test copies to the live feeds,Integration lead,30m,5,Sun 2026-12-27 19:40,Sun 2026-12-27 20:10,Switch back to the test copies and close external access
+7,Cutover,"Open the API gateway to production callers, with rate limits and logging on",Platform engineer,20m,6,Sun 2026-12-27 20:10,Sun 2026-12-27 20:30,Close the gateway to production callers
+8,Validation,A test member signs in through a registered app and reads their own claims,Member services lead,30m,7,Sun 2026-12-27 20:30,Sun 2026-12-27 21:00,
+9,Validation,A test provider reads a shared patient's data and submits a prior authorization request,Provider relations lead,30m,8,Sun 2026-12-27 21:00,Sun 2026-12-27 21:30,
+10,Validation,A partner payer's test request for a member's data is answered with the member's consent recorded,Integration lead,30m,9,Sun 2026-12-27 21:30,Sun 2026-12-27 22:00,
+11,Validation,A request without permission is refused and logged,Security engineer,15m,10,Sun 2026-12-27 22:00,Sun 2026-12-27 22:15,
+12,Validation,"Check the logs and dashboards show every test call, with response times inside the agreed limits",Operations lead,20m,11,Sun 2026-12-27 22:15,Sun 2026-12-27 22:35,
+13,Go / no-go,"Checkpoint 2: keep the APIs open, or close the gateway while the cause is found",Project sponsor,15m,12,Sun 2026-12-27 22:35,Sun 2026-12-27 22:50,
+14,Hypercare,Publish the production addresses and documentation for developers,Product owner,15m,13,Sun 2026-12-27 22:50,Sun 2026-12-27 23:05,Take the production pages down
+15,Hypercare,Tell the first partners and the service desk that the APIs are live,Provider relations lead,15m,14,Sun 2026-12-27 23:05,Sun 2026-12-27 23:20,
+16,Hypercare,"Set the alerts for errors, refused calls and slow responses to the on-call queue",Operations lead,15m,15,Sun 2026-12-27 23:20,Sun 2026-12-27 23:35,
+17,Hypercare,Agree the daily check of prior authorization requests and their response times for the first month,Utilization management lead,15m,16,Sun 2026-12-27 23:35,Sun 2026-12-27 23:50,
+18,Hypercare,Record the go-live date and the evidence of the tests for the compliance file,Compliance lead,15m,17,Sun 2026-12-27 23:50,Mon 2026-12-28 00:05,
+19,Hypercare,"Hand over to the on-call engineer: what to watch, the way back, and who decides to use it",Operations lead,10m,18,Mon 2026-12-28 00:05,Mon 2026-12-28 00:15,

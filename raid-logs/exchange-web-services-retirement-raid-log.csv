@@ -1,0 +1,18 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,An application nobody listed stops working the day the protocol is switched off,Messaging lead,4,5,20,Open,2027-01-22,"Find users of the protocol from the sign-in and audit logs, not from memory; an owner per application"
+R-02,Risk,A vendor product has no Graph version before the date,Vendor manager,4,4,16,Open,2027-01-29,Ask every vendor in writing for the version and its date; plan a replacement where the answer is late or vague
+R-04,Risk,The Graph version asks for wider permissions than the old integration had,Security lead,4,4,16,Open,2027-02-05,Limit each application to the mailboxes it needs; review every consent before it is granted
+R-07,Risk,Fixes collide with the period-end close or another change freeze,Project manager,3,4,12,Open,2027-01-15,Put the freezes in the plan first; schedule each move outside them
+R-03,Risk,A home-made script is rewritten without the person who understood it,Application portfolio lead,3,4,12,Open,2027-02-05,Write down what each script does before rewriting it; test the new one against the old on the same mailbox
+R-09,Risk,Application secrets for the new integrations expire with nobody watching,Operations lead,3,4,12,Open,2027-03-12,Certificates or managed identities where possible; expiry alerts to the on-call queue
+R-08,Risk,Turning the protocol off early in the tenant breaks something still in use,Messaging lead,2,5,10,Monitoring,2027-03-05,"Turn it off for a pilot group first, then by group, with a named person able to turn it back on"
+R-05,Risk,"Behaviour differs after the move: folders, time zones, large attachments, shared mailboxes",Application owner,3,3,9,Open,2027-02-19,Test on copies of real mailboxes with the awkward cases listed by the business
+R-06,Risk,Throttling limits slow a nightly job that moved large volumes the old way,Integration lead,3,3,9,Monitoring,2027-02-26,Run the heaviest job at full volume in the test tenant and time it
+A-02,Assumption,Mail clients used by people are not in scope; only applications and scripts are,Messaging lead,,,,Open,2027-01-15,Confirm the client versions in use with the endpoint team
+A-01,Assumption,The sign-in and audit logs show every application that still uses the protocol,Security lead,,,,Open,2027-01-22,Compare with the list of registered applications and with what the service desk knows
+A-03,Assumption,The test tenant can hold copies of the mailboxes the applications use,Messaging lead,,,,Open,2027-01-29,Prove with the three largest mailboxes
+I-01,Issue,"Two integrations run under a named person's account, which leaves next month",Security lead,5,4,20,Open,2027-01-15,Move both to application identities before the account is closed
+I-02,Issue,The scanner's maker has stopped selling updates for our model,Facilities lead,5,3,15,Open,2027-02-12,Scan to a folder or to the document system instead; replace the device at its renewal
+D-02,Dependency,Developers available for the two scripts and the ticketing connector,Project manager,,,,Open,2027-01-22,Two weeks agreed with the development manager
+D-03,Dependency,An administrator able to grant application consent signs off each permission,Security lead,,,,Open,2027-02-05,A weekly slot for consent reviews
+D-01,Dependency,The CRM vendor ships its Graph-based plug-in,Vendor manager,,,,Open,2027-02-26,Date asked for; pilot slot booked for the week after

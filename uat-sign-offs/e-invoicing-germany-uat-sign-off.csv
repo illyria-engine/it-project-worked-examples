@@ -1,0 +1,25 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Issuing,A domestic business invoice comes out as a structured e-invoice in the agreed format and passes a validator,Billing clerk,Pass,,,,OK
+TC-02,Issuing,The same invoice in the hybrid format: the readable page and the embedded data show the same amounts,Billing clerk,Pass,,,,OK
+TC-03,Issuing,An invoice with two tax rates and a discount: totals and the tax breakdown validate,Billing clerk,Pass,,,,OK
+TC-04,Issuing,A credit note refers to the number of the invoice it corrects,Billing clerk,Pass,,,,OK
+TC-05,Issuing,An invoice carries the buyer reference or order number the customer asks for,Billing clerk,Fail,Medium,Open,The field is empty when the order arrived through the interface,OK
+TC-06,Issuing,"A customer whose master record lacks required data: the invoice is stopped before sending, with a clear message",Master data lead,Fail,High,Open,The invoice was sent and failed the customer's validation,OK
+TC-07,Issuing,An invoice to a customer abroad or to a consumer goes out as it did before,Billing clerk,Pass,,,,OK
+TC-08,Issuing,A small-amount invoice follows the rule the tax team chose,Tax accountant,Pass,,,,OK
+TC-09,Issuing,A corrected invoice: both the first and the corrected document are kept and linked,Tax accountant,Pass,,,,OK
+TC-10,Sending,The e-invoice goes by email to the address in the customer's master record,Billing clerk,Pass,,,,OK
+TC-11,Sending,The e-invoice goes through the customer's portal or network where the customer requires one,Billing clerk,Blocked,,,The customer has not yet granted test access,OK
+TC-12,Sending,A bounced or rejected invoice returns to a work queue that has an owner,Credit controller,Pass,,,,OK
+TC-13,Receiving,A structured e-invoice received by email is read into payables with its header and lines,Payables clerk,Pass,,,,OK
+TC-14,Receiving,"A hybrid invoice is received: the embedded data is used, not the picture",Payables clerk,Pass,,,,OK
+TC-15,Receiving,A received file that fails validation goes to an exception queue with the reason,Payables clerk,Pass,,,,OK
+TC-16,Receiving,A plain PDF from a domestic supplier is handled by the rule the tax team chose,Payables clerk,Pass,,,,OK
+TC-17,Receiving,A received e-invoice matches its purchase order and goods receipt,Payables clerk,Pass,,,,OK
+TC-18,Receiving,The same e-invoice received twice is caught as a duplicate,Payables clerk,Pass,,,,OK
+TC-19,Receiving,An approver can open a readable view of a received e-invoice,Cost centre manager,Pass,,,,OK
+TC-20,Archive,The original structured file is archived unchanged and found again by invoice number,Tax accountant,Pass,,,,OK
+TC-21,Archive,An invoice archived before the change still opens,Tax accountant,Pass,,,,OK
+TC-22,Master data,Customers are marked in bulk with their format and their e-invoice address,Master data lead,Pass,,,,OK
+TC-23,Reporting,The tax return figures for the test period agree with the e-invoices issued and received,Tax accountant,Pass,,,,OK
+TC-24,Reporting,"A list of invoices sent, delivered, rejected and still waiting can be run for any day",Credit controller,Pass,,,,OK

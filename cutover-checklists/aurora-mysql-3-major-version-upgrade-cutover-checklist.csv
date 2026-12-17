@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the application passed its tests on the new version, the slow-query comparison was signed off, the copy has kept in step with the old cluster for at least a week",Cutover lead,20m,Start,Tue 2027-11-09 21:00,Tue 2027-11-09 21:20,
+2,Preparation,Tell users and the service desk the outage has started; put the database alarms into maintenance mode,Service desk lead,10m,1,Tue 2027-11-09 21:20,Tue 2027-11-09 21:30,Take the alarms out of maintenance mode
+3,Preparation,Check the replication lag of the copy is near zero and that it reports no errors,Database admin,10m,2,Tue 2027-11-09 21:30,Tue 2027-11-09 21:40,
+4,Preparation,Take a manual snapshot of the old cluster and wait for it to complete,Database admin,30m,3,Tue 2027-11-09 21:40,Tue 2027-11-09 22:10,
+5,Preparation,"Stop the application and the scheduled jobs, so nothing writes to the old cluster",Application owner,15m,4,Tue 2027-11-09 22:10,Tue 2027-11-09 22:25,Start the application and the jobs on the old cluster
+6,Preparation,"Record the before pictures on the old cluster: row counts of the key tables, the control totals the business chose, the time of the last write",Data lead,20m,5,Tue 2027-11-09 22:25,Tue 2027-11-09 22:45,
+7,Go / no-go,"Checkpoint 1, start the switch: no writes on the old cluster, snapshot complete, the copy caught up",Cutover lead,10m,6,Tue 2027-11-09 22:45,Tue 2027-11-09 22:55,
+8,Cutover,"Wait for the copy to apply the last changes, check the lag is zero, then stop replication and make the copy writable",Database admin,15m,7,Tue 2027-11-09 22:55,Tue 2027-11-09 23:10,
+9,Cutover,"Check the copy's settings match the ones agreed in testing: parameter groups, users and their rights, time zone, character set",Database admin,20m,8,Tue 2027-11-09 23:10,Tue 2027-11-09 23:30,
+10,Cutover,"Repoint the application: move the name it connects to, or change its connection settings and secrets, to the new cluster",Application owner,20m,9,Tue 2027-11-09 23:30,Tue 2027-11-09 23:50,Point the name or the settings back to the old cluster
+11,Cutover,"Repoint reports, data exports and every other thing with a connection of its own",Integration lead,25m,10,Tue 2027-11-09 23:50,Wed 2027-11-10 00:15,
+12,Validation,"Reconcile the new cluster to the before pictures: row counts, control totals, last write",Data lead,20m,10,Tue 2027-11-09 23:50,Wed 2027-11-10 00:10,
+13,Validation,"Application smoke test, still closed to users: sign in, one read and one write per main function, the slowest known report",Key users,40m,12,Wed 2027-11-10 00:10,Wed 2027-11-10 00:50,
+14,Validation,Compare the ten heaviest queries with the baseline taken on the old cluster,Database admin,25m,12,Wed 2027-11-10 00:10,Wed 2027-11-10 00:35,
+15,Go / no-go,"Checkpoint 2: open to users or go back. After the first real write on the new cluster, going back means moving data again",Application owner,15m,13,Wed 2027-11-10 00:50,Wed 2027-11-10 01:05,
+16,Cutover,Start the scheduled jobs and open the application to users,Application owner,15m,15,Wed 2027-11-10 01:05,Wed 2027-11-10 01:20,Stop the jobs and close the application again
+17,Hypercare,"Take the alarms out of maintenance mode, with the alarms of the new cluster in place; tell users and the service desk",Service desk lead,10m,16,Wed 2027-11-10 01:20,Wed 2027-11-10 01:30,
+18,Hypercare,"Check backups on the new cluster: the retention period, a first automated backup completed, a restore test booked",Database admin,15m,17,Wed 2027-11-10 01:30,Wed 2027-11-10 01:45,
+19,Hypercare,"Keep the old cluster stopped but not deleted; set the date it is deleted, after the final snapshot, and put it in the calendar",Database admin,10m,18,Wed 2027-11-10 01:45,Wed 2027-11-10 01:55,
+20,Hypercare,Review the slowest queries and the error log at the start of each working day in the first week,Database admin,15m,19,Wed 2027-11-10 01:55,Wed 2027-11-10 02:10,

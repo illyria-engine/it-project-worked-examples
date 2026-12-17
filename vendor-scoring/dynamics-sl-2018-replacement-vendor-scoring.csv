@@ -1,0 +1,20 @@
+#,Requirement,Priority,Weight,Option A,Option B,Option C
+1,"Project budgets, time, expenses and costs are tracked by project and task, with the roll-ups we report on today",Must,5,4,5,3
+2,"Billing by time and materials, fixed fee, milestone and percent complete, with revenue recognised the way our auditors expect",Must,5,3,5,3
+3,"General ledger, payables, receivables and cash management cover how we close the month today",Must,5,4,4,5
+4,"Open projects, balances, vendors, customers and the years of project history we need come over by a tested method",Must,5,3,3,4
+5,"Each customisation and report we rely on is built in, rebuilt as a supported extension, or retired by decision",Must,5,3,4,2
+6,"Timesheets and expense claims from staff in the field, on a phone, without a second system",Must,5,4,4,0
+7,"Access by role, approvals on time and spend, and an audit trail our auditors accept",Should,3,4,4,4
+8,Subcontractor and purchase-order control against the project budget,Should,3,3,4,4
+9,"Reports our finance staff change themselves, without a consultant",Should,3,4,3,4
+10,"Five-year cost: subscriptions by user type, implementation, rebuilding customisations, data migration, training",Should,5,3,3,4
+11,An implementation partner with references from SL replacements of our size and trade,Should,3,4,3,3
+12,Updates arrive on a known schedule and our extensions survive them,Should,3,4,4,3
+13,"Hosting and data location we accept, and all our data exportable when we leave",Should,3,4,4,4
+14,Staff who know SL can learn it in a quarter,Should,3,4,3,3
+15,Resource planning and utilisation views across projects,Could,1,3,5,2
+16,A client portal for invoices and project status,Could,1,2,3,3
+17,Forecasting of revenue and cash by project inside the system,Could,1,3,4,3
+,Weighted score,,,70.8%,76.9%,63.7%
+,Rank,,,2,1,3 (fails a Must)

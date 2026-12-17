@@ -1,0 +1,21 @@
+#,Area,Criterion,Owner,Mandatory,Status,Evidence,Effect
+1,Business,"UAT signed off by the controller for ledger, payables, receivables and bank",Controller,Yes,Met,Sign-off record dated last Friday,OK
+2,Business,"The date avoids month-end close, year-end, a payroll run and audit fieldwork",Controller,Yes,Met,"Calendar checked with finance, payroll and the auditors",OK
+3,Business,Payroll: the replacement service has run beside the old payroll for two pay periods and matched to the cent,Payroll lead,Yes,Not met,Second parallel run differs on deductions for two employees; cause not yet found,Blocks go-live
+4,Business,Finance staff trained on their daily tasks in the new system,Change lead,Yes,Met,Attendance list; each person posted a practice batch,OK
+5,Business,Customers and suppliers told of any change to remittance details or document layout,Finance lead,No,Met,Notice sent with the last statement run,OK
+6,Technical,"The migration was rehearsed end to end on a copy of production, inside the window",Technical lead,Yes,Met,Rehearsal 2 took 6h 20m against a 10h window,OK
+7,Technical,Each add-on in use has a tested replacement or a decision to retire it,Product owner,Yes,Met,Add-on list: 9 of 9 settled,OK
+8,Technical,"Interfaces tested end to end: bank feeds, payment files, expenses, the web shop",Integration lead,Yes,Met,Test log; the bank accepted a test payment file,OK
+9,Technical,"The month-end reports are rebuilt and agreed: statements, aged balances, tax reports",Controller,Yes,Met,Report pack compared with last month's from the old system,OK
+10,Technical,The remaining custom reports are rebuilt,Product owner,No,Not met,12 of 19 done; the owners of the other 7 agreed they can wait a month,Condition
+11,Technical,"Users, roles and approval limits are set up and reviewed by the controller",Security lead,Yes,Met,Role review signed,OK
+12,Data,"The trial balance in the new system equals the old one, company by company, in the rehearsal",Finance lead,Yes,Met,Reconciliation sheet from rehearsal 2,OK
+13,Data,Open receivables and payables agree in total and by customer and supplier,Finance lead,Yes,Met,Aged listings compared line by line,OK
+14,Data,Stock quantities and values agree by item and location,Inventory lead,Yes,Met,Stock valuation compared; one difference traced and fixed,OK
+15,Data,"Nothing is left in the old system that the migration does not carry: cash receipts deposited, batches posted or deleted",Finance lead,Yes,Pending,Three batches still open today; checked again on Friday at close of business,Blocks go-live
+16,Data,"History: the agreed years can be looked up, in the new system or in the old one kept read-only",Controller,Yes,Met,Five years in the history tables; old system stays read-only,OK
+17,Support,The implementation firm is booked for the first two weeks and for the first month-end close,Vendor manager,Yes,Met,Named consultants and dates in the contract,OK
+18,Support,"The old system stays available read-only, with named people who can sign in",Technical lead,No,Met,Read-only role tested,OK
+19,Operations,"Rollback: if the new system is not open by Sunday 14:00, the old one is reopened, and the steps are written",Technical lead,Yes,Met,Rollback steps walked through in rehearsal 2,OK
+20,Operations,The first payment run and the first payroll after go-live have an owner and a checker,Controller,Yes,Met,Names and dates on the hypercare plan,OK

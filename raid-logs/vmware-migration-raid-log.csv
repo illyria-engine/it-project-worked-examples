@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,The waves run past the end of support for the version we are leaving,Programme manager,4,5,20,Open,2027-02-05,Pace measured in the pilot; a date for every cluster; decision on bridging support by the end of March
+R-06,Risk,The team cannot yet fix the new platform at night,Infrastructure manager,4,4,16,Open,2027-01-22,Training before the pilot; support contract with agreed response; runbooks for the ten commonest faults
+R-10,Risk,The terms for staying on the old platform change before the last wave,Vendor manager,4,4,16,Open,2027-01-22,Written quote for the bridging period now; renewal date in the programme plan
+R-02,Risk,A software maker does not support its product on the new platform,Application portfolio lead,3,5,15,Open,2027-01-29,Ask each maker in writing; exceptions stay on one small cluster with a dated plan
+R-03,Risk,Backups of converted machines cannot be restored,Backup lead,3,5,15,Open,2027-02-12,Restore test for each workload type before its wave; no wave starts without one
+R-04,Risk,Site recovery does not work while half the estate is on each platform,Continuity lead,3,5,15,Open,2027-02-19,Recovery design per wave; failover test after wave 2 and after the last wave
+R-09,Risk,"Older hosts are not supported by the new platform, forcing an unplanned purchase",Infrastructure manager,3,4,12,Open,2027-01-29,Check every host model against the new platform's list; budget line raised now
+R-05,Risk,"Converted machines run slower or lose devices: disk and network drivers, guest tools",Platform lead,3,4,12,Open,2027-02-12,Baseline before conversion; compare after; drivers prepared inside the machine first
+R-07,Risk,"Network rules do not map one to one: segments, load balancers, firewall rules tied to the old platform",Network lead,3,4,12,Open,2027-02-19,Inventory of platform-level network features; redesign reviewed before wave 1
+R-08,Risk,Licences tied to a host or a processor count break after conversion,Licensing lead,3,3,9,Monitoring,2027-02-26,List such licences per application; ask makers for transfer terms before the wave
+A-01,Assumption,A maintenance window is available every weekend outside the freeze periods,Change manager,,,,Open,2027-01-22,Confirm the calendar with the business; book the windows for the first three waves
+A-02,Assumption,Both platforms can use the current storage during the move,Storage lead,,,,Open,2027-02-05,"Prove in the pilot; if not, extra capacity is needed for the overlap"
+A-03,Assumption,"The conversion tool handles every guest operating system on our list, the oldest included",Platform lead,,,,Open,2027-02-05,Convert one machine of each operating system in the pilot
+I-02,Issue,Two applications run on operating system versions the new platform does not list,Application portfolio lead,5,4,20,Open,2027-02-12,"Decision paper: upgrade the operating system first, replace the application, or keep on the exception cluster"
+I-01,Issue,The inventory is incomplete: many machines have no named owner,Configuration manager,5,3,15,Open,2027-01-22,"Owner campaign through department heads; unowned machines are switched off for a week, then archived"
+D-01,Dependency,Procurement signs the new platform contract before the pilot,Procurement lead,,,,Open,2027-01-15,Contract in legal review
+D-03,Dependency,The backup product is upgraded to a release that supports the new platform,Backup lead,,,,Monitoring,2027-02-05,Upgrade planned for January; restore tests follow
+D-02,Dependency,The network team delivers the new segments and firewall rules before each wave,Network lead,,,,Open,2027-02-19,Requests raised per wave four weeks ahead

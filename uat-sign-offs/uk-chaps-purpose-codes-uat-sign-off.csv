@@ -1,0 +1,24 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Online banking,A business customer sending a CHAPS payment must pick a purpose from a plain list before it can be sent,Digital product owner,Pass,,,,OK
+TC-02,Online banking,Each purpose in the list maps to the right code in the UK recommended Purpose Code list,Payments analyst,Pass,,,,OK
+TC-03,Online banking,"A saved payee keeps its last purpose, and the customer can change it before sending",Digital product owner,Pass,,,,OK
+TC-04,Branch,"Branch staff entering a CHAPS payment are asked for the purpose, with help text for the common cases",Branch operations manager,Pass,,,,OK
+TC-05,Branch,A house purchase completion sent from a branch still carries the property code as before,Branch operations manager,Pass,,,,OK
+TC-06,Corporate files,Payments in a corporate client's bulk file carry the Purpose Code given in the file,Corporate payments lead,Fail,High,Open,The file converter drops the purpose field before the payment hub,OK
+TC-07,Corporate files,"A file line with no purpose is stopped and reported back to the client, not sent without one",Corporate payments lead,Fail,Medium,Open,"The line is stopped, but the report to the client says only 'invalid'",OK
+TC-08,Corporate files,The file format guide for clients lists the purpose field and the codes accepted,Client onboarding manager,Pass,,,,OK
+TC-09,Treasury,"Treasury payments to other banks carry the code and the LEIs, as already required since May 2025",Treasury operations lead,Pass,,,,OK
+TC-10,Treasury,Cover payments (pacs.009 COV) between financial institutions carry the LEIs of both banks,Treasury operations lead,Pass,,,,OK
+TC-11,Returns,A returned payment (pacs.004) to another financial institution carries the LEIs,Payments operations lead,Pass,,,,OK
+TC-12,Returns,A return keeps the Purpose Code of the payment it returns,Payments operations lead,Pass,,,,OK
+TC-13,Payment hub,The hub refuses to release a CHAPS payment from any channel we control without a Purpose Code,Payments analyst,Pass,,,,OK
+TC-14,Payment hub,A code not in the external code set is refused with a reason the channel can show,Payments analyst,Pass,,,,OK
+TC-15,Payment hub,"Payments with the catch-all code are counted daily, so overuse can be followed up",Payments operations lead,Pass,,,,OK
+TC-16,Incoming,Incoming CHAPS payments with a Purpose Code are credited without delay and the code is kept,Payments operations lead,Pass,,,,OK
+TC-17,Incoming,Structured remittance data on incoming payments is received and shown to the customer,Payments analyst,Pass,,,,OK
+TC-18,Financial crime,The screening system reads the Purpose Code and uses it in its rules,Financial crime analyst,Pass,,,,OK
+TC-19,Financial crime,A purpose that does not fit the customer's usual pattern raises an alert,Financial crime analyst,Pass,,,,OK
+TC-20,Indirect participants,Payments sent on behalf of the two indirect participants we sponsor carry the code they supply,Agency banking lead,Blocked,,,Waiting for the second indirect participant's test files,OK
+TC-21,Reporting,The monthly count of payments without a code or with the catch-all code is produced by channel,Payments operations lead,Pass,,,,OK
+TC-22,Operations,The payments team can see and fix a stopped payment before the CHAPS cut-off,Payments operations lead,Pass,,,,OK
+TC-23,Operations,Peak day volumes pass through the hub with the new checks within the agreed time,Payments technology lead,Pass,,,,OK

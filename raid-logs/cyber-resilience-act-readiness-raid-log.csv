@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-02,Risk,No complete list of the third-party and open source components in each product,Engineering lead,5,4,20,Open,2027-02-05,"A software bill of materials built from every product's build, kept with each release"
+R-06,Risk,Security work in the backlog loses to features every sprint,Engineering lead,4,4,16,Open,2027-01-29,"A fixed share of each sprint for the readiness work, reported to the steering group"
+R-03,Risk,Old firmware on devices already sold cannot be updated securely,Hardware lead,4,4,16,Open,2027-02-19,Counsel to say what applies to units already on the market; a signed update path for new units
+R-04,Risk,Vulnerabilities reported by outsiders reach no one who acts on them,Security lead,3,5,15,Open,2027-01-15,"A published contact for reports, a triage rota and target times by severity"
+R-01,Risk,"Products are classed wrongly, so the wrong assessment route is planned",Compliance lead,3,5,15,Open,2027-01-22,Counsel reviews the class of each product against the Act and its annexes before any plan is fixed
+R-09,Risk,Default passwords and open services ship on the device,Hardware lead,3,5,15,Monitoring,2027-02-12,"Unique credentials per unit and only the services the product needs, checked in the factory test"
+R-08,Risk,A supplier of a key component will not say how it handles vulnerabilities,Procurement lead,3,4,12,Open,2027-02-26,Ask in writing; add terms at renewal; plan a replacement where the answer is no
+R-05,Risk,The support period promised to buyers cannot be kept with today's team,Product director,3,4,12,Open,2027-03-05,Decide the support period per product with its cost; staff it or shorten the product line
+R-07,Risk,The technical file is written at the end from memory,Compliance lead,4,3,12,Open,2027-03-12,A template per product filled as each piece of work closes
+R-10,Risk,Readiness work collides with the next major release,Project manager,3,3,9,Open,2027-01-22,"One plan for both, agreed with product management"
+A-03,Assumption,Reporting of exploited vulnerabilities already works as the Act requires,Security lead,,,,Open,2027-01-15,Walk through a practice report end to end with counsel
+A-01,Assumption,The cloud service is covered only where it is needed for a product to work,Legal counsel,,,,Open,2027-01-29,Counsel to confirm for each of our services
+A-02,Assumption,The build system can produce a bill of materials for every release,Engineering lead,,,,Open,2027-02-05,Prove on the desktop application's next release
+I-02,Issue,Security reports arrive at a general mailbox and wait for days,Security lead,5,4,20,Open,2027-01-15,A separate address with an acknowledgement and an on-call owner
+I-01,Issue,Two components in the device firmware are no longer maintained by anyone,Hardware lead,5,4,20,Open,2027-02-12,Replace both in the next firmware; record the decision and the date
+D-01,Dependency,External counsel's opinion on the class of each product,Compliance lead,,,,Open,2027-01-22,Engaged; first opinion due in four weeks
+D-02,Dependency,A tool to build and store bills of materials chosen and in the pipeline,Engineering lead,,,,Open,2027-02-19,Two candidates on trial
+D-03,Dependency,"Budget for a notified body, if any product needs one",Product director,,,,Open,2027-03-05,Estimate after counsel's opinion

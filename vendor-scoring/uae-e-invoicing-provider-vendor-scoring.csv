@@ -1,0 +1,19 @@
+#,Requirement,Priority,Weight,Provider A,Provider B,Provider C
+1,"The provider is accredited by the authorities on the day we sign, and stays so for the contract",Must,5,5,5,5
+2,Invoices are created from our ERP and sent in the required format without retyping,Must,5,5,4,3
+3,Incoming e-invoices arrive in our ERP with their status,Must,5,4,4,3
+4,"Credit notes, corrections and invoices to customers abroad are handled",Must,5,4,4,4
+5,"Live by our compliance date, with a provider-backed plan and named team",Must,5,4,4,0
+6,"Validation errors are shown to finance before an invoice is sent, with a clear reason",Should,3,4,5,4
+7,A test environment where we send real-looking invoices before going live,Should,3,3,5,4
+8,"Five-year cost: subscription, per-invoice fees, set-up, ERP changes",Should,5,3,4,4
+9,"Support during our working hours in English and Arabic, with a named contact for go-live",Should,3,4,4,3
+10,"Archive of sent and received invoices for the period the law requires, and exportable",Should,3,4,4,4
+11,Customer identifiers checked against a directory so invoices reach the right party,Should,3,3,5,4
+12,"Access by role and an audit trail of who sent, changed or cancelled what",Should,3,4,4,4
+13,"Data hosted where we accept, and all our data exportable if we change provider",Should,3,4,4,3
+14,One provider for our other countries as their rules arrive,Could,1,2,3,5
+15,Supplier invoices matched to purchase orders on arrival,Could,1,4,3,3
+16,Payment status reported back from the bank,Could,1,3,3,3
+,Weighted score,,,78.5%,84.1%,68.1%
+,Rank,,,2,1,3 (fails a Must)

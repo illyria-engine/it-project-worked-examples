@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: each group ran its main solver on the target series and accepted the results, the subscription has quota and the region capacity for the new nodes, the new image passed its tests",HPC lead,20m,Start,Fri 2027-03-12 18:00,Fri 2027-03-12 18:20,
+2,Preparation,"Tell the users: no new jobs start from 18:45, running jobs end or are checkpointed from 23:00, when the cluster opens again and what changes in job scripts",User support lead,10m,1,Fri 2027-03-12 18:20,Fri 2027-03-12 18:30,
+3,Preparation,Stop the scheduler starting new jobs on the HC and HBv2 pools; jobs already running carry on,HPC engineer,15m,2,Fri 2027-03-12 18:30,Fri 2027-03-12 18:45,Let the scheduler start jobs again
+4,Preparation,"Record the before pictures: node count and size of each pool, the image version, the scheduler's queue settings, the run time of the reference benchmark",HPC engineer,30m,3,Fri 2027-03-12 18:45,Fri 2027-03-12 19:15,
+5,Preparation,"Let running jobs finish; at the cut-off, checkpoint and requeue those still running, with their owners told",HPC engineer,4h,4,Fri 2027-03-12 19:15,Fri 2027-03-12 23:15,
+6,Preparation,"Check the head node and shared storage are healthy, and that last night's backup of the head node and the scheduler's settings completed",HPC engineer,20m,5,Fri 2027-03-12 23:15,Fri 2027-03-12 23:35,
+7,Go / no-go,"Checkpoint 1, change the pools: no job running, requeued jobs listed, backups good, quota confirmed",HPC lead,10m,6,Fri 2027-03-12 23:35,Fri 2027-03-12 23:45,
+8,Cutover,"Create the new compute pools on the target series from the tested image, in the same network and with the same storage mounts",Platform engineer,45m,7,Fri 2027-03-12 23:45,Sat 2027-03-13 00:30,Delete the new pools; the old pools are still defined
+9,Cutover,"Add the new pools to the scheduler under the same queue names, with limits and cores per node set for the new size",HPC engineer,30m,8,Sat 2027-03-13 00:30,Sat 2027-03-13 01:00,Take the new pools out of the scheduler
+10,Cutover,"Scale the HC and HBv2 pools to zero nodes and take them out of the queues, keeping their definitions",HPC engineer,20m,9,Sat 2027-03-13 01:00,Sat 2027-03-13 01:20,Scale them up and put them back in the queues
+11,Validation,"Run the health checks on a first batch of new nodes: memory, the fast network between nodes, the storage mounts, the time source",HPC engineer,30m,10,Sat 2027-03-13 01:20,Sat 2027-03-13 01:50,
+12,Validation,Run the reference benchmark on the same number of cores as the before picture and compare its run time,HPC engineer,1h,11,Sat 2027-03-13 01:50,Sat 2027-03-13 02:50,
+13,Validation,Each group runs one small case of its main solver on the new pool and compares the answer with a known result,Key users,1h 30m,12,Sat 2027-03-13 02:50,Sat 2027-03-13 04:20,
+14,Go / no-go,"Checkpoint 2: open the queues on the new pools, or scale the old pools back up",HPC lead,15m,13,Sat 2027-03-13 04:20,Sat 2027-03-13 04:35,
+15,Cutover,Open the queues and release the jobs requeued in task 5,HPC engineer,15m,14,Sat 2027-03-13 04:35,Sat 2027-03-13 04:50,Close the queues again
+16,Hypercare,"Tell the users the cluster is open, with the new node size and the job-script changes",User support lead,10m,15,Sat 2027-03-13 04:50,Sat 2027-03-13 05:00,
+17,Hypercare,"Each morning for two weeks: failed jobs by cause, queue wait times, and the spend per day against the budget",HPC lead,15m,16,Sat 2027-03-13 05:00,Sat 2027-03-13 05:15,
+18,Hypercare,Check the reservations and savings plans against the new series; raise a change where they do not cover it,Cloud cost lead,15m,17,Sat 2027-03-13 05:15,Sat 2027-03-13 05:30,
+19,Hypercare,"After two weeks with no fallback: delete the old pools and the old image, and update the inventory",Platform engineer,20m,18,Sat 2027-03-13 05:30,Sat 2027-03-13 05:50,
+20,Hypercare,"List any other machine on the NP, HC or HBv2 series across the subscriptions, each with an owner and a date",Cloud platform lead,20m,19,Sat 2027-03-13 05:50,Sat 2027-03-13 06:10,

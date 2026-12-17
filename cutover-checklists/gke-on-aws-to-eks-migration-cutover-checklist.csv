@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: every service passed its tests on the new cluster, the switch was rehearsed and timed, the on-call people of each service are reachable",Cutover lead,15m,Start,Tue 2027-02-16 20:00,Tue 2027-02-16 20:15,
+2,Preparation,Freeze changes: no merge to the deployment repository and no manual change to either cluster until the window closes,Release manager,10m,1,Tue 2027-02-16 20:15,Tue 2027-02-16 20:25,
+3,Preparation,"Record the before pictures: requests a minute, error rate and response times per service, queue lengths, and the number of pods running on the old cluster",Platform engineer,20m,2,Tue 2027-02-16 20:25,Tue 2027-02-16 20:45,
+4,Preparation,"Check the new cluster is in step with the repository: every service at the same version as production, with production settings and secrets, and scaled to production size",Platform engineer,30m,3,Tue 2027-02-16 20:45,Tue 2027-02-16 21:15,
+5,Go / no-go,"Checkpoint 1: both clusters healthy, the new cluster in step, the DNS steps and the rollback read through, on-call people present",Cutover lead,10m,4,Tue 2027-02-16 21:15,Tue 2027-02-16 21:25,
+6,Cutover,"Stop the background workers on the old cluster so no job runs twice, and wait for the jobs in progress to finish",Platform engineer,20m,5,Tue 2027-02-16 21:25,Tue 2027-02-16 21:45,Scale the workers on the old cluster back up
+7,Cutover,Start the background workers on the new cluster and check they take jobs from the queues,Platform engineer,15m,6,Tue 2027-02-16 21:45,Tue 2027-02-16 22:00,Stop the new workers and scale the old ones back up
+8,Cutover,Point a tenth of the traffic for the tracking site and the customer API at the new cluster through weighted DNS records,Network engineer,15m,7,Tue 2027-02-16 22:00,Tue 2027-02-16 22:15,Set the weights back so all traffic goes to the old cluster
+9,Validation,Watch errors and response times on the new cluster for 30 minutes against the before pictures; call a test tracking number and a test API key from outside,Service owner,35m,8,Tue 2027-02-16 22:15,Tue 2027-02-16 22:50,
+10,Go / no-go,"Checkpoint 2: move all traffic, or set the weights back and stop. The old cluster still serves everything either way",Cutover lead,10m,9,Tue 2027-02-16 22:50,Tue 2027-02-16 23:00,
+11,Cutover,"Move the rest of the traffic to the new cluster in two steps, half and then all, watching errors after each",Network engineer,30m,10,Tue 2027-02-16 23:00,Tue 2027-02-16 23:30,Set the weights back to the old cluster
+12,Cutover,Switch the scheduled jobs: suspend them on the old cluster and enable them on the new one,Platform engineer,15m,11,Tue 2027-02-16 23:30,Tue 2027-02-16 23:45,Enable them on the old cluster again and suspend the new ones
+13,Validation,"Run the test script from outside: a tracking search, an order through the API, a webhook to a test customer, a report from the workers",Key users,30m,12,Tue 2027-02-16 23:45,Wed 2027-02-17 00:15,
+14,Validation,"Check that logs, metrics and alerts arrive from the new cluster and that a test alert reaches on call",Platform engineer,20m,13,Wed 2027-02-17 00:15,Wed 2027-02-17 00:35,
+15,Validation,Confirm the old cluster has no traffic left and its workers and jobs are idle; leave it running untouched,Platform engineer,15m,14,Wed 2027-02-17 00:35,Wed 2027-02-17 00:50,
+16,Hypercare,"Lift the change freeze for the new cluster only, and tell the service desk and the customer support team what changed",Release manager,10m,15,Wed 2027-02-17 00:50,Wed 2027-02-17 01:00,
+17,Hypercare,"Watch errors, queue lengths and response times through the next morning's peak",Service owner,3h,16,Wed 2027-02-17 01:00,Wed 2027-02-17 04:00,
+18,Hypercare,Remove the old cluster from the deployment repository so no change can reach it by mistake,Platform engineer,15m,17,Wed 2027-02-17 04:00,Wed 2027-02-17 04:15,
+19,Hypercare,"Set a date, after a week without a rollback, to delete the GKE on AWS cluster and its node pools",Cutover lead,10m,18,Wed 2027-02-17 04:15,Wed 2027-02-17 04:25,
+20,Hypercare,Hand over to on call with the rollback steps and close the window,Cutover lead,10m,19,Wed 2027-02-17 04:25,Wed 2027-02-17 04:35,

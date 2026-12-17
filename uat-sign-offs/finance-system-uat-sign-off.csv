@@ -1,0 +1,24 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,General ledger,Post a manual journal that needs approval,Financial accountant,Pass,,,,OK
+TC-02,General ledger,Reverse a posted journal into the next period,Financial accountant,Pass,,,,OK
+TC-03,General ledger,A posting to a closed period is refused,Financial accountant,Pass,,,,OK
+TC-04,Payables,An invoice that matches its order and receipt within tolerance posts without a touch,Payables clerk,Pass,,,,OK
+TC-05,Payables,An invoice over tolerance is blocked and goes to the buyer,Payables clerk,Pass,,,,OK
+TC-06,Payables,A second invoice with the same supplier and number is refused,Payables clerk,Fail,High,Open,Accepted when the number differs only by a leading zero,OK
+TC-07,Payables,The payment run creates the bank file and the remittance advices,Treasury analyst,Pass,Low,Open,Remittance shows the internal document number before the supplier's,OK
+TC-08,Payables,A change to a supplier's bank details needs a second approver,Payables supervisor,Pass,,,,OK
+TC-09,Receivables,Raise an invoice and a credit note with the right tax,Receivables clerk,Pass,,,,OK
+TC-10,Receivables,"Apply one receipt across several invoices, one of them part paid",Receivables clerk,Pass,,,,OK
+TC-11,Receivables,The reminder run picks overdue items and skips disputed ones,Credit controller,Fail,Medium,Open,Disputed items included for one customer group,OK
+TC-12,Bank,Import a bank statement and match it automatically,Treasury analyst,Pass,,,,OK
+TC-13,Bank,Reconcile the bank account at period end,Treasury analyst,Pass,,,,OK
+TC-14,Fixed assets,Capitalise an asset and run a month of depreciation,Asset accountant,Pass,,,,OK
+TC-15,Fixed assets,Dispose of an asset and post the gain or loss,Asset accountant,Pass,,,,OK
+TC-16,Tax,The tax report agrees to the tax accounts in the ledger,Tax accountant,Pass,,,,OK
+TC-17,Intercompany,Post an intercompany invoice; both sides match and eliminate,Group accountant,Blocked,,,Test data for the second company not loaded,OK
+TC-18,Period close,Run the foreign currency revaluation and check its postings,Financial accountant,Pass,,,,OK
+TC-19,Period close,Run accruals and their automatic reversal,Financial accountant,Pass,,,,OK
+TC-20,Period close,"Close the period and open the next, subledgers first",Finance controller,Pass,,,,OK
+TC-21,Reports,"Trial balance, balance sheet and profit and loss agree to the migrated opening balances",Finance controller,Pass,,,,OK
+TC-22,Access,A payables clerk cannot both create a supplier and pay it,Internal auditor,Pass,,,,OK
+TC-23,Access,The audit trail shows who changed master data and when,Internal auditor,Pass,,,,OK

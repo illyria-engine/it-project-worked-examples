@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the pilot devices ran a full week on Windows 11 with the application, the printer driver and the card reader; the upgrade package is approved",Cutover lead,20m,Start,Fri 2027-05-14 18:00,Fri 2027-05-14 18:20,
+2,Preparation,Tell staff the devices will restart over the weekend and must be left on and plugged in,Service desk lead,10m,1,Fri 2027-05-14 18:20,Fri 2027-05-14 18:30,
+3,Preparation,"Check every device in scope is online, on power and has the free disk space the upgrade needs; list the ones that are not",Endpoint engineer,30m,2,Fri 2027-05-14 18:30,Fri 2027-05-14 19:00,
+4,Preparation,Confirm user files are synced to the file service and the last device backups ran,Endpoint engineer,30m,3,Fri 2027-05-14 19:00,Fri 2027-05-14 19:30,
+5,Preparation,Pause other software deployments to these devices for the weekend,Endpoint lead,10m,4,Fri 2027-05-14 19:30,Fri 2027-05-14 19:40,Resume the deployments
+6,Go / no-go,"Checkpoint 1, start the upgrade: at least 55 of 60 devices ready, the rest named and moved to Monday",Cutover lead,10m,5,Fri 2027-05-14 19:40,Fri 2027-05-14 19:50,
+7,Cutover,Release the upgrade to the first ten devices and watch them finish,Endpoint engineer,1h 30m,6,Fri 2027-05-14 19:50,Fri 2027-05-14 21:20,"Use the operating system's own way back to Windows 10 on the affected devices, within its time limit"
+8,Validation,"On the first ten: sign in, open the application, print a label, read a card",Application owner,30m,7,Fri 2027-05-14 21:20,Fri 2027-05-14 21:50,
+9,Cutover,Release the upgrade to the remaining devices,Endpoint engineer,4h,8,Fri 2027-05-14 21:50,Sat 2027-05-15 01:50,"Use the operating system's own way back to Windows 10 on the affected devices, within its time limit"
+10,Cutover,Install the label printer driver and the card reader software from the approved package on every upgraded device,Endpoint engineer,1h,9,Sat 2027-05-15 01:50,Sat 2027-05-15 02:50,
+11,Cutover,Apply the security baseline and confirm each device reports in to management and to the security tools,Security engineer,45m,10,Sat 2027-05-15 02:50,Sat 2027-05-15 03:35,
+12,Validation,"Compare the device list with the management console: every device on Windows 11, compliant, with the agreed build",Endpoint lead,30m,11,Sat 2027-05-15 03:35,Sat 2027-05-15 04:05,
+13,Validation,"Sample test by key users on ten devices across the floor: sign in, application, label, card, mail, shared drives",Key users,1h,12,Sat 2027-05-15 04:05,Sat 2027-05-15 05:05,
+14,Go / no-go,"Checkpoint 2: open on Monday as planned, or roll back the devices that failed and keep them on Windows 10 for a week",Cutover lead,15m,13,Sat 2027-05-15 05:05,Sat 2027-05-15 05:20,
+15,Cutover,Resume the software deployments paused in task 5,Endpoint lead,10m,14,Sat 2027-05-15 05:20,Sat 2027-05-15 05:30,
+16,Hypercare,"Hand the Monday list to the service desk: devices not upgraded, with their users, to be done one by one as staff arrive",Endpoint lead,15m,15,Sat 2027-05-15 05:30,Sat 2027-05-15 05:45,
+17,Hypercare,"Prepare Monday's floor walk: two people on the floor for the first two hours, with a printed list of known issues and fixes",Service desk lead,20m,15,Sat 2027-05-15 05:30,Sat 2027-05-15 05:50,
+18,Hypercare,Set up a tag for calls from this site in the first week so the count is visible,Service desk lead,10m,17,Sat 2027-05-15 05:50,Sat 2027-05-15 06:00,
+19,Hypercare,"Set the date the site's Windows 10 exception closes, once the Monday devices are done",Security lead,10m,18,Sat 2027-05-15 06:00,Sat 2027-05-15 06:10,
+20,Hypercare,Report the count of Windows 10 devices left in the whole estate to the programme board,Endpoint lead,15m,19,Sat 2027-05-15 06:10,Sat 2027-05-15 06:25,

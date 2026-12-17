@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the 11.8 replica has followed the primary without errors for two weeks, the application passed its tests against a copy of it, the switch was rehearsed and timed",Cutover lead,15m,Start,Sat 2027-10-16 20:00,Sat 2027-10-16 20:15,
+2,Preparation,"Record the before pictures: row counts and checksums of the ten largest tables, the replica's delay, the server settings changed from their defaults, and the run times of five common queries",Database admin,25m,1,Sat 2027-10-16 20:15,Sat 2027-10-16 20:40,
+3,Preparation,Take a full backup of the 10.11 primary and check it finished; write down its position in the binary log,Database admin,30m,2,Sat 2027-10-16 20:40,Sat 2027-10-16 21:10,
+4,Preparation,Tell the booking desk and the report users that bookings stop for the window,Service desk lead,10m,3,Sat 2027-10-16 21:10,Sat 2027-10-16 21:20,
+5,Go / no-go,"Checkpoint 1, start the switch: replica healthy, backup done, the application owner present",Cutover lead,10m,4,Sat 2027-10-16 21:20,Sat 2027-10-16 21:30,
+6,Cutover,Stop the application and its scheduled jobs; set the 10.11 primary to read only and check no session but the admin's still writes,Application owner,15m,5,Sat 2027-10-16 21:30,Sat 2027-10-16 21:45,Set the primary back to read and write and start the application
+7,Cutover,Wait for the 11.8 replica to apply the last changes; check its position matches the primary's,Database admin,15m,6,Sat 2027-10-16 21:45,Sat 2027-10-16 22:00,
+8,Cutover,Compare the row counts and checksums of the ten largest tables on both servers,Database admin,20m,7,Sat 2027-10-16 22:00,Sat 2027-10-16 22:20,
+9,Cutover,"Stop replication on the 11.8 server, clear its replica settings and make it writable",Database admin,10m,8,Sat 2027-10-16 22:20,Sat 2027-10-16 22:30,Point the application back at the 10.11 primary; the 11.8 server is rebuilt as a replica later
+10,Cutover,"Move the application's database name in DNS, or its connection settings, to the 11.8 server and start the application",Platform engineer,20m,9,Sat 2027-10-16 22:30,Sat 2027-10-16 22:50,Move the name or settings back to the 10.11 primary and restart the application
+11,Cutover,"Start a report replica from the 11.8 server, built from its backup, and wait for it to catch up",Database admin,45m,10,Sat 2027-10-16 22:50,Sat 2027-10-16 23:35,Point the reports at the old report replica until the new one is ready
+12,Validation,"Compare with the before pictures: the server version, the settings, the row counts and the five query times",Database admin,20m,11,Sat 2027-10-16 23:35,Sat 2027-10-16 23:55,
+13,Validation,"Run the test bookings from the rehearsal script: new booking, change, cancel, payment, and the confirmation emails",Key users,30m,12,Sat 2027-10-16 23:55,Sun 2027-10-17 00:25,
+14,Go / no-go,"Checkpoint 2: keep the 11.8 server, or point the application back at the 10.11 primary. Bookings made after the switch must be copied back by hand",Cutover lead,10m,13,Sun 2027-10-17 00:25,Sun 2027-10-17 00:35,
+15,Hypercare,Tell the booking desk and the report users that service is back,Service desk lead,10m,14,Sun 2027-10-17 00:35,Sun 2027-10-17 00:45,
+16,Hypercare,"Watch errors, slow queries and connections through the first busy morning",Database admin,1h,15,Sun 2027-10-17 00:45,Sun 2027-10-17 01:45,
+17,Hypercare,Check the first nightly backup of the 11.8 server finished and a test restore works,Database admin,30m,16,Sun 2027-10-17 01:45,Sun 2027-10-17 02:15,
+18,Hypercare,Keep the 10.11 primary stopped but intact for two weeks; put the date to remove it in the calendar,Platform engineer,10m,17,Sun 2027-10-17 02:15,Sun 2027-10-17 02:25,
+19,Hypercare,"Update the inventory and the runbook: the version, the server names, the date and how long the switch took",Database admin,15m,18,Sun 2027-10-17 02:25,Sun 2027-10-17 02:40,
+20,Hypercare,Hand over to the on-call engineer and close the window,Cutover lead,10m,19,Sun 2027-10-17 02:40,Sun 2027-10-17 02:50,

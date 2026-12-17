@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the new switches passed the bench test with this site's configuration, the port map was checked against a survey of the closet, spare cables and optics are on site",Cutover lead,15m,Start,Fri 2027-05-14 20:00,Fri 2027-05-14 20:15,
+2,Preparation,Tell the site contact and the service desk the work has started; put the site's devices into maintenance mode in monitoring,Service desk lead,10m,1,Fri 2027-05-14 20:15,Fri 2027-05-14 20:25,Take the site out of maintenance mode
+3,Preparation,"Record the before pictures: which devices answer on each port, the address table, the phones registered, the access points online, the door controllers online",Network engineer,25m,2,Fri 2027-05-14 20:25,Fri 2027-05-14 20:50,
+4,Preparation,Save the running configuration of the old stack and copy it off the site,Network engineer,10m,3,Fri 2027-05-14 20:50,Fri 2027-05-14 21:00,
+5,Preparation,"Label every patch cable at both ends with its old port, and photograph the front of the rack",Field technician,40m,4,Fri 2027-05-14 21:00,Fri 2027-05-14 21:40,
+6,Go / no-go,"Checkpoint 1, start the swap: before pictures taken, configuration saved, every cable labelled",Cutover lead,10m,5,Fri 2027-05-14 21:40,Fri 2027-05-14 21:50,
+7,Cutover,Power off the old stack and leave it in the rack; mount and power the new switches,Field technician,40m,6,Fri 2027-05-14 21:50,Fri 2027-05-14 22:30,Power off the new switches and power the old stack back on
+8,Cutover,Connect the uplinks to the core and check they come up with the expected settings and networks,Network engineer,20m,7,Fri 2027-05-14 22:30,Fri 2027-05-14 22:50,Move the uplinks back to the old stack
+9,Cutover,"Move the patch cables to the new switches by the port map: uplinks and servers first, then phones and access points, then desks",Field technician,1h 15m,8,Fri 2027-05-14 22:50,Sat 2027-05-15 00:05,Move each cable back to the port on its label
+10,Validation,"Compare with the before pictures: each device on the right port and network, phones registered, access points online",Network engineer,30m,9,Sat 2027-05-15 00:05,Sat 2027-05-15 00:35,
+11,Validation,"Check power over Ethernet: every phone, access point and camera that had power has it, and the power budget has room left",Network engineer,15m,10,Sat 2027-05-15 00:35,Sat 2027-05-15 00:50,
+12,Validation,"Check what keeps the building working: door controllers, alarm panels, the lift line if it is on the network, card readers",Facilities contact,20m,10,Sat 2027-05-15 00:35,Sat 2027-05-15 00:55,
+13,Validation,"Walk test: a call from a desk phone, a wireless sign-in in each area, a print to the main printer, a file opened on a desk computer",Field technician,30m,12,Sat 2027-05-15 00:55,Sat 2027-05-15 01:25,
+14,Validation,"Check the new switches report to the central tools: monitoring, logging, configuration backup, the time source and authentication",Network engineer,15m,13,Sat 2027-05-15 01:25,Sat 2027-05-15 01:40,
+15,Go / no-go,"Checkpoint 2: keep the new switches, or move the cables back to the old stack tonight",Network lead,10m,14,Sat 2027-05-15 01:40,Sat 2027-05-15 01:50,
+16,Hypercare,Take the site out of maintenance mode; tell the site contact and the service desk,Service desk lead,10m,15,Sat 2027-05-15 01:50,Sat 2027-05-15 02:00,
+17,Hypercare,"Leave the old stack powered off in the rack until the first week is over, then remove it for secure disposal",Field technician,10m,16,Sat 2027-05-15 02:00,Sat 2027-05-15 02:10,
+18,Hypercare,"Update the inventory and the network diagram: the old switches retired, the new ones with their serial numbers and support dates",Network engineer,20m,17,Sat 2027-05-15 02:10,Sat 2027-05-15 02:30,
+19,Hypercare,"Be at the site, or on call to it, when it opens on Monday; fix the ports a person reports first",Field technician,1h,18,Sat 2027-05-15 02:30,Sat 2027-05-15 03:30,
+20,Hypercare,"Record what this site taught the next one: changes to the port map, the bench test or the timings",Cutover lead,15m,19,Sat 2027-05-15 03:30,Sat 2027-05-15 03:45,

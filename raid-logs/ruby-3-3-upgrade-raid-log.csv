@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-08,Risk,The upgrade is pushed back behind feature work until March,Delivery manager,4,4,16,Open,2027-01-08,Every application gets a target week by mid-February; progress shown at the weekly planning meeting
+R-01,Risk,A gem with a native extension does not build or behaves differently on the new Ruby,Lead developer,4,4,16,Open,2027-01-15,Build every application's bundle on the new Ruby in the first week; list each gem that fails with its maker's stated support
+R-04,Risk,Test coverage is too thin in older applications to trust a green build,QA lead,4,4,16,Open,2027-01-22,Add smoke tests for the main journeys before the switch; key users check each application on staging
+R-06,Risk,The shared base image changes for every application at once,Platform engineer,3,5,15,Open,2027-01-08,Publish a second base image with the new Ruby beside the old one; each application moves to it on its own date
+R-03,Risk,The Rails version of some applications does not support the new Ruby,Architect,3,4,12,Open,2027-01-08,Check each application's Rails version against the Ruby it needs; plan any Rails upgrade first as its own change
+R-02,Risk,Libraries that came with Ruby must now be named in the Gemfile,Lead developer,4,3,12,Open,2027-01-15,Run each test suite with warnings on; add each library the warnings name to the Gemfile before the switch
+R-05,Risk,Background workers fail quietly after the switch and work piles up,Platform engineer,3,4,12,Open,2027-02-05,Run each worker on the new Ruby on staging for a full day; alert on queue length and failed jobs for the first week in production
+R-09,Risk,Old servers or scripts outside the images still run Ruby 3.3,Infrastructure lead,3,3,9,Open,2027-01-22,Search the servers and scheduled jobs for every Ruby install; each one found gets an owner and a date
+R-07,Risk,Memory use or speed changes under real load,Platform engineer,3,3,9,Open,2027-02-12,Compare memory and response times before and after on staging and on one production instance first
+R-10,Risk,One application cannot move before 31 March,IT manager,2,4,8,Monitoring,2027-03-05,"Decide by early March: a written acceptance by its owner with a review date, or a plan to retire it"
+A-02,Assumption,The build and deployment pipeline can run both Ruby versions at the same time,Platform engineer,,,,Open,2027-01-08,Prove it with one application on each version through the same pipeline
+A-03,Assumption,The team picks one target Ruby version for all applications,Architect,,,,Monitoring,2027-01-08,Choose the target from the supported branches on ruby-lang.org; record the choice and why
+A-01,Assumption,Each application can move without code changes beyond fixing warnings,Architect,,,,Open,2027-01-15,Move the smallest and the oldest application first as the test; widen the plan if either needs more
+I-01,Issue,Two applications are still on releases older than Ruby 3.3,Lead developer,5,4,20,Open,2027-01-08,Plan them as two-step upgrades with their own time; they start first
+I-02,Issue,A gem the customer site depends on has had no release for two years,Lead developer,5,3,15,Open,2027-01-15,"Test it on the new Ruby now; if it fails, fork and fix it or replace it, decided by late January"
+D-02,Dependency,The platform team publishes the new base image before the first application moves,Platform engineer,,,,Open,2027-01-15,Date agreed and in the plan; no application moves before the image passes its own tests
+D-03,Dependency,Key users are free to check each application on staging before go-live,Delivery manager,,,,Open,2027-01-22,Check dates booked with each team at the start; month-end kept clear for finance tools
+D-01,Dependency,Gem makers publish versions that build on the new Ruby,Lead developer,,,,Monitoring,2027-01-29,The list of failing gems is checked every week; the fallback is chosen by late January

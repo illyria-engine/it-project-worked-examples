@@ -1,0 +1,13 @@
+Workstream,RAG,Trend,Done this week,Next week,Ask,Check
+Virtualisation cluster,Red,Worsening,The rolling upgrade stopped: two hosts fail the hardware check for the target version,"Quote for two replacement hosts, with delivery dates","Sponsor approves the purchase this week, or accepts the cluster on extended updates for one year",OK
+Application servers,Amber,Improving,38 of 61 upgraded; 4 were rolled back because one application's agent failed,The maker's fix is due on the 15th; the remaining 23 over two weekends,Change board approves an extra weekend window on 2 and 3 January,OK
+Database servers,Amber,Steady,9 of 15 done; three hold a database version the target system does not support,Size the database upgrade for those three,"Decide by Friday the 18th: upgrade those databases too, or buy extended updates for the three servers",OK
+Supplier-managed systems,Amber,Worsening,Five systems run the old version inside; two suppliers have given no date,Escalate to the two suppliers' account managers,,Amber with no ask
+Extended security updates,Amber,Steady,The count of servers that need cover stands at 11; quote received,Order as soon as the count is approved,"Budget owner approves the first-year quote by the 18th, so the cover is in place before 12 January",OK
+Inventory and owners,Green,Steady,"Every server has an owner and a decision: upgrade, replace, retire or extend",Weekly discovery scan for servers nobody listed,,OK
+File and print servers,Green,Steady,All 14 moved to new servers; old ones switched off,Delete the old servers after the retention period,,OK
+Domain controllers,Green,Improving,New domain controllers on the target version are in service at both sites,"Remove the last two old ones on 5 January, after the freeze",,OK
+Backup and recovery,Green,Steady,A restore test passed for each type of upgraded server,Restore test for the first upgraded database server,,OK
+Monitoring and patching,Green,Improving,Patch baselines for the target version are live; monitoring applied to every upgraded server,Remove the old baselines as each group finishes,,OK
+Security exceptions,Green,Steady,"Draft exception written for servers that will run past the date, with the isolation steps",Review with the security lead; list is final on the 18th,,OK
+Change and communications,Green,Steady,Holiday freeze agreed for 19 December to 1 January; owners told their dates,Reminder to owners of the January windows,,OK

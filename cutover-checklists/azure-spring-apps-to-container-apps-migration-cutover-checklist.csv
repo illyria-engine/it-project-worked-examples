@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: all six applications passed the regression test in the Container Apps test environment, the images are signed and in the registry, the switch was rehearsed and timed",Cutover lead,15m,Start,Tue 2027-11-09 19:00,Tue 2027-11-09 19:15,
+2,Preparation,Freeze deployments: no new build of any of the six applications goes to either platform until the window closes,Release manager,10m,1,Tue 2027-11-09 19:15,Tue 2027-11-09 19:25,
+3,Preparation,"Record the before pictures: requests a minute, error rate and response times per application, the open sessions, and the queue lengths of the documents service",Platform engineer,20m,2,Tue 2027-11-09 19:25,Tue 2027-11-09 19:45,
+4,Preparation,"Deploy the production images to the Container Apps environment with production settings and secrets from Key Vault, with no traffic yet",Platform engineer,40m,3,Tue 2027-11-09 19:45,Tue 2027-11-09 20:25,
+5,Preparation,"Check each container app starts, reaches its database, the message queue and Key Vault through its managed identity, and answers its health check",Application developer,30m,4,Tue 2027-11-09 20:25,Tue 2027-11-09 20:55,
+6,Go / no-go,"Checkpoint 1, start the switch: every app healthy on Container Apps, the gateway change written and reviewed, the support line told, the rollback steps read through",Cutover lead,10m,5,Tue 2027-11-09 20:55,Tue 2027-11-09 21:05,
+7,Cutover,"Stop the scheduled jobs on Azure Spring Apps, so the nightly batch runs only once, on the new platform",Application developer,10m,6,Tue 2027-11-09 21:05,Tue 2027-11-09 21:15,Start the scheduled jobs on Azure Spring Apps again
+8,Cutover,Move the back-office services first: change their back-end pool on the Application Gateway to the container apps,Network engineer,20m,7,Tue 2027-11-09 21:15,Tue 2027-11-09 21:35,Change the back-end pool back to the Azure Spring Apps endpoints
+9,Cutover,"Check the back-office services through the gateway: sign in, open a policy, run one report",Key users,20m,8,Tue 2027-11-09 21:35,Tue 2027-11-09 21:55,
+10,Cutover,"Move the quotes API, the documents service and the customer portal to the container apps on the gateway",Network engineer,20m,9,Tue 2027-11-09 21:55,Tue 2027-11-09 22:15,Change the back-end pools back to the Azure Spring Apps endpoints
+11,Cutover,Start the scheduled jobs on Container Apps and check the next run is booked,Application developer,15m,10,Tue 2027-11-09 22:15,Tue 2027-11-09 22:30,Stop them before any rollback
+12,Validation,"Compare with the before pictures: requests, error rate and response times per application, and the documents queue draining",Platform engineer,30m,11,Tue 2027-11-09 22:30,Tue 2027-11-09 23:00,
+13,Validation,"Run the test script end to end: a quote, a policy document, a claim note and a broker sign-in from outside the network",Key users,40m,12,Tue 2027-11-09 23:00,Tue 2027-11-09 23:40,
+14,Validation,Check the logs and traces arrive in the monitoring workspace and the alerts fire on a test error,Platform engineer,20m,13,Tue 2027-11-09 23:40,Wed 2027-11-10 00:00,
+15,Go / no-go,"Checkpoint 2: stay on Container Apps, or point the gateway back to Azure Spring Apps, which still runs the same versions",Cutover lead,10m,14,Wed 2027-11-10 00:00,Wed 2027-11-10 00:10,
+16,Hypercare,Tell the support line and the brokers' team leads that the change is done,Service desk lead,10m,15,Wed 2027-11-10 00:10,Wed 2027-11-10 00:20,
+17,Hypercare,"Watch errors, response times and scaling through the first working morning, when quotes peak",Platform engineer,3h,16,Wed 2027-11-10 00:20,Wed 2027-11-10 03:20,
+18,Hypercare,"Check the first nightly batch ran once, on the new platform, and its files reached the insurers",Application developer,30m,17,Wed 2027-11-10 03:20,Wed 2027-11-10 03:50,
+19,Hypercare,"Update the inventory and the runbook: where each application runs, how to deploy it, the scaling rules",Platform engineer,20m,18,Wed 2027-11-10 03:50,Wed 2027-11-10 04:10,
+20,Hypercare,"Book the removal of the Azure Spring Apps instance for the end of hypercare, and close the window",Cutover lead,10m,19,Wed 2027-11-10 04:10,Wed 2027-11-10 04:20,

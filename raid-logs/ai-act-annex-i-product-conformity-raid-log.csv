@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,The model is retrained after the assessment and the change is treated as minor when it is not,Engineering lead,4,5,20,Open,2027-02-12,Define with counsel which model changes need a new assessment; every retrain goes through the product change board
+R-02,Risk,"The training data cannot show it covers the people, clothing and lighting the machine meets on site",Data science lead,4,5,20,Open,2027-03-05,List the conditions the function must handle; measure the data against that list and collect what is missing
+R-04,Risk,AI documentation is written apart from the product's technical file and the two disagree,Product compliance lead,4,4,16,Open,2027-02-19,"One technical file, with the AI sections added to it and reviewed by the same owner"
+R-03,Risk,The outside assessment body has no free slot for our product before the date,Compliance lead,3,5,15,Open,2027-02-05,Ask the body now for its capacity and its evidence list; book a pre-assessment meeting
+R-06,Risk,Customers switch the safety function off or change its settings and the risk assessment no longer holds,Product manager,3,5,15,Open,2027-03-19,Instructions for use say what may be changed; settings outside the range are locked and logged
+R-09,Risk,The programme is run by compliance and the engineers treat it as paperwork,Programme sponsor,3,4,12,Open,2027-01-29,Engineering lead co-owns the plan; AI evidence is part of the release checklist
+R-05,Risk,Logs from machines in the field are not kept or cannot be collected from customers' sites,Platform lead,3,4,12,Open,2027-03-12,Decide what the machine records and for how long; agree access in the service contract
+R-07,Risk,Machines already sold need the new model and the field update route is not ready,Service lead,3,4,12,Monitoring,2027-04-02,Counsel to say which installed machines are in scope; plan the update route for those
+R-08,Risk,Standards the assessment relies on are published late or change,Compliance lead,3,3,9,Monitoring,2027-04-16,Track the standards work each quarter; keep a test plan that can map to the drafts and the final text
+A-01,Assumption,The safety function makes the product a high-risk AI system under Annex I,Legal counsel,,,,Open,2027-01-22,Counsel to confirm and name the product law and the assessment route that apply
+A-02,Assumption,The camera supplier's own module does not make the supplier the provider of the AI system,Legal counsel,,,,Open,2027-02-05,Counsel to confirm from the supply contract and how much we train and configure
+A-03,Assumption,The product's existing quality system can carry the AI requirements with additions,Quality lead,,,,Open,2027-02-26,Map the quality procedures to what counsel says is needed and list the gaps
+I-01,Issue,The test set used to sign off the current model was also used to tune it,Data science lead,5,4,20,Open,2027-01-29,Build a held-back test set from new site recordings and re-run the sign-off tests
+I-02,Issue,No one owns the record of which model version runs on which machine,Service lead,5,3,15,Open,2027-02-05,Add the model version to the machine record at build and at every service visit
+D-03,Dependency,"Counsel's opinion on scope, role and the assessment route",Compliance lead,,,,Open,2027-02-12,Engaged; first opinion due in six weeks
+D-01,Dependency,The assessment body confirms its evidence list and a date for the pre-assessment,Compliance lead,,,,Open,2027-02-26,Request sent; follow up at the monthly review
+D-02,Dependency,The camera supplier gives the test data and change notices we need,Supplier manager,,,,Open,2027-03-05,Questions sent in writing; a contract change if the answer is no
+D-04,Dependency,Budget for new site recordings and the extra test rig time,Programme sponsor,,,,Open,2027-03-12,Estimate after the data gap is measured

@@ -1,0 +1,21 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-02,Risk,Master data is cleansed too late for the first trial conversion,Data lead,4,5,20,Open,2027-01-15,Business owners sign cleansing targets per object; trial conversions report the error count against the target
+R-01,Risk,"Custom code is larger than the scan showed, and fixes for the new data model land late",Development lead,4,5,20,Open,2027-01-22,"Re-run the scan on the production copy; retire unused code first; a fixed list of what is fixed, rewritten or dropped"
+R-03,Risk,Business users are not released for testing and the design sign-offs slip,Sponsor,4,4,16,Open,2027-01-29,Backfill agreed per department before the test cycle; sign-off dates in the steering group calendar
+R-04,Risk,Interfaces to systems outside the programme are not ready for end-to-end testing,Integration lead,4,4,16,Open,2027-02-05,One owner per interface on a single list; each external team confirms a test date in writing
+R-05,Risk,The cutover window is longer than the business will accept,Cutover lead,3,5,15,Open,2027-03-12,Time the conversion on full volumes in the second rehearsal; decide on a longer window or a phased load by the steering group after it
+R-08,Risk,Key people in the systems integrator's team are replaced during the build,Vendor manager,3,4,12,Monitoring,2027-01-29,Named roles in the contract; a handover period and a shadow for each replacement
+R-06,Risk,Authorisation roles are redesigned late and segregation-of-duties conflicts reach production,Security lead,3,4,12,Open,2027-02-19,Role design reviewed against the conflict rules before the user acceptance cycle
+R-07,Risk,"The second wave is planned on the first wave's lessons, which arrive after its design freeze",Programme manager,3,4,12,Monitoring,2027-02-26,"A lessons review at each wave-one milestone, with its changes entered in the wave-two plan"
+R-10,Risk,Go-live meets a period end or the external audit,Programme manager,2,5,10,Monitoring,2027-02-12,A calendar of blocked dates agreed with finance and operations
+R-09,Risk,Training is delivered before the build is stable and has to be repeated,Change lead,3,3,9,Open,2027-03-19,"Train in the last month on the tested build, with exercises by role"
+A-01,Assumption,The business takes the standard process unless the design authority agrees a gap,Sponsor,,,,Open,2027-01-22,Confirm at the steering group and record it as a decision
+A-02,Assumption,Only open items and balances convert; history stays in a read-only archive,Finance lead,,,,Open,2027-02-05,"Confirm with finance and audit, and agree how long the archive is kept"
+A-03,Assumption,The old system stays available read-only for the agreed period after go-live,Infrastructure lead,,,,Open,2027-02-26,Confirm the licence terms and the hosting
+I-01,Issue,"No owner is named for supplier master data, which blocks its cleansing rules",Sponsor,5,4,20,Open,2027-01-15,Sponsor names a data owner for each kind of master data
+I-02,Issue,The test system is two builds behind the development system,Environment manager,4,3,12,Open,2027-01-18,"A weekly transport into test, agreed with the systems integrator"
+I-03,Issue,Two workstreams use different definitions of a legal entity in their design documents,Solution architect,4,3,12,Open,2027-01-25,One definition in the design authority's glossary; both documents corrected
+D-02,Dependency,Add-on products the business relies on are confirmed for the target release,Solution architect,,,,Open,2027-02-12,"A written statement per add-on, with its version and its date"
+D-01,Dependency,The bank confirms the new payment file format and gives a test window,Treasury lead,,,,Open,2027-02-26,Sample file sent; date requested
+D-03,Dependency,The new hosting environment is handed over before the first rehearsal,Infrastructure lead,,,,Open,2027-02-26,Handover date in the plan; a smoke test on the day
+D-04,Dependency,The payroll provider delivers its interface change on its own release date,HR systems lead,,,,Open,2027-03-12,Date confirmed in writing; a manual file as the fallback

@@ -1,0 +1,22 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Benefit data,Every benefit from the benefits provider's file loads to the right employee,Payroll analyst,Pass,,,,OK
+TC-02,Benefit data,"Company car records hold the list price, emissions and dates the calculation needs",Fleet administrator,Pass,,,,OK
+TC-03,Benefit data,A benefit that starts mid-month is picked up from its start date,Payroll analyst,Pass,,,,OK
+TC-04,Calculation,A company car's value per pay period matches the annual figure divided by the periods,Payroll analyst,Pass,,,,OK
+TC-05,Calculation,A car unavailable for 30 days or more has its value reduced for those days,Payroll analyst,Fail,High,Open,The full value was taxed for the period the car was off the road,OK
+TC-06,Calculation,Private medical cover is taxed per pay period at the premium the provider charges,Payroll analyst,Pass,,,,OK
+TC-07,Calculation,An employee's contribution towards a benefit reduces the taxable value,Payroll analyst,Pass,,,,OK
+TC-08,Calculation,Benefits that stay outside payrolling at first are left out of the pay run,Reward lead,Pass,,,,OK
+TC-09,Payslips,Each benefit appears on the payslip with its taxable value for the period,Payroll analyst,Pass,,,,OK
+TC-10,Payslips,Net pay for a sample of 50 employees matches the parallel calculation,Payroll manager,Pass,,,,OK
+TC-11,Submissions,The pay period submission to HMRC carries the benefit values and is accepted in the test service,Payroll manager,Pass,,,,OK
+TC-12,Submissions,A correction to a benefit after the period closes is reported the way the payroll software documents,Payroll manager,Blocked,,,Waiting for the software update that adds corrections,OK
+TC-13,Starters and leavers,A starter with a car from day one is taxed from the first pay period,Payroll analyst,Pass,,,,OK
+TC-14,Starters and leavers,A leaver's benefits stop on the leaving date and the final payslip is right,Payroll analyst,Pass,,,,OK
+TC-15,Starters and leavers,A car handed back and replaced mid-month is taxed for both cars for the right days,Fleet administrator,Pass,,,,OK
+TC-16,Year end,The year-end figures for each employee add up to the sum of the periods,Payroll manager,Pass,,,,OK
+TC-17,Reporting,Finance receives the employer's national insurance on benefits by cost centre,Finance analyst,Pass,,,,OK
+TC-18,Reporting,The benefits report reconciles to the benefits provider's invoices,Finance analyst,Pass,,,,OK
+TC-19,Communications,Employees with a benefit receive the letter explaining the change before the first pay run,Reward lead,Pass,,,,OK
+TC-20,Access,Only payroll staff can see the benefit values on the employee record,HR systems lead,Pass,,,,OK
+TC-21,Operations,The monthly process now includes the benefit data deadline and who supplies it,Payroll manager,Pass,,,,OK

@@ -1,0 +1,22 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: every node on the last 8.x release, the upgrade assistant clear, the test cluster upgrade signed off, the 9.x packages in the local repository",Cutover lead,15m,Start,Sat 2027-05-15 07:00,Sat 2027-05-15 07:15,
+2,Preparation,"Take a snapshot of every index and of the cluster state to the snapshot repository, and check it completed",Search platform engineer,1h,1,Sat 2027-05-15 07:15,Sat 2027-05-15 08:15,
+3,Preparation,"Record the before pictures: cluster health, node and shard counts, ingest rate per source, and the run times of the ten saved searches the security team uses most",Search platform engineer,20m,2,Sat 2027-05-15 08:15,Sat 2027-05-15 08:35,
+4,Preparation,Tell operations and the security team that searches may be slower during the day and alerts are watched by hand,Service desk lead,10m,3,Sat 2027-05-15 08:35,Sat 2027-05-15 08:45,
+5,Go / no-go,"Checkpoint 1, start the upgrade: snapshot complete, cluster green, the security team agrees",Cutover lead,10m,4,Sat 2027-05-15 08:45,Sat 2027-05-15 08:55,
+6,Cutover,"Stop shard allocation to replicas and flush, so a node can restart without its shards being moved",Search platform engineer,10m,5,Sat 2027-05-15 08:55,Sat 2027-05-15 09:05,Turn shard allocation back on
+7,Cutover,"Upgrade the nodes one at a time, the master-eligible nodes last: stop, install 9.x, start, wait for the node to join and the cluster to go green again",Search platform engineer,4h 30m,6,Sat 2027-05-15 09:05,Sat 2027-05-15 13:35,Stop and restore the snapshot to an 8.x cluster built from the saved settings; a node cannot go back to 8.x in place
+8,Cutover,Turn shard allocation back on and wait for the cluster to be green with every shard assigned,Search platform engineer,30m,7,Sat 2027-05-15 13:35,Sat 2027-05-15 14:05,
+9,Cutover,Upgrade Kibana to the same version and check it starts and migrates its saved objects,Search platform engineer,40m,8,Sat 2027-05-15 14:05,Sat 2027-05-15 14:45,Restore Kibana's saved objects from the snapshot and start the 8.x Kibana against the 8.x cluster
+10,Cutover,"Upgrade the two Logstash servers one at a time, with the other one taking the load",Integration engineer,40m,9,Sat 2027-05-15 14:45,Sat 2027-05-15 15:25,Reinstall the 8.x Logstash package with the saved pipeline files
+11,Cutover,"Upgrade the Fleet server, then start the upgrade of Elastic Agent in batches of 100 from Fleet",Integration engineer,1h,10,Sat 2027-05-15 15:25,Sat 2027-05-15 16:25,Stop the next batches; agents already upgraded keep sending to the 9.x cluster
+12,Validation,"Compare with the before pictures: health, shard counts and the ingest rate per source within a tenth of the morning's",Search platform engineer,20m,11,Sat 2027-05-15 16:25,Sat 2027-05-15 16:45,
+13,Validation,Run the ten saved searches and two dashboards per team; check results and run times,Security analyst,30m,12,Sat 2027-05-15 16:45,Sat 2027-05-15 17:15,
+14,Validation,Fire one test event for each detection rule the security team rates critical and check the alert arrives,Security analyst,30m,13,Sat 2027-05-15 17:15,Sat 2027-05-15 17:45,
+15,Go / no-go,"Checkpoint 2: keep 9.x, or restore the snapshot to an 8.x cluster before Monday",Cutover lead,10m,14,Sat 2027-05-15 17:45,Sat 2027-05-15 17:55,
+16,Hypercare,"Upgrade the remaining Elastic Agents and the Beats on the old servers over the next week, in the usual patch windows",Integration engineer,1h,15,Sat 2027-05-15 17:55,Sat 2027-05-15 18:55,
+17,Hypercare,Tell operations and the security team the upgrade is done; ask for any search or alert that looks wrong,Service desk lead,10m,16,Sat 2027-05-15 18:55,Sat 2027-05-15 19:05,
+18,Hypercare,"Watch heap, disk and search latency on the Monday as the working week's searches arrive",Search platform engineer,1h,17,Sat 2027-05-15 19:05,Sat 2027-05-15 20:05,
+19,Hypercare,Check the index lifecycle policies roll over and delete on the next day as before,Search platform engineer,20m,18,Sat 2027-05-15 20:05,Sat 2027-05-15 20:25,
+20,Hypercare,"Update the runbook, the support contacts and the inventory with the new version",Search platform engineer,20m,19,Sat 2027-05-15 20:25,Sat 2027-05-15 20:45,
+21,Hypercare,Record what the window taught for the next major upgrade; close the window,Cutover lead,10m,20,Sat 2027-05-15 20:45,Sat 2027-05-15 20:55,

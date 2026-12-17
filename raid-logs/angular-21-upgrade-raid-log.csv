@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-05,Risk,Feature work for the spring leaves no time for the upgrade,Delivery manager,4,4,16,Open,2027-01-22,"Agree a fixed share of each sprint for the upgrade with the product owners, written into the plan"
+R-01,Risk,The shared component library is upgraded last and holds every application back,Front-end lead,4,4,16,Open,2027-01-29,"Upgrade the library first, publish it for both versions for one release, then let each team move"
+R-04,Risk,End-to-end tests are too thin to show a broken screen,Test lead,4,4,16,Open,2027-02-12,Write a short path test for the screens each team names as most used before the first upgrade starts
+R-02,Risk,A third-party component has no release for the next Angular version,Lead developer,3,4,12,Open,2027-02-12,List every dependency of each application with the Angular versions it supports; replace or fork the few that lag
+R-07,Risk,The Node.js and TypeScript versions on build agents do not meet the next Angular's needs,Build engineer,3,3,9,Open,2027-01-29,Check what the next version needs against every build agent and developer machine; update them first
+R-03,Risk,The automatic update steps leave changes nobody reviews,Lead developer,3,3,9,Open,2027-02-26,Run the update tool on its own branch per version; review its changes as one pull request before any feature work
+R-06,Risk,The build or the test runner changes and the pipeline breaks,Build engineer,3,3,9,Open,2027-02-26,"Upgrade one pipeline first, on a copy, and keep the old one until the application is live on the new version"
+R-08,Risk,One application is so old in places that the upgrade takes months,Architect,2,4,8,Open,2027-03-12,Run the update on a branch of each application in the first month to find the hard one early
+R-10,Risk,One application is still on 21 when long-term support ends,IT manager,2,4,8,Monitoring,2027-05-14,"A written acceptance by its owner with a review date and a plan to finish or retire it, read at each steering meeting"
+R-09,Risk,Users see a changed screen or a slower page after go-live,Product owner,2,3,6,Open,2027-04-30,Compare page load and screenshots of the main screens before and after; release behind the usual staged rollout
+A-02,Assumption,The next version stays in active support long after June 2027,Architect,,,,Monitoring,2027-01-22,"Checked on Angular's releases page; read it again at each review, as its dates are guidance"
+A-03,Assumption,The three teams can share one upgrade guide and one set of fixes,Front-end lead,,,,Open,2027-01-29,"One guide written by the library team, updated by each team as it goes"
+A-01,Assumption,Each application can go one major version at a time with its tests green at each step,Architect,,,,Open,2027-02-12,Prove it on the smallest internal tool first; change the plan if it needs a bigger jump
+I-02,Issue,Two internal tools have no automated tests at all,Test lead,5,3,15,Open,2027-02-12,A key user writes the checks done by hand; the team turns the most used into path tests
+I-01,Issue,The booking site still uses a module pattern the next versions warn about,Lead developer,5,3,15,Open,2027-02-26,Move it to the current pattern in its own release before the version upgrade
+D-02,Dependency,Vendors of bought components state the Angular versions they support,Vendor manager,,,,Monitoring,2027-02-12,Questions sent in January; each missing answer chased before the library upgrade
+D-01,Dependency,The design system team releases a version that works on the next Angular,Front-end lead,,,,Open,2027-02-26,Its date agreed and tracked here; a branch build is used until it lands
+D-03,Dependency,Release windows in spring have room for eight application releases,Change manager,,,,Open,2027-03-12,"Windows booked now, two applications a fortnight from March"

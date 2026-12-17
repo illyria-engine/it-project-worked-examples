@@ -1,0 +1,19 @@
+#,Requirement,Priority,Weight,Option A,Option B,Option C
+1,"On-call schedules with rotations, overrides and time zones for all eight teams",Must,5,4,5,2
+2,"Escalation rules: who is paged next, after how long, until someone acknowledges",Must,5,4,5,3
+3,"Every alert source we use today can send to it, or a documented interface covers it",Must,5,4,4,4
+4,"Phone call, text message and mobile app notifications that reach people at night",Must,5,4,5,0
+5,"Schedules, escalation rules and integrations can be moved over by a tested method",Must,5,5,3,2
+6,Alert history we need for incident reviews exported before the old data is deleted,Must,5,4,4,4
+7,Grouping and suppression of noisy alerts so one fault pages once,Should,3,3,5,4
+8,"Incidents link to tickets, chat channels and the status page",Should,3,5,4,3
+9,"Reports on pages per person, out-of-hours load and time to acknowledge",Should,3,3,5,2
+10,"Five-year cost: licences by user type, notifications, add-ons, migration effort",Should,5,4,3,4
+11,Single sign-on and user provisioning from our identity provider,Should,3,5,4,4
+12,"Hosting and data location we accept, and all our data exportable when we leave",Should,3,4,4,4
+13,Teams can change their own schedules without an administrator,Should,3,4,5,3
+14,Heartbeat checks that page when a job stops reporting,Could,1,3,4,4
+15,Runbook links and automated first steps attached to an alert,Could,1,3,4,3
+16,Stakeholder notifications for people who are not on call,Could,1,4,4,2
+,Weighted score,,,81.1%,85%,58.6%
+,Rank,,,2,1,3 (fails a Must)

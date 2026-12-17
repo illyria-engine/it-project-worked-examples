@@ -1,0 +1,20 @@
+#,Requirement,Priority,Weight,Option A,Option B,Option C
+1,"Every live interface on the BizTalk group is listed with an owner, a volume and a replacement path before anything is scored",Must,5,4,4,3
+2,"Messages keep their order, are not lost and are not delivered twice when a step fails and restarts",Must,5,4,4,5
+3,"The formats our partners send and expect (EDI X12 and EDIFACT, flat files, XML, JSON) are handled without custom code",Must,5,4,3,5
+4,"Our existing maps and orchestrations are converted by a tested method, or rebuilt, or retired by decision",Must,5,3,3,2
+5,"Connections to our ERP, warehouse system and file servers that sit on our own network",Must,5,4,4,0
+6,"Each partner can be moved over on its own date, with both platforms running side by side until it is",Must,5,4,3,4
+7,"Tracking that shows where one named message is, and an audit trail our auditors accept",Should,3,4,4,5
+8,Alerts and retries our support team can handle without a developer,Should,3,4,3,4
+9,"Capacity for our peak days at the volumes we measured, with the limits written down",Should,3,4,4,3
+10,"Three-year cost: licences or usage, the move itself, rebuilding maps, partner testing, training",Should,5,3,3,4
+11,An implementation partner with references from BizTalk replacements of our size and partner count,Should,3,4,3,3
+12,"Security: secrets held in a vault, access by role, data location we accept",Should,3,4,4,4
+13,Our own integration staff can learn it in a quarter,Should,3,4,3,3
+14,Source control and automated deployment for interfaces,Should,3,4,5,2
+15,New API and event-based integrations beside the message exchange,Could,1,5,5,2
+16,A partner onboarding portal,Could,1,2,2,5
+17,Dashboards the business can read without help,Could,1,3,3,4
+,Weighted score,,,75.9%,70.5%,67.1%
+,Rank,,,1,2,3 (fails a Must)

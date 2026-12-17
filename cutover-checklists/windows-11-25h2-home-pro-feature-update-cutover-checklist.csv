@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the three test PCs ran the new version for two weeks, the accounts, bank, design and line-of-business software on them work, the printers and scanners print and scan",IT provider lead,20m,Start,Thu 2027-05-20 18:00,Thu 2027-05-20 18:20,
+2,Preparation,"Check every Pro PC in the tool: enough free disk space, recent check-in, the disk encryption recovery key stored, a backup of its files from the last day",IT provider engineer,30m,1,Thu 2027-05-20 18:20,Thu 2027-05-20 18:50,
+3,Preparation,"Hold back the PCs that fail the check, each with its reason, so they are not offered the update tonight",IT provider engineer,15m,2,Thu 2027-05-20 18:50,Thu 2027-05-20 19:05,Release them with the rest once fixed
+4,Preparation,"Send the staff notice: leave PCs on and plugged in tonight, save and close work, what looks different in the morning, who to call",Office manager,10m,3,Thu 2027-05-20 19:05,Thu 2027-05-20 19:15,
+5,Go / no-go,"Checkpoint 1, release the update: test PCs signed off, notice sent, PCs checked, the office empty",IT provider lead,10m,4,Thu 2027-05-20 19:15,Thu 2027-05-20 19:25,
+6,Cutover,Release the feature update to the Pro PCs with a restart outside working hours,IT provider engineer,15m,5,Thu 2027-05-20 19:25,Thu 2027-05-20 19:40,Pause the update; PCs not yet updated stay on version 25H2
+7,Validation,"Watch the PCs report in: downloads started, installs finished, restarts done, failures by error",IT provider engineer,2h 30m,6,Thu 2027-05-20 19:40,Thu 2027-05-20 22:10,
+8,Validation,"Check the updated PCs still report to the antivirus and backup tools, with encryption on",IT provider engineer,20m,7,Thu 2027-05-20 22:10,Thu 2027-05-20 22:30,
+9,Go / no-go,"Checkpoint 2, leave the update released overnight: failures under the agreed count, no new kind of failure, the tools all reporting",IT provider lead,10m,8,Thu 2027-05-20 22:30,Thu 2027-05-20 22:40,
+10,Hypercare,"Write the morning list: PCs that failed or did not turn up, with the user and the fix for each",IT provider engineer,20m,9,Thu 2027-05-20 22:40,Thu 2027-05-20 23:00,
+11,Hypercare,"At opening time, be on site or on the phone: each user signs in, opens email and the main software, and prints once",IT provider engineer,1h 30m,10,Thu 2027-05-20 23:00,Fri 2027-05-21 00:30,
+12,Hypercare,"For a PC whose user cannot work: go back to version 25H2 within the period Windows keeps it, and hold it back until the cause is fixed",IT provider engineer,30m,11,Fri 2027-05-21 00:30,Fri 2027-05-21 01:00,
+13,Hypercare,"Work the PCs held back in task 3 and the failures of task 10: fix each and release the update, or plan a replacement",IT provider engineer,1h,12,Fri 2027-05-21 01:00,Fri 2027-05-21 02:00,
+14,Hypercare,"For each Home laptop: book a time with its user, back up its files, run the update by hand, and check sign-in, email and printing",IT provider engineer,2h 30m,13,Fri 2027-05-21 02:00,Fri 2027-05-21 04:30,
+15,Hypercare,Agree with the office manager what to do about the Home laptops before the next version: move them to Pro or replace them,IT provider lead,15m,14,Fri 2027-05-21 04:30,Fri 2027-05-21 04:45,
+16,Hypercare,"Each day for a week: report updated, pending and failed counts to the office manager",IT provider lead,10m,15,Fri 2027-05-21 04:45,Fri 2027-05-21 04:55,
+17,Hypercare,"List the PCs that have not checked in for a week, such as laptops at home or in a drawer, and find whoever has each",Office manager,20m,16,Fri 2027-05-21 04:55,Fri 2027-05-21 05:15,
+18,Hypercare,"For any PC that will still be on version 25H2 at its end of servicing: record who owns it, why, and the date of the decision on it",IT provider lead,15m,17,Fri 2027-05-21 05:15,Fri 2027-05-21 05:30,
+19,Hypercare,Review the calls of the week: the top causes and what changes for the next feature update,IT provider lead,20m,18,Fri 2027-05-21 05:30,Fri 2027-05-21 05:50,
+20,Hypercare,"Record the new version and its end of servicing in the asset list, so the next update is planned in time",IT provider lead,10m,19,Fri 2027-05-21 05:50,Fri 2027-05-21 06:00,

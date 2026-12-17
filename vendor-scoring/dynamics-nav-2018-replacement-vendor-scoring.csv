@@ -1,0 +1,20 @@
+#,Requirement,Priority,Weight,Vendor A,Vendor B,Vendor C
+1,"Sales, purchasing, inventory and finance cover how we trade today without new custom code",Must,5,4,4,5
+2,"Warehouse picking, put-away and scanning work at our order volumes",Must,5,4,3,5
+3,"Each piece of custom code we rely on is either built in, rebuilt as a supported extension, or retired by decision",Must,5,4,3,3
+4,"Open balances, items, customers, vendors and the years of history we need come over by a tested method",Must,5,5,3,4
+5,"Electronic documents our customers and tax authority require, kept current by the vendor",Must,5,4,4,0
+6,"Access by role, approvals and an audit trail our auditors accept",Must,5,5,4,4
+7,Pricing and discount rules as complex as the ones customers have today,Should,3,4,3,5
+8,"The e-commerce site, carriers and EDI partners connect through a documented interface",Should,3,4,4,5
+9,"Reports our staff change themselves, without the partner",Should,3,4,5,3
+10,"Five-year cost: subscriptions by user type, implementation, rebuilding custom code, data migration, training",Should,5,3,4,3
+11,An implementation partner with references from NAV replacements of our size and trade,Should,3,4,3,4
+12,Updates arrive on a known schedule and our extensions survive them,Should,3,4,4,3
+13,"Hosting and data location we accept, and all our data exportable when we leave",Should,3,4,4,4
+14,Staff who know NAV can learn it quickly,Should,3,5,3,3
+15,Service and returns management,Could,1,3,3,4
+16,A customer portal for orders and invoices,Could,1,3,4,4
+17,Demand forecasting inside the system,Could,1,3,3,4
+,Weighted score,,,81.7%,72.2%,72.2%
+,Rank,,,1,2,3 (fails a Must)

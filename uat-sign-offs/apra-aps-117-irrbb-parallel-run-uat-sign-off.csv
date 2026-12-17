@@ -1,0 +1,21 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Data,"Every loan, deposit and hedge in the general ledger appears in the model's input, reconciled by product",Treasury analyst,Pass,,,,OK
+TC-02,Data,Repricing dates of fixed-rate home loans match the loan system on a sample of 100,Treasury analyst,Pass,,,,OK
+TC-03,Data,"Interest rate swaps carry their notional, fixed rate and dates from the treasury system",Treasury analyst,Pass,,,,OK
+TC-04,Assumptions,Savings and transaction accounts with no maturity are spread over time by the approved behavioural assumption,Balance sheet manager,Pass,,,,OK
+TC-05,Assumptions,Prepayment of fixed-rate home loans follows the approved rate,Balance sheet manager,Pass,,,,OK
+TC-06,Assumptions,"Each assumption has an owner, a last review date and the evidence behind it",Model risk manager,Pass,,,,OK
+TC-07,Scenarios,Parallel up and down rate shocks are applied to the whole yield curve,Market risk analyst,Pass,,,,OK
+TC-08,Scenarios,Steepening and flattening scenarios move short and long rates the way the policy describes,Market risk analyst,Pass,,,,OK
+TC-09,Scenarios,A rate floor stops modelled rates falling below the level the policy sets,Market risk analyst,Pass,,,,OK
+TC-10,Measures,Economic value and earnings at risk are both computed for every scenario,Market risk analyst,Pass,,,,OK
+TC-11,Measures,The stress test scenarios run and their results are kept with the month-end,Market risk analyst,Pass,,,,OK
+TC-12,Capital,The capital charge is computed for each quarter-end of the parallel run,Capital manager,Pass,,,,OK
+TC-13,Capital,The difference between the current and revised capital charge is explained line by line,Capital manager,Pass,,,,OK
+TC-14,Reporting,The return to APRA is produced from the revised run and ties to the model output,Regulatory reporting analyst,Pass,,,,OK
+TC-15,Reporting,"The board report shows limits, use against limits and the trend over the parallel run",Balance sheet manager,Fail,Medium,Open,"The trend chart shows two months, not three",OK
+TC-16,Operations,The month-end run finishes by the second working day,Risk systems lead,Pass,,,,OK
+TC-17,Operations,A rerun of the same month gives the same numbers,Risk systems lead,Pass,,,,OK
+TC-18,Controls,Changes to assumptions and scenarios need a second person's approval in the model,Model risk manager,Pass,,,,OK
+TC-19,Controls,Independent validation of the revised model has been completed and its findings closed or accepted,Model risk manager,Pass,,,,OK
+TC-20,Controls,The current model is kept running until the first revised quarter-end is reported,Chief risk officer,Pass,,,,OK

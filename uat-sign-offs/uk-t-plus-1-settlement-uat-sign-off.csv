@@ -1,0 +1,25 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Trade capture,"Orders filled by the brokers reach the post-trade system within ten minutes, all day",Operations analyst,Pass,,,,OK
+TC-02,Trade capture,Trades done after the market close are flagged and booked the same evening,Operations analyst,Pass,,,,OK
+TC-03,Trade capture,"The intended settlement date is set to one business day after the trade for UK shares, gilts and funds traded on a UK venue",Settlements lead,Pass,,,,OK
+TC-04,Trade capture,Bank holidays in the UK calendar push the settlement date to the next business day,Static data lead,Pass,,,,OK
+TC-05,Allocation,Block trades are allocated to client accounts on trade date,Dealing manager,Pass,,,,OK
+TC-06,Allocation,An allocation rejected by the broker is corrected and resent the same day,Operations analyst,Pass,,,,OK
+TC-07,Confirmation,"Broker confirmations are matched on trade date, and unmatched ones raise an alert before 18:00",Operations analyst,Pass,,,,OK
+TC-08,Settlement,Settlement instructions for UK shares reach the custodian before its trade date cut-off,Settlements lead,Pass,,,,OK
+TC-09,Settlement,"Standing settlement instructions are read from the updated static data, not from the old spreadsheet",Static data lead,Pass,,,,OK
+TC-10,Settlement,A trade with missing settlement details is stopped and shown on the exceptions list,Settlements lead,Fail,Medium,Open,The trade was stopped but the list showed it only the next morning,OK
+TC-11,Settlement,Overseas trades keep their own market's settlement cycle and are not moved to T+1 by mistake,Settlements lead,Pass,,,,OK
+TC-12,Settlement,"Repo and stock lending trades are left on their agreed dates, as the exemption allows",Treasury analyst,Pass,,,,OK
+TC-13,Funding,The cash forecast for the next day includes every trade settling at T+1,Treasury analyst,Pass,,,,OK
+TC-14,Funding,Sales from portfolios held in another currency have their foreign exchange booked in time to settle,Treasury analyst,Fail,High,Open,The foreign exchange is still booked in the batch on the morning after the trade,OK
+TC-15,Client cash,A client buying with cash still to arrive is warned on the order screen that it must clear by the next day,Client services lead,Pass,,,,OK
+TC-16,Client cash,Sale proceeds are credited to the client account on the settlement date,Client money manager,Pass,,,,OK
+TC-17,Client cash,The daily client money reconciliation balances with trades settling a day sooner,Client money manager,Pass,,,,OK
+TC-18,Corporate actions,Dividend entitlements follow the new record and ex dates for trades around them,Corporate actions lead,Pass,,,,OK
+TC-19,Fails,A failed settlement raises an alert on the morning of the settlement date and is chased that day,Settlements lead,Pass,,,,OK
+TC-20,Fails,Penalties or claims for a late settlement are recorded against the trade,Operations analyst,Pass,,,,OK
+TC-21,Reporting,Transaction reports carry the right trade and settlement dates,Compliance analyst,Pass,,,,OK
+TC-22,Reporting,Contract notes sent to clients show the T+1 settlement date,Client services lead,Pass,,,,OK
+TC-23,Industry testing,Instructions settle in the custodian's market-wide test window with the new dates,Settlements lead,Blocked,,,Waiting for the custodian's test window in June 2027,OK
+TC-24,Operations,The evening team can clear the day's exceptions before the custodian's cut-off on a busy day,Operations manager,Pass,,,,OK

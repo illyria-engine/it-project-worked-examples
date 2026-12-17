@@ -1,0 +1,23 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Exposure classes,"Every banking book exposure is mapped to one exposure class, with none left unmapped",Regulatory reporting lead,Pass,,,,OK
+TC-02,Exposure classes,"Exposure is taken net of specific provisions, including partial write-offs, before the risk weight is applied",Finance controller,Pass,,,,OK
+TC-03,Corporates,A rated corporate takes the long-term risk weight for its rating from the new table,Credit risk analyst,Pass,,,,OK
+TC-04,Corporates,"An unrated corporate takes 100%, and 150% when the bank's banking system exposure is above Rs 500 crore",Credit risk analyst,Pass,,,,OK
+TC-05,Corporates,A project finance loan stays at 130% until it has positive net cash flow and has started to repay,Credit risk analyst,Fail,Medium,Open,The loan moved to the operational weight on its commissioning date alone,OK
+TC-06,Regulatory retail,A small business loan meeting all four criteria takes 75%,Retail risk analyst,Pass,,,,OK
+TC-07,Regulatory retail,A loan above Rs 10 crore to one counterparty is excluded from regulatory retail,Retail risk analyst,Pass,,,,OK
+TC-08,Regulatory retail,Personal loans and non-transactor credit cards are kept out of regulatory retail and take 125%,Retail risk analyst,Pass,,,,OK
+TC-09,Housing loans,A housing loan to an individual takes the risk weight of its loan to value band,Retail risk analyst,Fail,Critical,Open,"Property values are not refreshed, so loans fall in the wrong band",OK
+TC-10,Housing loans,A third housing loan to the same individual takes the higher table,Retail risk analyst,Pass,,,,OK
+TC-11,Housing loans,Undrawn commitments are counted in the loan to value ratio,Retail risk analyst,Pass,,,,OK
+TC-12,Real estate,"A commercial real estate loan under the acquisition, development and construction rules takes its own risk weight",Credit risk analyst,Pass,,,,OK
+TC-13,Real estate,A property is flagged for revaluation when it has not been monitored for three years,Credit operations lead,Pass,,,,OK
+TC-14,Non-performing assets,"The unsecured part of a non-performing loan takes 150%, 100% or 50% by the share covered by provisions",Credit risk analyst,Pass,,,,OK
+TC-15,Non-performing assets,A guarantee stops reducing the risk weight once the exposure is non-performing,Credit risk analyst,Pass,,,,OK
+TC-16,Guarantees,A guaranteed exposure takes the guarantor's risk weight on the protected part and its own on the rest,Credit risk analyst,Pass,,,,OK
+TC-17,Guarantees,A claim guaranteed by the Central Government takes 0% and one guaranteed by a State Government takes 20%,Credit risk analyst,Pass,,,,OK
+TC-18,Collateral,Cash collateral in the same currency is applied with no haircut under the comprehensive approach,Treasury analyst,Pass,,,,OK
+TC-19,Collateral,A securities haircut is applied for the holding period of the transaction type,Treasury analyst,Blocked,,,Waiting for the market data feed that gives the securities ratings,OK
+TC-20,Reporting,The capital adequacy return shows risk weighted assets by exposure class and agrees with the ledger,Regulatory reporting lead,Pass,,,,OK
+TC-21,Reporting,"Total risk weighted assets from the new engine are explained against the current engine, line by line",Finance controller,Pass,,,,OK
+TC-22,Operations,The month-end run finishes inside the reporting window with the new engine,Operations manager,Pass,,,,OK

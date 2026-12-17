@@ -1,0 +1,19 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the application ran its load test against the new cache, the client libraries and settings were tested with it, the rollback was rehearsed",Cutover lead,20m,Start,Mon 2027-06-07 22:00,Mon 2027-06-07 22:20,
+2,Preparation,Freeze releases of the application,Release manager,10m,1,Mon 2027-06-07 22:20,Mon 2027-06-07 22:30,Lift the freeze
+3,Preparation,"Check the new cache's network access, encryption settings and access keys or identities match what the application expects",Platform engineer,30m,2,Mon 2027-06-07 22:30,Mon 2027-06-07 23:00,
+4,Preparation,"Record the before pictures: cache hits and misses, memory used, connections, response times of the shop's main pages",Operations lead,15m,3,Mon 2027-06-07 23:00,Mon 2027-06-07 23:15,
+5,Preparation,Put up the notice on the shop that customers may be asked to sign in again tonight,Ecommerce manager,10m,4,Mon 2027-06-07 23:15,Mon 2027-06-07 23:25,Take the notice down
+6,Go / no-go,"Checkpoint 1, start the move: settings match, the notice is up, monitoring watches both caches",Cutover lead,10m,5,Mon 2027-06-07 23:25,Mon 2027-06-07 23:35,
+7,Cutover,Copy the baskets from the old cache to the new one with the tested script,Platform engineer,30m,6,Mon 2027-06-07 23:35,Tue 2027-06-08 00:05,Nothing to undo: the old cache is untouched
+8,Cutover,Change the application's cache connection setting to the new cache and restart the web servers one at a time,Platform engineer,30m,7,Tue 2027-06-08 00:05,Tue 2027-06-08 00:35,Set the connection back to the old cache and restart the web servers one at a time
+9,Cutover,"Copy the baskets changed during the switch, from the old cache to the new one",Platform engineer,15m,8,Tue 2027-06-08 00:35,Tue 2027-06-08 00:50,
+10,Validation,"Watch the new cache fill: misses fall, memory rises, the database load returns to normal",Operations lead,30m,9,Tue 2027-06-08 00:50,Tue 2027-06-08 01:20,
+11,Validation,"Test the shop end to end: browse, sign in, add to basket, pay, see the order",Key users,30m,10,Tue 2027-06-08 01:20,Tue 2027-06-08 01:50,
+12,Validation,"Check background jobs that use the cache: price updates, stock counts, the search index",Application owner,20m,10,Tue 2027-06-08 01:20,Tue 2027-06-08 01:40,
+13,Validation,"Compare with the before pictures: page response times, errors, connections",Operations lead,15m,11,Tue 2027-06-08 01:50,Tue 2027-06-08 02:05,
+14,Go / no-go,"Checkpoint 2: keep the new cache, or point the application back at the old one, which still holds the old data",Application owner,15m,13,Tue 2027-06-08 02:05,Tue 2027-06-08 02:20,
+15,Hypercare,Take down the notice on the shop,Ecommerce manager,5m,14,Tue 2027-06-08 02:20,Tue 2027-06-08 02:25,
+16,Hypercare,Keep the old cache running but unused for a week; set the date it is deleted and put it in the calendar,Platform engineer,10m,15,Tue 2027-06-08 02:25,Tue 2027-06-08 02:35,
+17,Hypercare,"Hand over to the on-call engineer: what to watch at the morning peak, the way back, and who decides to use it",Operations lead,15m,16,Tue 2027-06-08 02:35,Tue 2027-06-08 02:50,
+18,Hypercare,"Book the review of the first week: memory, evictions, connections and cost against the old cache",Application owner,10m,17,Tue 2027-06-08 02:50,Tue 2027-06-08 03:00,

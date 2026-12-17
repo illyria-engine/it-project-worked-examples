@@ -1,0 +1,18 @@
+#,Requirement,Priority,Weight,Product A,Product B,Product C
+1,"Files accounts straight to Companies House through its software filing service, with the filing receipt kept",Must,5,5,5,0
+2,Produces accounts in iXBRL that pass Companies House's checks for micro-entity and small company accounts,Must,5,4,5,3
+3,Files revised accounts as well as first accounts,Must,5,4,4,2
+4,Uses the practice's presenter account and each client's authentication code without them being typed for every filing,Must,5,5,4,2
+5,Live and tested with our own clients well before 1 April 2028,Must,5,4,4,5
+6,"Three-year cost: licences for eight users and per-filing fees, for about 180 companies a year",Should,5,4,3,5
+7,Takes the trial balance from our bookkeeping and tax software without rekeying,Should,3,5,3,1
+8,"The same figures feed the corporation tax return, so the accounts and the return agree",Should,3,5,3,0
+9,A client can approve the accounts online before they are filed,Should,3,3,4,0
+10,Shows each client's filing deadline and the status of each filing on one screen,Should,3,4,4,1
+11,Handles group companies' package accounts in the ZIP format Companies House accepts,Should,3,2,4,0
+12,"Support by phone in UK working hours, with help in the busy weeks before deadlines",Should,3,4,3,2
+13,Templates for dormant company accounts,Could,1,4,4,3
+14,Imports last year's accounts for the comparatives,Could,1,4,5,1
+15,"Works in a browser, so staff can file from home",Could,1,5,2,4
+,Weighted score,,,83.1%,78%,41.2%
+,Rank,,,1,2,3 (fails a Must)

@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the pilot kiosk, lab PC and shop-floor station ran a full week on Windows 11 LTSC with their application and hardware; the image is approved",Cutover lead,20m,Start,Fri 2027-01-08 18:00,Fri 2027-01-08 18:20,
+2,Preparation,Tell the site managers which stations will be out of use over the weekend and when they come back,Service desk lead,10m,1,Fri 2027-01-08 18:20,Fri 2027-01-08 18:30,
+3,Preparation,"Check every device in scope is reachable, on power and has the drivers and licence it needs; list the ones that are not",Endpoint engineer,30m,2,Fri 2027-01-08 18:30,Fri 2027-01-08 19:00,
+4,Preparation,"Take a backup of each device's local settings, application configuration and any data kept on the device; confirm one restores",Endpoint engineer,45m,3,Fri 2027-01-08 19:00,Fri 2027-01-08 19:45,
+5,Preparation,Pause other software deployments to these devices for the weekend,Endpoint lead,10m,4,Fri 2027-01-08 19:45,Fri 2027-01-08 19:55,Resume the deployments
+6,Go / no-go,"Checkpoint 1, start the wave: at least 36 of 40 devices ready, the rest named and moved to the next window",Cutover lead,10m,5,Fri 2027-01-08 19:55,Fri 2027-01-08 20:05,
+7,Cutover,"Reimage the first six devices, two of each kind, and watch them finish",Endpoint engineer,1h,6,Fri 2027-01-08 20:05,Fri 2027-01-08 21:05,Restore the saved Windows 10 image and settings on the affected devices
+8,Validation,"On the first six: start the application, use the scanner or controller link, print, and confirm the kiosk mode and the lock-down policy hold",Application owner,30m,7,Fri 2027-01-08 21:05,Fri 2027-01-08 21:35,
+9,Cutover,Reimage the remaining devices in two batches,Endpoint engineer,3h,8,Fri 2027-01-08 21:35,Sat 2027-01-09 00:35,Restore the saved Windows 10 image and settings on the affected devices
+10,Cutover,"Install the application, the device drivers and the hardware software from the approved package on every device",Endpoint engineer,1h,9,Sat 2027-01-09 00:35,Sat 2027-01-09 01:35,
+11,Cutover,Apply the security baseline and confirm each device reports in to management and to the security tools,Security engineer,45m,10,Sat 2027-01-09 01:35,Sat 2027-01-09 02:20,
+12,Validation,"Compare the device list with the management console: every device on Windows 11 LTSC, compliant, with the agreed build",Endpoint lead,30m,11,Sat 2027-01-09 02:20,Sat 2027-01-09 02:50,
+13,Validation,"Sample test by station users on ten devices across kiosks, lab and floor: sign in or auto-start, application, hardware, network shares",Station users,1h,12,Sat 2027-01-09 02:50,Sat 2027-01-09 03:50,
+14,Go / no-go,"Checkpoint 2: open on Monday as planned, or put back the devices that failed and run them on Windows 10 LTSC 2021 until the next window",Cutover lead,15m,13,Sat 2027-01-09 03:50,Sat 2027-01-09 04:05,
+15,Cutover,Resume the software deployments paused in task 5,Endpoint lead,10m,14,Sat 2027-01-09 04:05,Sat 2027-01-09 04:15,
+16,Hypercare,"Hand the Monday list to the service desk: devices not moved, with their station and owner, and who decides on each one",Endpoint lead,15m,15,Sat 2027-01-09 04:15,Sat 2027-01-09 04:30,
+17,Hypercare,"Prepare Monday's floor walk: two people on site for the first two hours, with a printed list of known issues and fixes",Service desk lead,20m,15,Sat 2027-01-09 04:15,Sat 2027-01-09 04:35,
+18,Hypercare,Set up a tag for calls from this site in the first week so the count is visible,Service desk lead,10m,17,Sat 2027-01-09 04:35,Sat 2027-01-09 04:45,
+19,Hypercare,"For any device still on Windows 10 LTSC 2021: record who owns it, why it stays and the date of the decision to move it or to cover it with a paid Extended Security Update year",Security lead,15m,18,Sat 2027-01-09 04:45,Sat 2027-01-09 05:00,
+20,Hypercare,Report the count of Windows 10 LTSC 2021 devices left in the whole estate to the programme board,Endpoint lead,15m,19,Sat 2027-01-09 05:00,Sat 2027-01-09 05:15,

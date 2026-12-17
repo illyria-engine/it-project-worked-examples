@@ -1,0 +1,23 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the new pair in step, all 30 virtual systems pushed from the management server, tonight's eight customers told in writing two weeks ago, the change approved",Cutover lead,15m,Start,Sat 2028-05-20 23:00,Sat 2028-05-20 23:15,
+2,Preparation,"Save the before pictures for each of the eight customers: sessions, throughput, VPN tunnels, NAT and the hit counts of their busiest rules",Firewall engineer,30m,1,Sat 2028-05-20 23:15,Sat 2028-05-20 23:45,
+3,Preparation,"Check the new pair's routes to both upstream networks are up and carry only the provider's shared addresses so far, not the customers' ranges",Network engineer,15m,2,Sat 2028-05-20 23:45,Sun 2028-05-21 00:00,
+4,Preparation,Open the customer status page notice for tonight's window and put the eight customers' monitoring into maintenance mode,Service desk lead,10m,3,Sun 2028-05-21 00:00,Sun 2028-05-21 00:10,"Close the notice, take the monitoring out of maintenance mode, and tell the customers the window is off"
+5,Go / no-go,"Checkpoint 1: the before pictures saved, the new pair's upstream routes clean, no incident open for any of the eight customers",Cutover lead,10m,4,Sun 2028-05-21 00:10,Sun 2028-05-21 00:20,
+6,Cutover,Customer 1: move its network segment from the old pair to the new pair on the data centre switches,Network engineer,10m,5,Sun 2028-05-21 00:20,Sun 2028-05-21 00:30,Move the segment back to the old pair
+7,Cutover,Customer 1: announce its address range from the new pair to the upstream networks and withdraw it from the old pair,Network engineer,10m,6,Sun 2028-05-21 00:30,Sun 2028-05-21 00:40,Announce the range from the old pair again and withdraw it from the new one
+8,Cutover,Customer 1: bring up its site-to-site VPNs on the new pair and check each tunnel passes traffic,Firewall engineer,15m,7,Sun 2028-05-21 00:40,Sun 2028-05-21 00:55,Bring the tunnels up on the old pair again
+9,Validation,"Customer 1: run its test list from outside and inside, and check NAT, the rules and the logs give the expected results",Firewall engineer,20m,8,Sun 2028-05-21 00:55,Sun 2028-05-21 01:15,
+10,Go / no-go,"Checkpoint 2: customer 1 stays on the new pair, or goes back, before any other customer moves",Cutover lead,10m,9,Sun 2028-05-21 01:15,Sun 2028-05-21 01:25,
+11,Cutover,"Customers 2 to 8: move each one's segment, address range and VPNs the same way, one customer at a time",Network engineer,3h 30m,10,Sun 2028-05-21 01:25,Sun 2028-05-21 04:55,Move only the failing customer back to the old pair by its three steps
+12,Validation,"Customers 2 to 8: run each customer's test list after it moves, before the next one starts",Firewall engineer,2h 20m,11,Sun 2028-05-21 04:55,Sun 2028-05-21 07:15,
+13,Validation,"Check the upstream networks see each moved range once, from the new pair only",Network engineer,15m,12,Sun 2028-05-21 07:15,Sun 2028-05-21 07:30,
+14,Validation,"Run the throughput test across the new pair with all eight customers' traffic and threat prevention on, and compare with the before pictures",Firewall engineer,30m,13,Sun 2028-05-21 07:30,Sun 2028-05-21 08:00,
+15,Validation,"Fail the new pair over and back, and check the eight customers' sessions and VPNs stay up",Firewall engineer,20m,14,Sun 2028-05-21 08:00,Sun 2028-05-21 08:20,
+16,Hypercare,Take the eight customers' monitoring out of maintenance mode and close the status page notice,Service desk lead,10m,15,Sun 2028-05-21 08:20,Sun 2028-05-21 08:30,
+17,Hypercare,"Email each of the eight customers that their move is done, with the time and whom to call",Account manager,20m,16,Sun 2028-05-21 08:30,Sun 2028-05-21 08:50,
+18,Hypercare,"Watch the eight customers' sessions, throughput and VPNs through the Monday morning peak",Firewall engineer,2h,17,Sun 2028-05-21 08:50,Sun 2028-05-21 10:50,
+19,Hypercare,Compare the hit counts of each customer's busiest rules after a week with the before pictures,Firewall engineer,30m,18,Sun 2028-05-21 10:50,Sun 2028-05-21 11:20,
+20,Hypercare,"Remove the eight moved virtual systems from the old pair only after the last night, so any customer can still go back until then",Firewall engineer,20m,19,Sun 2028-05-21 11:20,Sun 2028-05-21 11:40,
+21,Hypercare,Write down what slowed tonight's moves and change the plan for nights two to four,Cutover lead,20m,20,Sun 2028-05-21 11:40,Sun 2028-05-21 12:00,
+22,Hypercare,Close tonight's change with the before and after pictures and each customer's test results,Cutover lead,10m,21,Sun 2028-05-21 12:00,Sun 2028-05-21 12:10,

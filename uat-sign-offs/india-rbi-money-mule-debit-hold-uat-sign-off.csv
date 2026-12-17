@@ -1,0 +1,25 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Placing the hold,An alert from the fraud system opens a case; no hold is placed until an officer at the approved level signs it,Fraud analyst,Pass,,,,OK
+TC-02,Placing the hold,An officer below the approved level cannot approve a hold,Fraud operations manager,Pass,,,,OK
+TC-03,Placing the hold,"The hold blocks debits up to the suspected amount, not the whole account, where the bank's policy says so",Core banking analyst,Pass,,,,OK
+TC-04,Placing the hold,The case records the reasons for the suspicion and the evidence the officer relied on,Fraud analyst,Pass,,,,OK
+TC-05,Placing the hold,Credits still reach the account while the debit hold is in place,Core banking analyst,Pass,,,,OK
+TC-06,Telling the customer,"A customer who banks digitally is told at once by app message and SMS, with the reasons and how to have the hold removed",Customer communications lead,Pass,,,,OK
+TC-07,Telling the customer,A customer with no digital contact is told by the end of the next working day,Branch operations manager,Fail,Medium,Open,The branch letter job runs only twice a week,OK
+TC-08,Telling the customer,The notice asks for an explanation within 7 calendar days and says how to give it,Customer communications lead,Pass,,,,OK
+TC-09,Review,"An explanation received through the app, a branch or email is attached to the case the same day",Fraud analyst,Pass,,,,OK
+TC-10,Review,The case shows the 7-day limit for the bank's decision from the day the explanation arrived,Fraud operations manager,Pass,,,,OK
+TC-11,Review,A satisfactory explanation: the hold is removed and the customer is told,Fraud analyst,Pass,,,,OK
+TC-12,Review,An unsatisfactory explanation: the hold stays and the case moves to police reporting,Fraud analyst,Pass,,,,OK
+TC-13,Review,No explanation within 7 days: the hold stays and the case moves to police reporting,Fraud analyst,Pass,,,,OK
+TC-14,Police reporting,The report to the police authority with jurisdiction is made from the case with its evidence attached,Principal officer,Blocked,,,The test address for the police reporting channel is not yet issued,OK
+TC-15,Police reporting,Enhanced due diligence opens as a task when the case is reported to the police,Compliance analyst,Pass,,,,OK
+TC-16,Police reporting,A direction from the police is recorded on the case and stops any automatic release,Fraud operations manager,Fail,Critical,Open,The release job ignored the direction field,OK
+TC-17,Release,No police direction within 30 calendar days and due diligence complete: the hold is removed on the 31st day,Core banking analyst,Pass,,,,OK
+TC-18,Release,No police direction but due diligence not complete: the account follows the bank's rules for inoperative accounts,Compliance analyst,Pass,,,,OK
+TC-19,Release,A hold removed by any route tells the customer and closes the case with its reason,Fraud analyst,Pass,,,,OK
+TC-20,Complaints,A complaint about a hold reaches the nodal officer and shows the 30-day limit for resolving it,Customer service manager,Pass,,,,OK
+TC-21,Records,"Every step of the case, with who did it and when, is kept and found again by account number",Compliance analyst,Pass,,,,OK
+TC-22,Records,Case records are kept for five years and cannot be deleted before then,Records manager,Pass,,,,OK
+TC-23,Reporting,"A daily list of holds by age, stage and days left on each limit can be run",Fraud operations manager,Pass,,,,OK
+TC-24,Reporting,"A monthly count of holds placed, removed, reported and complained about goes to the risk committee",Chief compliance officer,Pass,,,,OK

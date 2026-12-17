@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,AI systems in use are missed because they arrived inside software bought for something else,Data governance lead,5,4,20,Open,2027-01-29,"Inventory from procurement records, supplier release notes and a survey of every department, not from IT's list alone"
+R-07,Risk,Readiness work is owned by compliance alone and the system owners are not involved,Project sponsor,4,4,16,Open,2027-01-22,"A named owner per in-scope system, from the business that uses it"
+R-03,Risk,The hiring tool's supplier cannot provide the documentation and logs we need as a user,Vendor manager,4,4,16,Open,2027-02-05,Ask in writing what the supplier will provide and when; plan a replacement if the answer is no
+R-04,Risk,Human oversight exists on paper: reviewers approve the model's decision without looking,Credit risk lead,4,4,16,Open,2027-03-05,"Define what a reviewer must check, sample their decisions, and record overrides"
+R-02,Risk,A system is classed as not high-risk on a quick reading and later found to be in scope,Compliance lead,3,5,15,Open,2027-02-12,"Counsel reviews the classification of every system that touches hiring, credit or access to services"
+R-05,Risk,The credit model's training data cannot be shown to be relevant and free of known bias,Data science lead,3,5,15,Open,2027-03-12,Document the data sources and the bias tests run; fill the gaps before the next model release
+R-09,Risk,New AI features keep arriving after the inventory is finished,Data governance lead,5,3,15,Open,2027-03-19,"An AI question added to the purchasing and change process, so new systems enter the inventory as they arrive"
+R-06,Risk,Logs of the systems' decisions are not kept long enough or cannot be searched,Platform lead,3,4,12,Open,2027-02-19,Agree the retention with counsel; test retrieval of one decision from a year ago
+R-08,Risk,Staff are not told that they are being assessed by an AI system where they should be,HR lead,3,3,9,Open,2027-03-05,Counsel to say what notice is due; update candidate and employee notices
+R-10,Risk,Dates or obligations change again before they apply,Compliance lead,3,3,9,Monitoring,2027-04-02,Counsel watches the Commission's page and guidance; the plan is reviewed each quarter
+A-01,Assumption,"We are a deployer, not a provider, of the hiring tool",Legal counsel,,,,Open,2027-01-29,"Counsel to confirm, given how much we configure it"
+A-02,Assumption,The credit model counts as a high-risk system we provide to ourselves,Legal counsel,,,,Open,2027-01-29,Counsel to confirm and list the provider duties that follow
+A-03,Assumption,The existing model risk framework can carry most of the new evidence,Credit risk lead,,,,Open,2027-02-26,Map the framework's documents to what counsel says is needed
+I-01,Issue,No register of AI systems exists today,Data governance lead,5,4,20,Open,2027-01-22,Start the register with the two known systems; add the rest as the inventory finds them
+I-02,Issue,The credit model's original developer has left and its documentation is thin,Data science lead,5,4,20,Open,2027-02-12,Rebuild the documentation from the code and the validation reports
+D-01,Dependency,Counsel's opinion on the classification of each system,Compliance lead,,,,Open,2027-02-12,Engaged; first opinions due in six weeks
+D-02,Dependency,The hiring tool's supplier answers the documentation questions,Vendor manager,,,,Open,2027-02-26,Questions sent; follow-up at the quarterly review
+D-03,Dependency,Budget for the logging changes and the documentation work,Project sponsor,,,,Open,2027-03-05,Estimate after the inventory and classification

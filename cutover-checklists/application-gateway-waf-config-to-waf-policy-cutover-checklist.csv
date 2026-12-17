@@ -1,0 +1,20 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the script run on a copy of each gateway, each test policy compared with its WAF config line by line, the service owners reachable",Cutover lead,15m,Start,Thu 2027-02-18 21:00,Thu 2027-02-18 21:15,
+2,Preparation,Freeze changes: no change to the four gateways or their firewall settings until the window closes,Release manager,10m,1,Thu 2027-02-18 21:15,Thu 2027-02-18 21:25,
+3,Preparation,"Export each gateway's settings to the network repository, with its WAF config: rule set and version, disabled rules, exclusions, mode, request size limits",Network engineer,20m,2,Thu 2027-02-18 21:25,Thu 2027-02-18 21:45,
+4,Preparation,"Record the before pictures: requests, blocked requests and matched rules per gateway for the last week, and the backend health of each",Security analyst,20m,3,Thu 2027-02-18 21:45,Thu 2027-02-18 22:05,
+5,Go / no-go,"Checkpoint 1: all four gateways healthy, the exports saved, the comparison of each test policy signed off, the rollback read through",Cutover lead,10m,4,Thu 2027-02-18 22:05,Thu 2027-02-18 22:15,
+6,Cutover,"Run the migration script for the partner API gateway, making a WAF policy from its WAF config and associating it",Network engineer,20m,5,Thu 2027-02-18 22:15,Thu 2027-02-18 22:35,"Associate the exact copy of the old settings made on the test copy, which blocks as the WAF config did"
+7,Validation,"Compare the new policy with the exported WAF config line by line, and check it is in Prevention mode, not Detection",Security analyst,15m,6,Thu 2027-02-18 22:35,Thu 2027-02-18 22:50,
+8,Validation,"Send the test requests to the partner API: normal calls pass, the known attack strings are blocked, and the blocked count follows the before pictures",Security analyst,20m,7,Thu 2027-02-18 22:50,Thu 2027-02-18 23:10,
+9,Go / no-go,"Checkpoint 2: move the other three gateways, or stop with one on a policy and three still on WAF config",Cutover lead,10m,8,Thu 2027-02-18 23:10,Thu 2027-02-18 23:20,
+10,Cutover,"Run the migration script for the claims upload gateway, and check the request size limit and the file upload exclusions came across",Network engineer,25m,9,Thu 2027-02-18 23:20,Thu 2027-02-18 23:45,Associate the exact copy of its old settings made on the test copy
+11,Cutover,Run the migration script for the broker portal gateway,Network engineer,20m,10,Thu 2027-02-18 23:45,Fri 2027-02-19 00:05,Associate the exact copy of its old settings made on the test copy
+12,Cutover,"Run the migration script for the customer portal gateway, the busiest, last",Network engineer,20m,11,Fri 2027-02-19 00:05,Fri 2027-02-19 00:25,Associate the exact copy of its old settings made on the test copy
+13,Validation,"Compare each of the three new policies with its export, and check each is in Prevention mode",Security analyst,30m,12,Fri 2027-02-19 00:25,Fri 2027-02-19 00:55,
+14,Validation,"Run the test script on the three sites: a sign-in, a quote, a claim with an upload, a broker search; and the known attack strings, which must be blocked",Key users,40m,13,Fri 2027-02-19 00:55,Fri 2027-02-19 01:35,
+15,Validation,"Check the firewall logs still reach the security monitoring tool from all four gateways, under the policy names",Security analyst,15m,14,Fri 2027-02-19 01:35,Fri 2027-02-19 01:50,
+16,Hypercare,Lift the change freeze and tell the service desk that firewall changes are now made in the WAF policies,Release manager,10m,15,Fri 2027-02-19 01:50,Fri 2027-02-19 02:00,
+17,Hypercare,"Watch blocked requests and backend errors per gateway through the next morning's peak, against the before pictures",Security analyst,3h,16,Fri 2027-02-19 02:00,Fri 2027-02-19 05:00,
+18,Hypercare,"Update the infrastructure templates so they deploy the gateways with the policies, and no template still writes a WAF config",Network engineer,45m,17,Fri 2027-02-19 05:00,Fri 2027-02-19 05:45,
+19,Hypercare,Hand over to on call with the rollback steps and close the window,Cutover lead,10m,18,Fri 2027-02-19 05:45,Fri 2027-02-19 05:55,

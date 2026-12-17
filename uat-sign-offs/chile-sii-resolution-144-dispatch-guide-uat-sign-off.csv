@@ -1,0 +1,23 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Own transport,A dispatch guide for our own truck carries the actual origin and destination addresses of the goods,Logistics coordinator,Pass,,,,OK
+TC-02,Own transport,The guide carries the driver's identity number and the vehicle licence plate from the day's route plan,Logistics coordinator,Pass,,,,OK
+TC-03,Own transport,"The guide describes the load in the terms the resolution asks for, not only the item codes",Warehouse supervisor,Fail,Medium,Open,Mixed pallets show only the first product line,OK
+TC-04,Own transport,"A truck swapped at the last minute: the guide shows the plate of the truck that left, not the planned one",Dispatch clerk,Pass,,,,OK
+TC-05,Own transport,A route with six drops: each guide names its own destination,Dispatch clerk,Pass,,,,OK
+TC-06,Outsourced carrier,A guide for goods moved by a carrier names the carrier and its tax identity,Logistics coordinator,Pass,,,,OK
+TC-07,Outsourced carrier,"When the carrier has not yet named the driver, the guide is held, not sent without the data",Logistics coordinator,Fail,High,Open,The guide was issued with the driver field empty,OK
+TC-08,Outsourced carrier,Driver and plate sent later by the carrier are added through the SII's route for completing outsourced transport data,Systems analyst,Blocked,,,Waiting for the provider's release that uses the SII's new service,OK
+TC-09,Outsourced carrier,The carrier's file of drivers and plates is read in each morning without retyping,Dispatch clerk,Pass,,,,OK
+TC-10,Invoices,An invoice that also serves as the dispatch document carries the same transport data as a guide,Billing clerk,Pass,,,,OK
+TC-11,Invoices,"An invoice for a service with no goods moved goes out as before, without transport fields",Billing clerk,Pass,,,,OK
+TC-12,Invoices,An invoice that refers to several earlier dispatch guides lists each of them,Billing clerk,Pass,,,,OK
+TC-13,Special cases,"A transfer between our own warehouses, with no sale, carries the transport data too",Warehouse supervisor,Pass,,,,OK
+TC-14,Special cases,Goods returned by a customer on our truck get a guide with the right origin and destination,Warehouse supervisor,Pass,,,,OK
+TC-15,Special cases,A customer collects at our warehouse in their own vehicle: the guide follows the rule the tax team chose,Tax accountant,Pass,,,,OK
+TC-16,Corrections,"A guide with a wrong plate is corrected by the document the SII rules allow, linked to the first",Tax accountant,Fail,Medium,Open,The correction loses the link to the original guide,OK
+TC-17,Corrections,A cancelled delivery: the guide is voided and the goods are not shown as moved,Dispatch clerk,Pass,,,,OK
+TC-18,Validation,Every test document is accepted by the SII's validation with the new fields filled,Systems analyst,Pass,,,,OK
+TC-19,Validation,"A document with an invalid identity number is stopped before sending, with a clear message",Systems analyst,Pass,,,,OK
+TC-20,Master data,Every truck in the fleet list has a plate in the format the SII accepts,Fleet manager,Pass,,,,OK
+TC-21,Reporting,"A daily list of guides sent, accepted, rejected and still waiting for carrier data can be run",Logistics coordinator,Pass,,,,OK
+TC-22,Reporting,The monthly tax figures for the test period agree with the documents issued,Tax accountant,Pass,,,,OK

@@ -1,0 +1,23 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the upgrade was rehearsed twice on restored copies and timed, the application's maker supports the target release, the new servers passed their checks, the change was approved",Cutover lead,20m,Start,Sat 2027-04-17 20:00,Sat 2027-04-17 20:20,
+2,Preparation,Tell users and the service desk the outage has started; put monitoring and alarms into maintenance mode,Service desk lead,10m,1,Sat 2027-04-17 20:20,Sat 2027-04-17 20:30,Take monitoring out of maintenance mode
+3,Preparation,"Check the old database: no failed jobs, no invalid objects beyond the known list, the last backup restored cleanly in the rehearsal",Database admin,20m,2,Sat 2027-04-17 20:30,Sat 2027-04-17 20:50,
+4,Go / no-go,"Checkpoint 1, stop the writes: rehearsal times met, new servers ready, the way back agreed",Cutover lead,10m,3,Sat 2027-04-17 20:50,Sat 2027-04-17 21:00,
+5,Cutover,"Stop the application servers, batch jobs, interfaces and reports that connect, and confirm no user sessions are left",Application owner,20m,4,Sat 2027-04-17 21:00,Sat 2027-04-17 21:20,Start them again against the old database
+6,Cutover,"Record the before pictures on the old database: row counts of the key tables, the control totals finance chose, the count of invalid objects, the last order number",Data lead,20m,5,Sat 2027-04-17 21:20,Sat 2027-04-17 21:40,
+7,Cutover,Take the final full backup of the old database and check it completed without errors,Database admin,1h 30m,6,Sat 2027-04-17 21:40,Sat 2027-04-17 23:10,
+8,Cutover,"Put the old database in read only mode, so nothing can write to it by mistake while it waits as the way back",Database admin,10m,7,Sat 2027-04-17 23:10,Sat 2027-04-17 23:20,Open the old database for writes again
+9,Cutover,Restore the final backup on the new servers,Database admin,2h 30m,8,Sat 2027-04-17 23:20,Sun 2027-04-18 01:50,
+10,Cutover,"Run the upgrade to the target release on the restored database, as rehearsed, and keep its log",Database admin,2h,9,Sun 2027-04-18 01:50,Sun 2027-04-18 03:50,
+11,Cutover,Recompile invalid objects and compare the count with the before picture of task 6,Database admin,30m,10,Sun 2027-04-18 03:50,Sun 2027-04-18 04:20,
+12,Validation,"Reconcile the new database to the before pictures of task 6: row counts, control totals, the last order number",Data lead,40m,11,Sun 2027-04-18 04:20,Sun 2027-04-18 05:00,
+13,Validation,"Technical checks: the upgrade log has no errors, statistics gathered, backups of the new database start, the standby is built and in step",Database admin,1h,11,Sun 2027-04-18 04:20,Sun 2027-04-18 05:20,
+14,Cutover,Point the application's connection settings at the new database and start the application servers,Application owner,20m,13,Sun 2027-04-18 05:20,Sun 2027-04-18 05:40,Point the settings back at the old database
+15,Validation,"Smoke test by key users: sign in, create and change an order, run an invoice, the slowest known report",Key users,45m,14,Sun 2027-04-18 05:40,Sun 2027-04-18 06:25,
+16,Validation,Compare the response of the ten heaviest statements with the baseline taken on the old database,Database admin,30m,14,Sun 2027-04-18 05:40,Sun 2027-04-18 06:10,
+17,Validation,Run each interface once with test data and confirm it arrives at the other end,Integration lead,30m,14,Sun 2027-04-18 05:40,Sun 2027-04-18 06:10,
+18,Go / no-go,"Checkpoint 2: open to users or go back. Going back before this point loses nothing, because no user has written to the new database",Application owner,15m,17,Sun 2027-04-18 06:10,Sun 2027-04-18 06:25,
+19,Cutover,Turn the batch jobs and interfaces back on and open the application to users,Integration lead,20m,18,Sun 2027-04-18 06:25,Sun 2027-04-18 06:45,Stop the jobs and close the application again
+20,Hypercare,Take monitoring out of maintenance mode; tell users and the service desk,Service desk lead,10m,19,Sun 2027-04-18 06:45,Sun 2027-04-18 06:55,
+21,Hypercare,"Review the slowest statements, the server's load and the night's batch at the start of each working day in the first week",Database admin,20m,20,Sun 2027-04-18 06:55,Sun 2027-04-18 07:15,
+22,Hypercare,"Once the first week and a month-end have passed: shut the old database down, keep its last backup for the agreed period and retire the old servers",Database admin,20m,21,Sun 2027-04-18 07:15,Sun 2027-04-18 07:35,

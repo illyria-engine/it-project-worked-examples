@@ -1,0 +1,23 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Credit risk,Owner-occupied mortgages take the risk weight of their loan-to-value band under the new standardised approach,Credit risk analyst,Pass,,,,OK
+TC-02,Credit risk,"The property value used for loan-to-value is the one the rule mapping names, checked on 50 loans",Credit risk analyst,Pass,,,,OK
+TC-03,Credit risk,Buy-to-let loans whose repayment depends on rent are weighted as income-producing property,Credit risk analyst,Fail,High,Open,The repayment-source flag is empty for loans taken over with a 2019 book,OK
+TC-04,Credit risk,Commercial loans to unrated companies take the weight the rule mapping gives them,Credit risk analyst,Pass,,,,OK
+TC-05,Credit risk,Exposures to unrated banks are graded and weighted under the new grading approach,Treasury analyst,Pass,,,,OK
+TC-06,Credit risk,Mortgage offers not yet drawn carry the conversion factor in the rule mapping,Credit risk analyst,Pass,,,,OK
+TC-07,Counterparty,Interest rate swaps used for hedging have their counterparty exposure computed under the new rules,Treasury analyst,Pass,,,,OK
+TC-08,Operational risk,Operational risk capital from the business indicator matches finance's own calculation,Operational risk manager,Pass,,,,OK
+TC-09,Operational risk,The three years of business indicator inputs come from the audited accounts,Finance manager,Pass,,,,OK
+TC-10,Reporting,The quarterly capital return in the new templates passes the validation rules of the final reporting taxonomy,Regulatory reporting analyst,Blocked,,,Waiting on the reporting tool supplier's release with the final taxonomy,OK
+TC-11,Reporting,Own funds in the return reconcile to the general ledger for both test month-ends,Finance manager,Pass,,,,OK
+TC-12,Reporting,The credit risk return by exposure class matches the calculation engine's totals,Regulatory reporting analyst,Fail,Medium,Open,Two exposure classes are swapped in the template mapping,OK
+TC-13,Reporting,Any cell in the return can be traced back to the loans that make it up,Regulatory reporting analyst,Pass,,,,OK
+TC-14,Disclosure,The Pillar 3 disclosure tables are filled from the same run as the returns,Finance manager,Pass,,,,OK
+TC-15,Comparison,"Capital ratios under the old and new rules are shown side by side, with each difference explained",Head of finance,Pass,,,,OK
+TC-16,Comparison,The capital plan uses the new risk weights for the next three years,Head of finance,Pass,,,,OK
+TC-17,Operations,The month-end calculation finishes within the reporting timetable,Risk systems lead,Pass,,,,OK
+TC-18,Operations,Running the same month twice gives the same numbers,Risk systems lead,Pass,,,,OK
+TC-19,Operations,The old rule set is kept so 2026 figures can be restated,Risk systems lead,Pass,,,,OK
+TC-20,Controls,Manual adjustments are logged with who made them and why,Internal auditor,Pass,,,,OK
+TC-21,Controls,"Only the reporting team can change rule settings, and each change is logged",Internal auditor,Pass,,,,OK
+TC-22,Controls,"The rule mapping is signed off by the risk function, rule by rule",Chief risk officer,Pass,,,,OK

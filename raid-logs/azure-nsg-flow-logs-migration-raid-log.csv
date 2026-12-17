@@ -1,0 +1,18 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,Security alerts built on NSG flow records stop firing after the switch and nobody notices,Security operations lead,4,5,20,Open,2027-03-05,List every alert and query that reads flow records; test each one on the new records before the old ones stop
+R-02,Risk,The record format differs and parsers in the monitoring system drop or misread fields,Security engineer,4,4,16,Open,2027-02-26,Map old fields to new on sample records; update the parsers on a test feed first
+R-05,Risk,Some networks are missed and lose flow logging on the retirement date,Cloud platform lead,3,4,12,Open,2027-02-05,Inventory from a query across all subscriptions; each network marked done only when its new log is confirmed writing
+R-07,Risk,Traffic analytics dashboards used in the monthly security report go blank,Network lead,4,3,12,Open,2027-03-26,Enable traffic analytics on the new logs; rebuild the report's views and compare a month side by side
+R-09,Risk,Policies or templates keep creating new networks with the old logging set up,Cloud platform lead,3,3,9,Open,2027-02-19,Change the templates and the policy that requires flow logs to the new type first
+R-03,Risk,Storage and processing costs rise because virtual network logs cover more traffic than before,Cloud finance lead,3,3,9,Open,2027-03-12,Measure volume on two pilot networks for a month; set retention per network; budget before the full roll-out
+R-08,Risk,The audit evidence for network logging points at the old setting,Compliance lead,3,3,9,Open,2027-04-09,Update the control description and evidence once the last network has moved
+R-04,Risk,Both logs run together for too long and double the cost,Cloud platform lead,3,3,9,Open,2027-04-16,"Overlap limited to two weeks per network, ended when the checks below pass"
+R-06,Risk,Investigations that need old records lose them when the old resources are deleted,Security operations lead,2,4,8,Monitoring,2027-03-19,Confirm the old records stay in storage under their retention; keep the storage accounts and their access until retention ends
+A-02,Assumption,The monitoring system's vendor supports the new record format,Security engineer,,,,Open,2027-01-29,Ask in writing; a custom parser is the fallback
+A-01,Assumption,Virtual network flow logs can be enabled per network without downtime,Network lead,,,,Open,2027-02-05,Prove on the two pilot networks; read Microsoft's migration page before the roll-out
+A-03,Assumption,The current storage accounts can take the new logs under the same access rules,Cloud platform lead,,,,Open,2027-02-12,Check network and identity rules on each storage account in the pilot
+I-02,Issue,Several detection rules were written by a contractor and nobody knows what they rely on,Security operations lead,4,4,16,Open,2027-02-12,Read each rule; write down its input fields; retire the ones nobody can explain
+I-01,Issue,"No one list shows which network security groups have flow logs, where they write and who reads them",Cloud platform lead,5,3,15,Open,2027-01-22,Build the inventory from a query and the monitoring system's data sources; one sheet owned by the platform team
+D-01,Dependency,Network change windows for each production subscription,Change manager,,,,Open,2027-02-19,Windows booked per subscription from March
+D-02,Dependency,The monitoring system's vendor ships a parser for the new records,Security engineer,,,,Monitoring,2027-03-05,Date asked; custom parser built in parallel
+D-03,Dependency,Budget for the higher log volume approved before the full roll-out,Cloud finance lead,,,,Open,2027-04-02,Estimate from the pilot month

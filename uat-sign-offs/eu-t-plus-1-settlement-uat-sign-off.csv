@@ -1,0 +1,23 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Trade capture,"Trades booked by the desk reach the post-trade system within the agreed minutes, all day",Operations analyst,Pass,,,,OK
+TC-02,Trade capture,Late trades after the market close are flagged and routed to the evening team,Operations analyst,Pass,,,,OK
+TC-03,Allocation,Block trades from institutional clients are allocated on trade date,Client services lead,Pass,,,,OK
+TC-04,Allocation,Allocations from the largest client arrive in time for instructions on trade date,Client services lead,Fail,Critical,Open,The client's file arrives at 19:30; instructions need it by 18:00,OK
+TC-05,Allocation,A rejected allocation is corrected and resent the same day,Operations analyst,Pass,,,,OK
+TC-06,Confirmation,Confirmations are matched with the counterparty on trade date,Operations analyst,Pass,,,,OK
+TC-07,Confirmation,Unmatched confirmations raise an alert before the instruction cut-off,Operations analyst,Pass,,,,OK
+TC-08,Settlement instructions,Instructions are sent to the depository on trade date for a standard trade,Settlements lead,Pass,,,,OK
+TC-09,Settlement instructions,Standing settlement instructions are read from the new static data source,Static data lead,Pass,,,,OK
+TC-10,Settlement instructions,A trade with missing settlement details is stopped and shown on the exceptions list,Settlements lead,Fail,Medium,Open,The trade was stopped but did not appear on the list,OK
+TC-11,Settlement instructions,Instructions for a cross-border trade go to the right agent with the right deadline,Settlements lead,Pass,,,,OK
+TC-12,Funding,The cash forecast for the next day includes trades settling at T+1,Treasury analyst,Pass,,,,OK
+TC-13,Funding,Foreign exchange for a trade in another currency is booked in time to fund settlement,Treasury analyst,Pass,,,,OK
+TC-14,Securities lending,A recall of lent securities is sent early enough to cover a sale settling at T+1,Lending desk lead,Pass,,,,OK
+TC-15,Securities lending,Lending availability is updated after the day's sales,Lending desk lead,Blocked,,,Waiting for the lending agent's test environment,OK
+TC-16,Corporate actions,Record date and entitlement checks use the new settlement cycle,Corporate actions lead,Pass,,,,OK
+TC-17,Fails,A failed settlement is reported and chased the morning after,Settlements lead,Pass,,,,OK
+TC-18,Fails,Penalties for failed settlement are calculated and charged to the right party,Settlements lead,Pass,,,,OK
+TC-19,Reporting,Regulatory transaction reports are unchanged by the new cycle,Regulatory reporting lead,Pass,,,,OK
+TC-20,Reporting,Client statements show the new settlement dates,Client services lead,Pass,,,,OK
+TC-21,Operations,The evening team's checklist covers the work moved from the next morning,Operations manager,Pass,,,,OK
+TC-22,Operations,Batch jobs finish before the earlier cut-offs on a heavy day,Operations manager,Pass,,,,OK

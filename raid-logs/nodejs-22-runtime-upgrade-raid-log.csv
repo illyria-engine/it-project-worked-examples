@@ -1,0 +1,18 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,"Too little time: under five months to the end date, with the holiday code freeze at the start",Delivery manager,4,5,20,Open,2027-01-08,"Plan in three waves ending 2 April 2027; the payments team goes first, in the weeks the freeze allows"
+R-02,Risk,"Services are missed because the version is set in container images, function settings and version files",Platform lead,4,4,16,Open,2027-01-15,"Read the running version from each environment and the declared one from each repository, then match the two"
+R-03,Risk,A package with native code has no build for the new version,Lead developer,3,4,12,Open,2027-01-22,List packages with native code from the lock files; test each on the new version first; plan a replacement for any that fail
+R-04,Risk,A change in defaults or a removed feature breaks a service that passes its tests,QA lead,3,4,12,Open,2027-02-05,Read the release notes for removed and changed behaviour; run each service in staging on real traffic for a week before switching
+R-06,Risk,Build servers and the storefront build stay on 22 after every service has moved,Build engineering lead,4,3,12,Open,2027-02-19,"Build servers and their images are a wave of their own, with an owner and a date"
+R-07,Risk,Teams move to 24 now and have to do the same project again by April 2028,Architect,3,3,9,Open,2027-01-29,Each team that can test on 26 in time goes straight there; the others move to 24 with the next move already planned
+R-08,Risk,Memory use or start times change and scaling limits no longer fit,Site reliability lead,3,3,9,Open,2027-02-26,Measure memory and start time before and after for the ten busiest services; adjust limits before the switch
+R-05,Risk,The cloud's function runtime for the new version is not allowed by our account settings,Cloud platform lead,2,4,8,Open,2027-01-22,Check each provider's runtime list and our policies now; fix the policy before the first wave
+R-09,Risk,A rollback is needed and the old image was already removed,Platform lead,2,4,8,Monitoring,2027-03-19,"Keep the last good image on Node.js 22 until the end date; after it, roll forward only"
+A-01,Assumption,The main frameworks and libraries already support Node.js 24 and 26,Lead developer,,,,Open,2027-01-15,Check each project's own support table; list those that do not and their stated plans
+A-03,Assumption,Each service has tests good enough to show a runtime problem,QA lead,,,,Open,2027-01-22,Measure coverage per service; add a short smoke test to any service that has none
+A-02,Assumption,The release schedule keeps 30 April 2027 as the end of life for 22,Platform lead,,,,Monitoring,2027-02-26,Read the release schedule every month until the date
+I-01,Issue,"No list says which version each service and pipeline runs, or who owns it",Platform lead,5,4,20,Open,2027-01-08,Inventory from repositories and running environments; one sheet with an owning team per service
+I-02,Issue,Three services have no active team since a reorganisation,IT manager,5,3,15,Open,2027-01-15,"Assign each to a team this month, with a sprint for the move"
+D-03,Dependency,Product owners give each team a sprint in January or February,Delivery manager,,,,Open,2027-01-08,Upgrade sprints agreed now and tracked on the same board as features
+D-02,Dependency,The platform team publishes base images on Node.js 24 and 26,Platform lead,,,,Open,2027-01-15,"Images built, scanned and published before the first wave"
+D-01,Dependency,Package makers publish versions that run on the new line,Lead developer,,,,Monitoring,2027-02-05,Blockers listed with each maker's stated plan; checked every two weeks

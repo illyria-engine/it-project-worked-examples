@@ -1,0 +1,18 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: both new access points claimed into this shop's network, the shop's wireless settings applied to them, the switch ports' power budget checked, the contractor on site",Cutover lead,15m,Start,Wed 2028-03-08 18:30,Wed 2028-03-08 18:45,
+2,Preparation,"Save the before pictures: the client list on each MR20, a card terminal's signal at the counter, and a speed test from a staff phone at the back",Network engineer,15m,1,Wed 2028-03-08 18:45,Wed 2028-03-08 19:00,
+3,Preparation,Check the card terminals hold a charge and can fall back to their mobile connection if the wireless drops,Shop manager,10m,2,Wed 2028-03-08 19:00,Wed 2028-03-08 19:10,
+4,Go / no-go,"Checkpoint 1: the before pictures saved, the terminals ready, the café closed and the last card batch settled",Cutover lead,10m,3,Wed 2028-03-08 19:10,Wed 2028-03-08 19:20,
+5,Cutover,"Take down the MR20 over the counter, keep its mounting bracket in the bag, and fit the new access point's mount on the same ceiling box",Contractor,30m,4,Wed 2028-03-08 19:20,Wed 2028-03-08 19:50,Refit the MR20 on its own bracket and plug it in
+6,Cutover,Plug the new access point into the same cable and wait for it to show online with its configuration in the dashboard,Network engineer,15m,5,Wed 2028-03-08 19:50,Wed 2028-03-08 20:05,Plug the MR20 back into the cable
+7,Cutover,Replace the second MR20 at the back the same way,Contractor,30m,6,Wed 2028-03-08 20:05,Wed 2028-03-08 20:35,Refit the second MR20 on its bracket and plug it in
+8,Cutover,Check both new access points are on the current firmware and broadcast all three wireless networks,Network engineer,10m,7,Wed 2028-03-08 20:35,Wed 2028-03-08 20:45,Plug the MR20s back in; their settings in the dashboard are unchanged
+9,Validation,"Take a card payment and a refund on each terminal at the counter, and sync each tablet's orders",Shop manager,15m,8,Wed 2028-03-08 20:45,Wed 2028-03-08 21:00,
+10,Validation,Walk the café and the kitchen with a staff phone and compare signal and speed with the before pictures,Network engineer,15m,9,Wed 2028-03-08 21:00,Wed 2028-03-08 21:15,
+11,Validation,Join the customer network on a phone and check the splash page shows and the phone cannot reach the counter devices,Shop manager,10m,10,Wed 2028-03-08 21:15,Wed 2028-03-08 21:25,
+12,Go / no-go,"Checkpoint 2: keep the new access points for the morning or go back. The two MR20s stay in the shop, labelled, until the next evening",Cutover lead,10m,11,Wed 2028-03-08 21:25,Wed 2028-03-08 21:35,
+13,Hypercare,Watch the card terminals and the client counts in the dashboard through the first morning rush,Network engineer,1h,12,Wed 2028-03-08 21:35,Wed 2028-03-08 22:35,
+14,Hypercare,"The next evening, unclaim the two MR20s from the network and the organization in the dashboard",Network engineer,10m,13,Wed 2028-03-08 22:35,Wed 2028-03-08 22:45,
+15,Hypercare,Collect the MR20s for recycling and update the asset register with the new serial numbers,Asset manager,15m,14,Wed 2028-03-08 22:45,Wed 2028-03-08 23:00,
+16,Hypercare,"Add what the contractor found to the shop guide, such as a ceiling box that needed an adapter, before the next shop",Cutover lead,15m,15,Wed 2028-03-08 23:00,Wed 2028-03-08 23:15,
+17,Hypercare,Close the change with the before and after pictures and tick the shop off the rollout list,Cutover lead,10m,16,Wed 2028-03-08 23:15,Wed 2028-03-08 23:25,

@@ -1,0 +1,19 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: every cheque payee on the list has verified bank details loaded as pending, the counter staff trained, the letters to ratepayers sent",Finance manager,20m,Start,Mon 2027-09-06 08:00,Mon 2027-09-06 08:20,
+2,Preparation,"Record the before picture: payees paid by cheque in the last year, cheques issued and not yet presented, and the unused cheque stock by number",Accounts payable lead,30m,1,Mon 2027-09-06 08:20,Mon 2027-09-06 08:50,
+3,Preparation,"Run the last cheque payment run for invoices due this week, print, sign and post the cheques",Accounts payable officer,1h,2,Mon 2027-09-06 08:50,Mon 2027-09-06 09:50,
+4,Go / no-go,"Checkpoint 1: switch the payees now, or hold for a week if verified bank details are missing for more than five payees",Finance manager,10m,3,Mon 2027-09-06 09:50,Mon 2027-09-06 10:00,
+5,Cutover,Change each cheque payee's payment method to bank transfer in the finance system and release the pending bank details,Accounts payable lead,1h,4,Mon 2027-09-06 10:00,Mon 2027-09-06 11:00,Set the payment method back to cheque from the before picture
+6,Cutover,"Remove cheque as a payment method for new payees, and from the refund screen in the rates system",Finance systems analyst,30m,5,Mon 2027-09-06 11:00,Mon 2027-09-06 11:30,Restore the payment method in the configuration
+7,Validation,Run a test payment file for ten changed payees and check the bank accepts it without errors,Accounts payable lead,30m,6,Mon 2027-09-06 11:30,Mon 2027-09-06 12:00,
+8,Validation,Check that a rates refund raised today goes out as a transfer with the ratepayer's verified account,Rates officer,20m,7,Mon 2027-09-06 12:00,Mon 2027-09-06 12:20,
+9,Cutover,"Take cheque off the payment options on the counter screens, invoices and the website, and put up the new notices",Customer service manager,45m,8,Mon 2027-09-06 12:20,Mon 2027-09-06 13:05,Put the old payment options back from the saved templates
+10,Cutover,"Lock the unused cheque stock in the safe, logged by number, until it is destroyed under the records policy",Finance manager,15m,9,Mon 2027-09-06 13:05,Mon 2027-09-06 13:20,"Take the stock out of the safe, logged by number"
+11,Go / no-go,"Checkpoint 2: keep the change, or put back cheques for any payee whose test failed and call them before the next run",Finance manager,10m,10,Mon 2027-09-06 13:20,Mon 2027-09-06 13:30,
+12,Validation,"Compare with the before picture: every payee on the list now paid by transfer, none still set to cheque, the stock count matched",Accounts payable lead,25m,11,Mon 2027-09-06 13:30,Mon 2027-09-06 13:55,
+13,Hypercare,Run the first full payment run by transfer and check each former cheque payee in the bank's report,Accounts payable officer,1h,12,Mon 2027-09-06 13:55,Mon 2027-09-06 14:55,
+14,Hypercare,"Call any payee whose payment bounced, and verify new details by phone against the number on file before changing them",Accounts payable lead,45m,13,Mon 2027-09-06 14:55,Mon 2027-09-06 15:40,
+15,Hypercare,"Help ratepayers who come to the counter with a cheque: accept it this time, and set up a transfer or BPAY with them",Customer service manager,2h,14,Mon 2027-09-06 15:40,Mon 2027-09-06 17:40,
+16,Hypercare,"Follow up cheques issued before today that have not been presented, so they clear before they go stale",Accounts payable officer,30m,15,Mon 2027-09-06 17:40,Mon 2027-09-06 18:10,
+17,Hypercare,"Tell the bank the council will issue no more cheques, and ask when the cheque facility can be closed",Finance manager,15m,16,Mon 2027-09-06 18:10,Mon 2027-09-06 18:25,
+18,Hypercare,"Write down what the switch showed (payees missing details, bounced payments, counter questions), and close the window",Finance manager,20m,17,Mon 2027-09-06 18:25,Mon 2027-09-06 18:45,

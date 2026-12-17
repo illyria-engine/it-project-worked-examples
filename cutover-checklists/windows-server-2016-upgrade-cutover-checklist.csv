@@ -1,0 +1,24 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the upgrade was rehearsed on a clone of this server, the application's maker supports the target version, licences for the target version are in hand",Cutover lead,20m,Start,Sat 2027-01-09 18:00,Sat 2027-01-09 18:20,
+2,Preparation,Tell users and the service desk the outage has started; put monitoring into maintenance mode,Service desk lead,10m,1,Sat 2027-01-09 18:20,Sat 2027-01-09 18:30,Take monitoring out of maintenance mode
+3,Preparation,Stop the application's services and scheduled tasks; confirm no user is signed in,Application owner,20m,2,Sat 2027-01-09 18:30,Sat 2027-01-09 18:50,Start the services and the scheduled tasks
+4,Preparation,"Record the before state: roles and features, services and their start types, shares and permissions, scheduled tasks, network settings, certificates",Server admin,30m,3,Sat 2027-01-09 18:50,Sat 2027-01-09 19:20,
+5,Preparation,"Take a backup the application can be restored from, and confirm it is readable",Backup admin,1h,4,Sat 2027-01-09 19:20,Sat 2027-01-09 20:20,This is the restore point if the snapshot cannot be used
+6,Preparation,Take a snapshot of the virtual machine with the application stopped,Virtualisation admin,10m,5,Sat 2027-01-09 20:20,Sat 2027-01-09 20:30,Revert to this snapshot
+7,Preparation,"Check free disk space and pending restarts, install the latest updates, and switch off network teaming if the server uses it",Server admin,30m,6,Sat 2027-01-09 20:30,Sat 2027-01-09 21:00,Switch network teaming back on
+8,Go / no-go,"Checkpoint 1, start the upgrade: backup readable, snapshot taken, before state saved",Cutover lead,10m,7,Sat 2027-01-09 21:00,Sat 2027-01-09 21:10,
+9,Cutover,"Run the in-place upgrade from the installation media, keeping files, settings and applications",Server admin,1h 30m,8,Sat 2027-01-09 21:10,Sat 2027-01-09 22:40,Revert to the snapshot from task 6
+10,Cutover,"First sign-in: confirm the version and activation, check the device list and the event log for errors",Server admin,20m,9,Sat 2027-01-09 22:40,Sat 2027-01-09 23:00,
+11,Cutover,Install the latest cumulative update for the new version and restart,Server admin,45m,10,Sat 2027-01-09 23:00,Sat 2027-01-09 23:45,
+12,Cutover,"Switch network teaming back on if it was off; confirm addresses, name registration and domain membership",Server admin,15m,11,Sat 2027-01-09 23:45,Sun 2027-01-10 00:00,
+13,Cutover,"Compare roles, features, services, shares and scheduled tasks with the before state and fix the differences",Server admin,30m,12,Sun 2027-01-10 00:00,Sun 2027-01-10 00:30,
+14,Cutover,"Update or reinstall the agents an upgrade can break: backup, monitoring, antivirus, management",Server admin,30m,13,Sun 2027-01-10 00:30,Sun 2027-01-10 01:00,
+15,Cutover,Start the application's services,Application owner,15m,14,Sun 2027-01-10 01:00,Sun 2027-01-10 01:15,Stop the services again
+16,Validation,"Technical checks: services running, ports answering, certificates bound, event log clean for 15 minutes",Server admin,20m,15,Sun 2027-01-10 01:15,Sun 2027-01-10 01:35,
+17,Validation,Test each interface and each scheduled task once,Integration lead,30m,16,Sun 2027-01-10 01:35,Sun 2027-01-10 02:05,
+18,Validation,Back up the upgraded server and confirm monitoring sees it,Backup admin,30m,16,Sun 2027-01-10 01:35,Sun 2027-01-10 02:05,
+19,Validation,"Application smoke test: sign in, one transaction per main function, one report, one printout",Key users,45m,16,Sun 2027-01-10 01:35,Sun 2027-01-10 02:20,
+20,Go / no-go,"Checkpoint 2: keep the upgrade or revert. Once users work on the server, a revert loses their work",Application owner,15m,19,Sun 2027-01-10 02:20,Sun 2027-01-10 02:35,
+21,Hypercare,Take monitoring out of maintenance mode; tell users and the service desk the server is back,Service desk lead,10m,20,Sun 2027-01-10 02:35,Sun 2027-01-10 02:45,
+22,Hypercare,Set the date the snapshot is deleted and put it in the calendar,Virtualisation admin,5m,21,Sun 2027-01-10 02:45,Sun 2027-01-10 02:50,
+23,Hypercare,Review the event log and performance at the start of the first working day,Server admin,15m,22,Sun 2027-01-10 02:50,Sun 2027-01-10 03:05,

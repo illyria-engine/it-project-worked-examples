@@ -1,0 +1,20 @@
+#,Requirement,Priority,Weight,Vendor A,Vendor B,Vendor C
+1,"Incident, request, problem and change records that link to each other",Must,5,5,4,4
+2,Single sign-on with the company directory,Must,5,5,5,4
+3,Self-service portal with a service catalogue and approvals,Must,5,4,5,3
+4,"Service level timers with business hours, pause rules and breach alerts",Must,5,4,4,3
+5,Access by role and a full audit trail on every record,Must,5,5,4,4
+6,"Data hosted in a region we accept, and all our data exportable when we leave",Must,5,4,5,0
+7,Configuration database filled by discovery or import and linked to incidents and changes,Should,3,5,3,3
+8,Change calendar with conflict warnings and approval flows,Should,3,4,3,4
+9,Knowledge base that suggests articles to agents and to portal users,Should,3,3,5,4
+10,"Open API and ready connectors for monitoring, chat and the HR system",Should,3,4,4,3
+11,Reports and dashboards a team lead can build without the vendor,Should,3,3,4,5
+12,"Workflow changes by our own admins, without code, that survive upgrades",Should,3,3,5,4
+13,"Five-year cost: licences by agent type, implementation, integrations, admin time",Should,4,2,4,5
+14,Open tickets and knowledge articles migrated from the old tool,Should,3,3,4,4
+15,Asset and licence tracking in the same tool,Could,1,4,2,3
+16,"Usable by teams outside IT, such as HR and facilities",Could,1,4,3,3
+17,Reference customers of our size that we can call,Could,1,5,4,3
+,Weighted score,,,79.7%,84.1%,69%
+,Rank,,,2,1,3 (fails a Must)

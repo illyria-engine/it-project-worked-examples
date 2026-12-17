@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the rehearsal on the clones passed, every package source has a trixie suite, the application team signed off the upgraded clones",Cutover lead,15m,Start,Wed 2028-02-16 20:00,Wed 2028-02-16 20:15,
+2,Preparation,"Record the before pictures on both servers: the package list, the services running, the open ports, the disk space and the response time of three pages",Linux engineer,20m,1,Wed 2028-02-16 20:15,Wed 2028-02-16 20:35,
+3,Preparation,Bring both servers fully up to date on Debian 12 and check nothing is held back or left half installed,Linux engineer,20m,2,Wed 2028-02-16 20:35,Wed 2028-02-16 20:55,
+4,Go / no-go,"Checkpoint 1, start with web 1: both servers healthy and current, the snapshots allowed for, the application team on call, the rollback steps read through",Cutover lead,10m,3,Wed 2028-02-16 20:55,Wed 2028-02-16 21:05,
+5,Cutover,Remove web 1 from the load balancer and wait for its sessions to drain,Network engineer,15m,4,Wed 2028-02-16 21:05,Wed 2028-02-16 21:20,Add web 1 back to the load balancer
+6,Cutover,Take a snapshot of web 1 with the machine shut down; write down its name and time,Linux engineer,15m,5,Wed 2028-02-16 21:20,Wed 2028-02-16 21:35,
+7,Cutover,"Point the package sources on web 1 to trixie, run the minimal upgrade and then the full upgrade, keeping the local configuration files",Linux engineer,50m,6,Wed 2028-02-16 21:35,Wed 2028-02-16 22:25,Revert web 1 to its snapshot from task 6
+8,Cutover,"Restart web 1 on the new kernel and check the services, the open ports and the application against the before pictures",Linux engineer,20m,7,Wed 2028-02-16 22:25,Wed 2028-02-16 22:45,
+9,Validation,"Test web 1 directly, outside the load balancer: search, a booking to the payment page, a customer sign-in",Key users,25m,8,Wed 2028-02-16 22:45,Wed 2028-02-16 23:10,
+10,Go / no-go,"Checkpoint 2: carry on with web 2, or revert web 1 to its snapshot and stop. Web 2 still carries the site either way",Cutover lead,10m,9,Wed 2028-02-16 23:10,Wed 2028-02-16 23:20,
+11,Cutover,"Add web 1 back to the load balancer and remove web 2, waiting for its sessions to drain",Network engineer,15m,10,Wed 2028-02-16 23:20,Wed 2028-02-16 23:35,Add web 2 back and remove web 1
+12,Cutover,Take a snapshot of web 2 with the machine shut down; write down its name and time,Linux engineer,15m,11,Wed 2028-02-16 23:35,Wed 2028-02-16 23:50,
+13,Cutover,"Upgrade web 2 the same way as web 1: trixie sources, minimal upgrade, full upgrade, local configuration kept",Linux engineer,50m,12,Wed 2028-02-16 23:50,Thu 2028-02-17 00:40,Revert web 2 to its snapshot from task 12
+14,Cutover,"Restart web 2, check it against its before pictures and add it back to the load balancer",Linux engineer,25m,13,Thu 2028-02-17 00:40,Thu 2028-02-17 01:05,Remove web 2 from the load balancer again
+15,Validation,"Run the test script through the load balancer: search, a booking with a test card, a cancellation, a customer sign-in",Key users,30m,14,Thu 2028-02-17 01:05,Thu 2028-02-17 01:35,
+16,Validation,"Remove the packages trixie no longer needs and check the backups, the monitoring agent and the log shipping run on both servers",Linux engineer,25m,15,Thu 2028-02-17 01:35,Thu 2028-02-17 02:00,
+17,Hypercare,Tell the booking team and the service desk the work is done and what changed,Service desk lead,10m,16,Thu 2028-02-17 02:00,Thu 2028-02-17 02:10,
+18,Hypercare,"Watch errors, page times and server load through the next morning's booking peak",Application owner,3h,17,Thu 2028-02-17 02:10,Thu 2028-02-17 05:10,
+19,Hypercare,Update the inventory and the build scripts so new servers are built on Debian 13,Linux engineer,20m,18,Thu 2028-02-17 05:10,Thu 2028-02-17 05:30,
+20,Hypercare,"Book the removal of the snapshots for a week later, hand over to on call and close the window",Cutover lead,10m,19,Thu 2028-02-17 05:30,Thu 2028-02-17 05:40,

@@ -1,0 +1,21 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Sales,A standard sale dated in 2027 carries the CBS and IBS at the 2027 rates and no PIS or Cofins,Tax analyst,Pass,,,,OK
+TC-02,Sales,The CBS and IBS fields of the NF-e follow the current technical note and the invoice is authorised,Fiscal analyst,Pass,,,,OK
+TC-03,Sales,A sale of a product with a reduced rate takes the reduced CBS and IBS for its classification code,Tax analyst,Pass,,,,OK
+TC-04,Sales,A sale of a basic food basket product carries a zero CBS and IBS rate,Tax analyst,Pass,,,,OK
+TC-05,Sales,An export sale carries no CBS or IBS and the export is recorded,Fiscal analyst,Pass,,,,OK
+TC-06,Sales,A sale to a customer in another state shows the IBS for the place of destination,Fiscal analyst,Pass,,,,OK
+TC-07,Purchases,CBS on a supplier's invoice is recorded as a credit when the invoice is booked,Accounts payable analyst,Pass,,,,OK
+TC-08,Purchases,An invoice from a supplier in the Simples Nacional regime gives the credit the supplier's invoice shows,Accounts payable analyst,Pass,,,,OK
+TC-09,Purchases,A purchase invoice dated in 2026 and booked in 2027 keeps the 2026 treatment,Accounts payable analyst,Pass,,,,OK
+TC-10,Returns,"A customer's return in 2027 of goods sold in 2026 reverses PIS and Cofins, not CBS at the full rate",Tax analyst,Pass,,,,OK
+TC-11,Returns,A credit note in 2027 for a 2027 sale reverses the CBS and IBS of the original invoice,Fiscal analyst,Pass,,,,OK
+TC-12,Year end,An invoice issued at 00:05 on 1 January takes the 2027 rules,Fiscal analyst,Fail,Critical,Open,"The tax rule switch reads the date the order was entered, not the invoice date",OK
+TC-13,Year end,Orders entered in December and invoiced in January are recalculated on invoicing,Billing supervisor,Pass,,,,OK
+TC-14,Year end,The tax rate table for 2027 is loaded and dated from 1 January,ERP analyst,Blocked,,,Waiting on the ERP supplier's tax table update,OK
+TC-15,Pricing,"Price lists show prices with the new taxes, and the margin report matches",Commercial controller,Pass,,,,OK
+TC-16,Reporting,The monthly CBS position from the ERP matches the sum of authorised invoices,Tax manager,Pass,,,,OK
+TC-17,Reporting,No PIS or Cofins is calculated on any document dated in 2027,Tax manager,Pass,,,,OK
+TC-18,Ledger,"CBS and IBS post to their own ledger accounts, apart from the old PIS and Cofins accounts",Financial controller,Pass,,,,OK
+TC-19,Operations,The billing team's first-day checklist names who checks that invoices are being authorised,Billing supervisor,Pass,,,,OK
+TC-20,Operations,A rejected invoice shows the authority's reason in the ERP and is not counted as issued,Billing supervisor,Pass,,,,OK

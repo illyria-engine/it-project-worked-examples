@@ -1,0 +1,21 @@
+#,Requirement,Priority,Weight,Stay and upgrade,Platform B,Platform C,Public cloud
+1,"Runs every workload on our list, including the two that must stay on site",Must,5,5,5,4,0
+2,"Each software maker on our list supports its product on this platform, in writing",Must,5,5,4,3,4
+3,Moves running machines between hosts and restarts them when a host fails,Must,5,5,5,4,4
+4,"Our backup product protects it, and a restore of each workload type has been tested",Must,5,5,5,3,4
+5,Our recovery design works on it: replication to the second site and a tested failover,Must,5,5,4,3,4
+6,"A tested way to convert our existing machines, with a way back for each",Must,5,5,4,3,3
+7,"Five-year cost: licences by the maker's own measure, support, hardware changes, migration effort, running two platforms during the move",Should,10,1,4,5,2
+8,Supported on the servers and storage we planned to keep for four more years,Should,3,3,3,4,5
+9,"Skills: what the team knows today, training time, people we could hire",Should,3,5,3,2,3
+10,"Works with the monitoring, automation and configuration tools we run",Should,3,5,4,3,4
+11,"Network features we rely on: virtual switching, segmentation, load balancing",Should,3,5,4,3,4
+12,"Security: access by role, encrypted machines, audit logs, a steady flow of patches",Should,3,4,4,4,5
+13,"Support with agreed response times, and reference customers of our size we can call",Should,3,3,4,3,4
+14,Contract limits what the price can do at renewal,Should,3,1,4,4,3
+15,"The move can finish before support for our current version ends, at the pace measured in a pilot",Should,3,5,3,3,2
+16,Runs containers beside virtual machines,Could,1,4,4,3,5
+17,Self-service for teams to request and resize machines,Could,1,4,3,3,5
+18,Machines can be exported in an open format if we leave,Could,1,4,4,5,3
+,Weighted score,,,79.1%,81.5%,71.3%,65.1%
+,Rank,,,2,1,3,4 (fails a Must)

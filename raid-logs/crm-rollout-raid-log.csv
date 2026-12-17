@@ -1,0 +1,18 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,"Sales teams keep working in spreadsheets and email, so nobody trusts the pipeline in the CRM",Head of sales,4,5,20,Open,2027-02-05,Managers run the weekly forecast call from the CRM only; fields cut to what that call needs
+R-02,Risk,Duplicate and stale accounts and contacts are loaded as they are,Data lead,4,4,16,Open,2027-02-12,Matching rules and a surviving record agreed before the load; account owners review their own lists
+R-03,Risk,The CRM and the ERP disagree about the same customer,Integration lead,3,5,15,Open,2027-02-19,One system named as master for each field; the sync direction written down and tested
+R-04,Risk,Too many mandatory fields slow entry down and people stop logging,Product owner,4,3,12,Open,2027-01-29,A field stays mandatory only if a named report or process uses it
+R-05,Risk,Territory and ownership rules hide accounts from people who need them,Sales operations lead,3,4,12,Open,2027-02-26,Test the sharing rules with real users from each region before go-live
+R-06,Risk,Marketing consent and contact preferences are lost or wrong after the import,Privacy lead,2,5,10,Monitoring,2027-02-19,Consent fields mapped and sampled; no campaign is sent until the sample is checked
+R-07,Risk,The licence count is set before the roles are known,Vendor manager,3,3,9,Open,2027-01-22,Confirm roles and counts after design; check the terms for adding and removing users
+R-08,Risk,"Mobile use fails in the field: sign-in, offline working, slow screens",Platform admin,3,3,9,Open,2027-02-26,Pilot with field staff on their own devices and networks
+R-09,Risk,Email and calendar sync captures private or sensitive messages,Security lead,2,4,8,Monitoring,2027-02-12,Sync scope and exclusions decided with legal; users told what is captured
+A-03,Assumption,"One sales process, with the same stages and exit rules, fits every region",Head of sales,,,,Open,2027-01-22,Confirm in the design workshop; list any regional exception
+A-02,Assumption,Opportunities older than the agreed cut-off date are not migrated,Sales operations lead,,,,Open,2027-01-29,Cut-off confirmed with finance for reporting
+A-01,Assumption,Sales managers coach from CRM data and stop asking for side lists,Head of sales,,,,Open,2027-02-05,Agree at the sales leadership meeting; check in the first month
+I-01,Issue,"Two regions define a qualified lead differently, so stage reports cannot be compared",Sales operations lead,5,3,15,Open,2027-01-22,Decision paper to the sponsor with one definition
+I-02,Issue,Nobody owns the account hierarchy for group customers,Head of sales,4,3,12,Open,2027-01-29,Name an owner; hierarchy agreed for the top 50 groups before the load
+D-01,Dependency,The identity team sets up single sign-on before the pilot,Identity lead,,,,Open,2027-02-05,Request raised; test tenant available
+D-02,Dependency,The ERP offers customer and order data through an agreed interface,ERP owner,,,,Open,2027-02-19,Interface design in review
+D-03,Dependency,The new year's commission plan refers to CRM stages,Sales compensation lead,,,,Monitoring,2027-03-05,Stage names frozen before the plan is published

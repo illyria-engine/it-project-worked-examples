@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-02,Risk,A third-party bundle has no version for the new release,Lead developer,4,4,16,Open,2027-02-26,List every bundle with the release it supports; replace or fork the abandoned ones early
+R-05,Risk,Feature work crowds out the upgrade until the autumn,Product owner,4,4,16,Open,2027-02-26,"Agree a fixed share of each sprint for the upgrade with the product owners, and show it in the plan"
+R-01,Risk,Deprecation notices hide changes that break on the new release,Lead developer,4,4,16,Open,2027-03-31,Turn deprecation notices into test failures on 6.4 first; fix them application by application before any upgrade
+R-04,Risk,The servers run a PHP version the new release does not accept,Infrastructure lead,3,4,12,Open,2027-03-31,Check the PHP version each target release needs; upgrade PHP on test servers first and plan the live ones by application
+R-03,Risk,Two applications have too few tests to trust the upgrade,Test lead,4,3,12,Open,2027-04-30,"Write end-to-end tests for their main journeys on 6.4 before the upgrade, so the same tests prove the result"
+R-07,Risk,Custom code relies on framework internals that change,Architect,3,4,12,Open,2027-04-30,Search for extended or decorated framework classes; rewrite them on the public extension points first
+R-09,Risk,A vulnerability in 6.4 after November 2027 finds an application not yet upgraded,Security lead,2,5,10,Open,2027-09-30,"Plan every application to be live on the new release by the end of September, two months before the date"
+R-06,Risk,Upgrading all six at once overloads the team,Delivery manager,3,3,9,Open,2027-02-26,"Upgrade one well-tested application first as the pattern, then the rest in pairs"
+R-10,Risk,Key developers are away in the summer months,Delivery manager,3,3,9,Monitoring,2027-05-28,Book leave against the plan now; pair every application with two developers
+R-08,Risk,The internal API changes its answers and breaks its callers,Architect,2,4,8,Open,2027-06-30,Record the API's answers before and compare after; agree a test window with each calling team
+A-01,Assumption,The next long-term release is the right target for all six,Architect,,,,Open,2027-01-29,Read the support dates of the current releases on the framework's release pages; confirm the target per application
+A-02,Assumption,Security fixes for 6.4 continue until November 2027 as published,Security lead,,,,Monitoring,2027-01-29,Confirmed on the 6.4 release page; read it again at each review
+A-03,Assumption,The automated upgrade tools handle most of the code changes,Lead developer,,,,Open,2027-03-31,Run them on the pattern application first and count what needed hand work before planning the rest
+I-02,Issue,One back-office tool uses a bundle whose maintainer stopped work,Lead developer,5,4,20,Open,2027-02-26,"Replace it with the framework's own component, or take over a fork, decided at the next review"
+I-01,Issue,The customer portal still logs about 300 deprecation notices,Lead developer,5,3,15,Open,2027-03-31,"Fix them in groups by component, two weeks per group, tracked on the board"
+D-03,Dependency,The release pipeline builds both versions while applications move,Build engineer,,,,Monitoring,2027-03-31,Pipeline templates for both versions kept until the last application moves
+D-01,Dependency,Hosting team upgrades PHP on the live servers in time,Infrastructure lead,,,,Open,2027-05-28,Dates agreed per server with the hosting team; each PHP upgrade goes in before its application's release
+D-02,Dependency,The calling teams test against the upgraded internal API,Delivery manager,,,,Open,2027-06-30,Test windows booked with each team; a stand-in named for each

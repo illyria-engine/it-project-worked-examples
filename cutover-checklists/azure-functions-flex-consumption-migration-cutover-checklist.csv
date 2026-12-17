@@ -1,0 +1,22 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the new apps passed the test suite, their language version is supported on Flex Consumption, the rollback was rehearsed",Cutover lead,20m,Start,Tue 2027-05-11 20:00,Tue 2027-05-11 20:20,
+2,Preparation,Freeze releases of the three function apps and of the gateway,Release manager,10m,1,Tue 2027-05-11 20:20,Tue 2027-05-11 20:30,Lift the freeze
+3,Preparation,"Compare the app settings, connection references, identities and their access between each old app and its new one; list any difference",Platform engineer,30m,2,Tue 2027-05-11 20:30,Tue 2027-05-11 21:00,
+4,Preparation,"Check the new apps' network access to the database, the queue and the email service, from inside each app",Platform engineer,20m,3,Tue 2027-05-11 21:00,Tue 2027-05-11 21:20,
+5,Preparation,"Record the before pictures: API response times and errors, queue length, emails sent per hour, the nightly job's last run time",Operations lead,15m,4,Tue 2027-05-11 21:20,Tue 2027-05-11 21:35,
+6,Go / no-go,"Checkpoint 1, start the move: settings match, access works, monitoring watches the old and the new apps",Cutover lead,10m,5,Tue 2027-05-11 21:35,Tue 2027-05-11 21:45,
+7,Cutover,Point a small share of the API traffic at the new API app through the gateway,Platform engineer,15m,6,Tue 2027-05-11 21:45,Tue 2027-05-11 22:00,Point all API traffic back at the old app
+8,Validation,Compare the new API app's errors and response times with the old app's for the same minutes,Operations lead,20m,7,Tue 2027-05-11 22:00,Tue 2027-05-11 22:20,
+9,Cutover,Point all API traffic at the new API app,Platform engineer,10m,8,Tue 2027-05-11 22:20,Tue 2027-05-11 22:30,Point all API traffic back at the old app
+10,Cutover,Stop the old queue worker and wait for the messages it was handling to finish,Development lead,10m,9,Tue 2027-05-11 22:30,Tue 2027-05-11 22:40,Start the old queue worker again
+11,Cutover,Start the new queue worker and check it takes messages from the same queue,Development lead,10m,10,Tue 2027-05-11 22:40,Tue 2027-05-11 22:50,"Stop the new worker, then start the old one"
+12,Cutover,"Turn off the timer of the old nightly job and turn it on in the new app, with the same schedule",Development lead,10m,11,Tue 2027-05-11 22:50,Tue 2027-05-11 23:00,Turn the old timer back on and the new one off
+13,Validation,"Test the site end to end: sign up, sign in, change a profile, and receive the confirmation email",Key users,30m,12,Tue 2027-05-11 23:00,Tue 2027-05-11 23:30,
+14,Validation,"Check the queue: length back to normal, no messages in the poison queue, no email sent twice",Development lead,15m,11,Tue 2027-05-11 22:50,Tue 2027-05-11 23:05,
+15,Validation,Run the nightly job once by hand in the new app and compare its result with last night's,Development lead,30m,14,Tue 2027-05-11 23:05,Tue 2027-05-11 23:35,
+16,Go / no-go,"Checkpoint 2: keep the new apps, or point the gateway back and restart the old worker and timer",Application owner,15m,15,Tue 2027-05-11 23:35,Tue 2027-05-11 23:50,
+17,Hypercare,Stop the old function apps but keep them for two weeks; set the day they are deleted and put it in the calendar,Platform engineer,10m,16,Tue 2027-05-11 23:50,Wed 2027-05-12 00:00,
+18,Hypercare,Move the alerts and dashboards to the new apps and check one alert fires,Operations lead,20m,17,Wed 2027-05-12 00:00,Wed 2027-05-12 00:20,
+19,Hypercare,"Update the deployment pipeline to publish to the new apps, and test it with an empty change",Release manager,30m,18,Wed 2027-05-12 00:20,Wed 2027-05-12 00:50,
+20,Hypercare,"Hand over to the on-call engineer: what to watch at the morning peak and after the nightly job, the way back, and who decides to use it",Operations lead,15m,19,Wed 2027-05-12 00:50,Wed 2027-05-12 01:05,
+21,Hypercare,"Book the review of the first month: cold starts, scale, errors and cost against the old plan",Application owner,10m,20,Wed 2027-05-12 01:05,Wed 2027-05-12 01:15,

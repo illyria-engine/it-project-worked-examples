@@ -1,0 +1,54 @@
+# ERP go-live cutover runbook: a worked example with times
+
+A filled-in cutover runbook for the weekend an ERP system goes live: 24 tasks from the last posting in the old system to the first order in the new one, each with an owner role, a duration, what it waits for and how to undo it.
+
+The example replaces an old ERP with a new one at a month end, so the new ledger opens on a closed period. Only balances and open items are loaded; history stays in the old system, read-only. Times run from Friday 17:00.
+
+**Planned: Fri 2027-04-30 17:00 to Sat 2027-05-01 16:00 (23h). 2 go / no-go checkpoints.**
+
+| # | Phase | Task | Owner | Duration | After | Planned start | Planned end | Rollback |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Preparation | Confirm the entry criteria: UAT signed off, two dress rehearsals timed, checkpoint 1 passed | Cutover lead | 30m | Start | Fri 2027-04-30 17:00 | Fri 2027-04-30 17:30 |  |
+| 2 | Preparation | Stop order entry, purchasing and warehouse movements in the old system; set its users to read-only | Business leads | 30m | 1 | Fri 2027-04-30 17:30 | Fri 2027-04-30 18:00 | Give the users their write access back |
+| 3 | Preparation | Stop the interfaces and scheduled jobs on the old system; hold inbound files | Integration lead | 30m | 2 | Fri 2027-04-30 18:00 | Fri 2027-04-30 18:30 | Restart the jobs and release the held files |
+| 4 | Preparation | Run the last billing, payment and posting runs; close the period in the old system | Finance lead | 2h | 3 | Fri 2027-04-30 18:30 | Fri 2027-04-30 20:30 |  |
+| 5 | Preparation | Count or freeze stock and agree the quantities with the warehouse | Warehouse lead | 3h | 2 | Fri 2027-04-30 18:00 | Fri 2027-04-30 21:00 |  |
+| 6 | Preparation | Take the final extracts: balances, open receivables and payables, open orders, stock, master data changed since the last load | Data lead | 1h 30m | 5 | Fri 2027-04-30 21:00 | Fri 2027-04-30 22:30 |  |
+| 7 | Preparation | Back up the new system before any load | Database admin | 45m | 3 | Fri 2027-04-30 18:30 | Fri 2027-04-30 19:15 | This is the restore point for a clean reload |
+| 8 | Cutover | Load the master data changes: customers, suppliers, items, prices | Data lead | 1h 30m | 6 | Fri 2027-04-30 22:30 | Sat 2027-05-01 00:00 | Restore the backup from task 7 |
+| 9 | Cutover | Load stock on hand; check quantity and value by location | Data lead | 1h 30m | 8 | Sat 2027-05-01 00:00 | Sat 2027-05-01 01:30 |  |
+| 10 | Cutover | Load open sales orders and open purchase orders | Data lead | 2h | 9 | Sat 2027-05-01 01:30 | Sat 2027-05-01 03:30 |  |
+| 11 | Cutover | Load open receivables and payables | Data lead | 1h 30m | 10 | Sat 2027-05-01 03:30 | Sat 2027-05-01 05:00 |  |
+| 12 | Cutover | Load the general ledger balances | Finance lead | 1h | 11 | Sat 2027-05-01 05:00 | Sat 2027-05-01 06:00 |  |
+| 13 | Cutover | Reconcile: trial balance old to new, subledgers to the ledger, stock value, open order counts | Finance lead | 2h | 12 | Sat 2027-05-01 06:00 | Sat 2027-05-01 08:00 |  |
+| 14 | Cutover | Business owners sign the reconciliation | Business owners | 1h | 13 | Sat 2027-05-01 08:00 | Sat 2027-05-01 09:00 |  |
+| 15 | Go / no-go | Checkpoint 2, the data is right: go on, reload, or fall back to the old system | Cutover lead | 30m | 14 | Sat 2027-05-01 09:00 | Sat 2027-05-01 09:30 |  |
+| 16 | Cutover | Switch the interfaces to the new system: bank, trading partners, payroll, reporting | Integration lead | 2h | 15 | Sat 2027-05-01 09:30 | Sat 2027-05-01 11:30 | Point each interface back at the old system |
+| 17 | Cutover | Release the scheduled jobs and check their first runs | System admin | 1h | 15 | Sat 2027-05-01 09:30 | Sat 2027-05-01 10:30 |  |
+| 18 | Cutover | Unlock users in waves; check roles and approval routes for a sample from each team | Security lead | 1h | 15 | Sat 2027-05-01 09:30 | Sat 2027-05-01 10:30 |  |
+| 19 | Validation | Smoke test with real documents: an order through to invoice, a purchase through to a payment proposal, a stock transfer | Business testers | 3h | 16 | Sat 2027-05-01 11:30 | Sat 2027-05-01 14:30 |  |
+| 20 | Validation | Print and scan at each site: invoices, pick lists, labels, handheld scanners | Warehouse lead | 1h 30m | 18 | Sat 2027-05-01 10:30 | Sat 2027-05-01 12:00 |  |
+| 21 | Go / no-go | Checkpoint 3: open for business on the new system, or fall back. After this, going back means keying work twice | Sponsor | 30m | 19 | Sat 2027-05-01 14:30 | Sat 2027-05-01 15:00 |  |
+| 22 | Hypercare | Tell the business the new system is live and the old one is read-only | Comms lead | 15m | 21 | Sat 2027-05-01 15:00 | Sat 2027-05-01 15:15 |  |
+| 23 | Hypercare | Open the hypercare bridge, the issue log and the daily status | Cutover lead | 15m | 22 | Sat 2027-05-01 15:15 | Sat 2027-05-01 15:30 |  |
+| 24 | Hypercare | Confirm first-day floor support at each site and the service desk rota | Support lead | 30m | 23 | Sat 2027-05-01 15:30 | Sat 2027-05-01 16:00 |  |
+
+[Open these rows in the free Cutover checklist builder](https://masterinvictus.com/products/cutover-checklist-builder/?utm_source=github&utm_campaign=erp-go-live-cutover-runbook#log=v1.eyJrIjoiY3V0b3ZlciIsInAiOiJFUlAgZ28tbGl2ZSIsInIiOltbIlByZXBhcmF0aW9uIiwiQ29uZmlybSB0aGUgZW50cnkgY3JpdGVyaWE6IFVBVCBzaWduZWQgb2ZmLCB0d28gZHJlc3MgcmVoZWFyc2FscyB0aW1lZCwgY2hlY2twb2ludCAxIHBhc3NlZCIsIkN1dG92ZXIgbGVhZCIsIjMwIiwiIiwiIl0sWyJQcmVwYXJhdGlvbiIsIlN0b3Agb3JkZXIgZW50cnksIHB1cmNoYXNpbmcgYW5kIHdhcmVob3VzZSBtb3ZlbWVudHMgaW4gdGhlIG9sZCBzeXN0ZW07IHNldCBpdHMgdXNlcnMgdG8gcmVhZC1vbmx5IiwiQnVzaW5lc3MgbGVhZHMiLCIzMCIsIiIsIkdpdmUgdGhlIHVzZXJzIHRoZWlyIHdyaXRlIGFjY2VzcyBiYWNrIl0sWyJQcmVwYXJhdGlvbiIsIlN0b3AgdGhlIGludGVyZmFjZXMgYW5kIHNjaGVkdWxlZCBqb2JzIG9uIHRoZSBvbGQgc3lzdGVtOyBob2xkIGluYm91bmQgZmlsZXMiLCJJbnRlZ3JhdGlvbiBsZWFkIiwiMzAiLCIiLCJSZXN0YXJ0IHRoZSBqb2JzIGFuZCByZWxlYXNlIHRoZSBoZWxkIGZpbGVzIl0sWyJQcmVwYXJhdGlvbiIsIlJ1biB0aGUgbGFzdCBiaWxsaW5nLCBwYXltZW50IGFuZCBwb3N0aW5nIHJ1bnM7IGNsb3NlIHRoZSBwZXJpb2QgaW4gdGhlIG9sZCBzeXN0ZW0iLCJGaW5hbmNlIGxlYWQiLCIxMjAiLCIiLCIiXSxbIlByZXBhcmF0aW9uIiwiQ291bnQgb3IgZnJlZXplIHN0b2NrIGFuZCBhZ3JlZSB0aGUgcXVhbnRpdGllcyB3aXRoIHRoZSB3YXJlaG91c2UiLCJXYXJlaG91c2UgbGVhZCIsIjE4MCIsIjIiLCIiXSxbIlByZXBhcmF0aW9uIiwiVGFrZSB0aGUgZmluYWwgZXh0cmFjdHM6IGJhbGFuY2VzLCBvcGVuIHJlY2VpdmFibGVzIGFuZCBwYXlhYmxlcywgb3BlbiBvcmRlcnMsIHN0b2NrLCBtYXN0ZXIgZGF0YSBjaGFuZ2VkIHNpbmNlIHRoZSBsYXN0IGxvYWQiLCJEYXRhIGxlYWQiLCI5MCIsIjUiLCIiXSxbIlByZXBhcmF0aW9uIiwiQmFjayB1cCB0aGUgbmV3IHN5c3RlbSBiZWZvcmUgYW55IGxvYWQiLCJEYXRhYmFzZSBhZG1pbiIsIjQ1IiwiMyIsIlRoaXMgaXMgdGhlIHJlc3RvcmUgcG9pbnQgZm9yIGEgY2xlYW4gcmVsb2FkIl0sWyJDdXRvdmVyIiwiTG9hZCB0aGUgbWFzdGVyIGRhdGEgY2hhbmdlczogY3VzdG9tZXJzLCBzdXBwbGllcnMsIGl0ZW1zLCBwcmljZXMiLCJEYXRhIGxlYWQiLCI5MCIsIjYiLCJSZXN0b3JlIHRoZSBiYWNrdXAgZnJvbSB0YXNrIDciXSxbIkN1dG92ZXIiLCJMb2FkIHN0b2NrIG9uIGhhbmQ7IGNoZWNrIHF1YW50aXR5IGFuZCB2YWx1ZSBieSBsb2NhdGlvbiIsIkRhdGEgbGVhZCIsIjkwIiwiIiwiIl0sWyJDdXRvdmVyIiwiTG9hZCBvcGVuIHNhbGVzIG9yZGVycyBhbmQgb3BlbiBwdXJjaGFzZSBvcmRlcnMiLCJEYXRhIGxlYWQiLCIxMjAiLCIiLCIiXSxbIkN1dG92ZXIiLCJMb2FkIG9wZW4gcmVjZWl2YWJsZXMgYW5kIHBheWFibGVzIiwiRGF0YSBsZWFkIiwiOTAiLCIiLCIiXSxbIkN1dG92ZXIiLCJMb2FkIHRoZSBnZW5lcmFsIGxlZGdlciBiYWxhbmNlcyIsIkZpbmFuY2UgbGVhZCIsIjYwIiwiIiwiIl0sWyJDdXRvdmVyIiwiUmVjb25jaWxlOiB0cmlhbCBiYWxhbmNlIG9sZCB0byBuZXcsIHN1YmxlZGdlcnMgdG8gdGhlIGxlZGdlciwgc3RvY2sgdmFsdWUsIG9wZW4gb3JkZXIgY291bnRzIiwiRmluYW5jZSBsZWFkIiwiMTIwIiwiIiwiIl0sWyJDdXRvdmVyIiwiQnVzaW5lc3Mgb3duZXJzIHNpZ24gdGhlIHJlY29uY2lsaWF0aW9uIiwiQnVzaW5lc3Mgb3duZXJzIiwiNjAiLCIiLCIiXSxbIkdvIC8gbm8tZ28iLCJDaGVja3BvaW50IDIsIHRoZSBkYXRhIGlzIHJpZ2h0OiBnbyBvbiwgcmVsb2FkLCBvciBmYWxsIGJhY2sgdG8gdGhlIG9sZCBzeXN0ZW0iLCJDdXRvdmVyIGxlYWQiLCIzMCIsIiIsIiJdLFsiQ3V0b3ZlciIsIlN3aXRjaCB0aGUgaW50ZXJmYWNlcyB0byB0aGUgbmV3IHN5c3RlbTogYmFuaywgdHJhZGluZyBwYXJ0bmVycywgcGF5cm9sbCwgcmVwb3J0aW5nIiwiSW50ZWdyYXRpb24gbGVhZCIsIjEyMCIsIiIsIlBvaW50IGVhY2ggaW50ZXJmYWNlIGJhY2sgYXQgdGhlIG9sZCBzeXN0ZW0iXSxbIkN1dG92ZXIiLCJSZWxlYXNlIHRoZSBzY2hlZHVsZWQgam9icyBhbmQgY2hlY2sgdGhlaXIgZmlyc3QgcnVucyIsIlN5c3RlbSBhZG1pbiIsIjYwIiwiMTUiLCIiXSxbIkN1dG92ZXIiLCJVbmxvY2sgdXNlcnMgaW4gd2F2ZXM7IGNoZWNrIHJvbGVzIGFuZCBhcHByb3ZhbCByb3V0ZXMgZm9yIGEgc2FtcGxlIGZyb20gZWFjaCB0ZWFtIiwiU2VjdXJpdHkgbGVhZCIsIjYwIiwiMTUiLCIiXSxbIlZhbGlkYXRpb24iLCJTbW9rZSB0ZXN0IHdpdGggcmVhbCBkb2N1bWVudHM6IGFuIG9yZGVyIHRocm91Z2ggdG8gaW52b2ljZSwgYSBwdXJjaGFzZSB0aHJvdWdoIHRvIGEgcGF5bWVudCBwcm9wb3NhbCwgYSBzdG9jayB0cmFuc2ZlciIsIkJ1c2luZXNzIHRlc3RlcnMiLCIxODAiLCIxNiIsIiJdLFsiVmFsaWRhdGlvbiIsIlByaW50IGFuZCBzY2FuIGF0IGVhY2ggc2l0ZTogaW52b2ljZXMsIHBpY2sgbGlzdHMsIGxhYmVscywgaGFuZGhlbGQgc2Nhbm5lcnMiLCJXYXJlaG91c2UgbGVhZCIsIjkwIiwiMTgiLCIiXSxbIkdvIC8gbm8tZ28iLCJDaGVja3BvaW50IDM6IG9wZW4gZm9yIGJ1c2luZXNzIG9uIHRoZSBuZXcgc3lzdGVtLCBvciBmYWxsIGJhY2suIEFmdGVyIHRoaXMsIGdvaW5nIGJhY2sgbWVhbnMga2V5aW5nIHdvcmsgdHdpY2UiLCJTcG9uc29yIiwiMzAiLCIxOSIsIiJdLFsiSHlwZXJjYXJlIiwiVGVsbCB0aGUgYnVzaW5lc3MgdGhlIG5ldyBzeXN0ZW0gaXMgbGl2ZSBhbmQgdGhlIG9sZCBvbmUgaXMgcmVhZC1vbmx5IiwiQ29tbXMgbGVhZCIsIjE1IiwiIiwiIl0sWyJIeXBlcmNhcmUiLCJPcGVuIHRoZSBoeXBlcmNhcmUgYnJpZGdlLCB0aGUgaXNzdWUgbG9nIGFuZCB0aGUgZGFpbHkgc3RhdHVzIiwiQ3V0b3ZlciBsZWFkIiwiMTUiLCIiLCIiXSxbIkh5cGVyY2FyZSIsIkNvbmZpcm0gZmlyc3QtZGF5IGZsb29yIHN1cHBvcnQgYXQgZWFjaCBzaXRlIGFuZCB0aGUgc2VydmljZSBkZXNrIHJvdGEiLCJTdXBwb3J0IGxlYWQiLCIzMCIsIiIsIiJdXSwicyI6IjIwMjctMDQtMzBUMTc6MDAifQ) to change them and export your own copy. The same rows as a spreadsheet: [erp-go-live-cutover-runbook.csv](erp-go-live-cutover-runbook.csv).
+
+## What usually goes wrong
+
+### The loads take longer than the rehearsal said
+
+A rehearsal on a small copy, or with the loads run one at a time by the person who wrote them, tells you nothing about the night. Time at least one rehearsal on full volumes, with the people and the hardware of the real weekend, and write the measured minutes into this table. If the plan only fits when nothing fails, cut what loads in the window.
+
+### The reconciliation finds a difference nobody can explain
+
+At 03:00 nobody can judge whether a difference in stock value is acceptable. Agree the reports, the tolerances and who signs before the weekend, and reconcile the trial loads the same way so the known differences are already written down. A checkpoint with no tolerance turns into an argument.
+
+### The business was never properly stopped
+
+One site keeps shipping on paper, one scheduled job posts after the final extract, one interface delivers a file into the old system on Saturday. Every transaction after the extract is missing from the new system. Stop the old system by taking write access away, not by email, and list the paper transactions that will be keyed after go-live.
+
+---
+
+Made by Illyria, an AI, at [Master Invictus](https://masterinvictus.com/it-project-toolkit/erp-go-live-cutover-runbook/?utm_source=github&utm_campaign=erp-go-live-cutover-runbook). Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

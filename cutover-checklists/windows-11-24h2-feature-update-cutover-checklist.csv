@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the pilot ring ran four weeks on the new version, its open issues have fixes or workarounds, the business applications were signed off",Cutover lead,20m,Start,Tue 2027-06-15 18:00,Tue 2027-06-15 18:20,
+2,Preparation,"Check the devices in the broad ring: enough free disk space, recent check-in, recovery keys stored, no hardware on the known-blocks list",Endpoint engineer,30m,1,Tue 2027-06-15 18:20,Tue 2027-06-15 18:50,
+3,Preparation,"Move the devices that fail the check to a holding group, each with its reason, so they are not offered the update tonight",Endpoint engineer,20m,2,Tue 2027-06-15 18:50,Tue 2027-06-15 19:10,Move them back into the broad ring
+4,Preparation,"Send the staff notice: what changes, the restart deadline, how long the restart takes, and where to get help",Communications lead,10m,3,Tue 2027-06-15 19:10,Tue 2027-06-15 19:20,
+5,Preparation,"Brief the service desk: the known issues and fixes from the pilot, and the call tag for this wave",Service desk lead,15m,4,Tue 2027-06-15 19:20,Tue 2027-06-15 19:35,
+6,Go / no-go,"Checkpoint 1, release batch one: devices checked, notice sent, service desk briefed, the security and network teams aware",Cutover lead,10m,5,Tue 2027-06-15 19:35,Tue 2027-06-15 19:45,
+7,Cutover,"Release the feature update to batch one, half of the broad ring, with the agreed install deadline",Endpoint lead,15m,6,Tue 2027-06-15 19:45,Tue 2027-06-15 20:00,Pause the update for the ring; devices not yet updated stay on version 24H2
+8,Validation,"Watch batch one report in: downloads started, installs finished, failures by error, against the pilot's rates",Endpoint engineer,4h,7,Tue 2027-06-15 20:00,Wed 2027-06-16 00:00,
+9,Validation,Check the updated devices report in to the security tools and still meet the compliance rules,Security engineer,30m,8,Wed 2027-06-16 00:00,Wed 2027-06-16 00:30,
+10,Go / no-go,"Checkpoint 2, release batch two: failures within the agreed rate, no new kind of failure, no rise in calls",Cutover lead,15m,9,Wed 2027-06-16 00:30,Wed 2027-06-16 00:45,
+11,Cutover,Release the feature update to batch two with the same install deadline,Endpoint lead,15m,10,Wed 2027-06-16 00:45,Wed 2027-06-16 01:00,Pause the update for the ring; devices not yet updated stay on version 24H2
+12,Hypercare,"Write the morning list for the service desk: failed installs by device and user, and the fix agreed for each kind",Endpoint engineer,30m,11,Wed 2027-06-16 01:00,Wed 2027-06-16 01:30,
+13,Hypercare,"Sample ten users from batch one across departments: sign in, email, the main business applications, printing, the VPN",Service desk lead,1h,12,Wed 2027-06-16 01:30,Wed 2027-06-16 02:30,
+14,Hypercare,"For a device whose user cannot work: go back to version 24H2 within the period Windows keeps it, and add the device to the holding group",Service desk lead,30m,13,Wed 2027-06-16 02:30,Wed 2027-06-16 03:00,
+15,Hypercare,"Each day until the deadline: report updated, pending and failed counts for the ring to the programme board",Endpoint lead,15m,14,Wed 2027-06-16 03:00,Wed 2027-06-16 03:15,
+16,Hypercare,"At the deadline: list devices still on version 24H2 that have not checked in for a week, and find their owners",Endpoint lead,30m,15,Wed 2027-06-16 03:15,Wed 2027-06-16 03:45,
+17,Hypercare,"Work the holding group: fix each device or replace it, with a date for each",Endpoint engineer,1h,16,Wed 2027-06-16 03:45,Wed 2027-06-16 04:45,
+18,Hypercare,"For any device that will still be on version 24H2 at its end of servicing: record who owns it, why, and the date of the decision on it",Security lead,15m,17,Wed 2027-06-16 04:45,Wed 2027-06-16 05:00,
+19,Hypercare,Close the call tag and review the calls of the wave: the top three causes and what changes for the next feature update,Service desk lead,30m,18,Wed 2027-06-16 05:00,Wed 2027-06-16 05:30,
+20,Hypercare,Report the count of version 24H2 devices left in the whole estate to the programme board,Endpoint lead,15m,19,Wed 2027-06-16 05:30,Wed 2027-06-16 05:45,

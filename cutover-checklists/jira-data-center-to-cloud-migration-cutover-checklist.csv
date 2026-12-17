@@ -1,0 +1,23 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the last test migration fitted the window; every app has a cloud route, a replacement or a decision to drop it; users and groups are cleaned up",Cutover lead,20m,Start,Fri 2027-11-12 18:00,Fri 2027-11-12 18:20,
+2,Preparation,"Confirm the cloud site is ready: sign-in through the company directory, domains verified, user provisioning tested, permission schemes reviewed",Identity lead,30m,1,Fri 2027-11-12 18:20,Fri 2027-11-12 18:50,
+3,Preparation,Tell users and the service desk the freeze has started; show a banner on the old site,Comms lead,10m,2,Fri 2027-11-12 18:50,Fri 2027-11-12 19:00,
+4,Preparation,Set the old site to read-only and stop its incoming mail and its integrations,Platform admin,20m,3,Fri 2027-11-12 19:00,Fri 2027-11-12 19:20,Lift the read-only mode and restart mail and integrations
+5,Preparation,"Record the before pictures: counts of projects, issues, attachments, spaces, pages, users and groups, and ten sample issues and pages chosen by the teams",Platform admin,30m,4,Fri 2027-11-12 19:20,Fri 2027-11-12 19:50,
+6,Preparation,"Take a full backup of the old site: database, attachments and home folder",Database admin,1h,5,Fri 2027-11-12 19:50,Fri 2027-11-12 20:50,The second way back if the old site itself is damaged
+7,Go / no-go,"Checkpoint 1, start the migration: old site read-only, backup done, the migration tool's pre-checks pass",Cutover lead,15m,6,Fri 2027-11-12 20:50,Fri 2027-11-12 21:05,
+8,Cutover,Migrate users and groups,Platform admin,45m,7,Fri 2027-11-12 21:05,Fri 2027-11-12 21:50,
+9,Cutover,Migrate the Jira projects with their attachments,Platform admin,8h,8,Fri 2027-11-12 21:50,Sat 2027-11-13 05:50,Reopen the old site for writing and clear the cloud site
+10,Cutover,Migrate the Confluence spaces,Platform admin,4h,8,Fri 2027-11-12 21:50,Sat 2027-11-13 01:50,Reopen the old site for writing and clear the cloud site
+11,Cutover,Migrate the data of the apps that have a cloud route,Platform admin,2h,9,Sat 2027-11-13 05:50,Sat 2027-11-13 07:50,
+12,Cutover,"Rebuild what does not migrate: automation and workflow steps that relied on a server-only app, filters and dashboards with no owner, links between the products",Platform admin,2h,11,Sat 2027-11-13 07:50,Sat 2027-11-13 09:50,
+13,Cutover,"Reconnect the integrations with the new address and new access tokens: source control, build tools, chat, the service desk's mail channels",Integration lead,1h 30m,11,Sat 2027-11-13 07:50,Sat 2027-11-13 09:20,
+14,Validation,Reconcile the counts to the before pictures and read the migration tool's error log to the end,Platform admin,45m,12,Sat 2027-11-13 09:50,Sat 2027-11-13 10:35,
+15,Validation,Check permissions: one user per role sees what they should and nothing more; public access is as intended,Security lead,45m,14,Sat 2027-11-13 10:35,Sat 2027-11-13 11:20,
+16,Validation,"Test the service desk: raise a request by portal and by email; check the queue, the timers and the notification",Service desk lead,30m,14,Sat 2027-11-13 10:35,Sat 2027-11-13 11:05,
+17,Validation,"Check the sample issues and pages: history, comments, attachments, links between issues and pages, mentions",Key users,1h,14,Sat 2027-11-13 10:35,Sat 2027-11-13 11:35,
+18,Go / no-go,Checkpoint 2: open the cloud site or reopen the old one. Work created in the cloud after this is lost by going back,Sponsor,15m,17,Sat 2027-11-13 11:35,Sat 2027-11-13 11:50,
+19,Cutover,Redirect the old addresses to the new site and switch the mail channels,Platform admin,30m,18,Sat 2027-11-13 11:50,Sat 2027-11-13 12:20,Remove the redirects and point mail back
+20,Cutover,Open the site to users; send the new address and the short list of what changed,Comms lead,15m,19,Sat 2027-11-13 12:20,Sat 2027-11-13 12:35,
+21,Hypercare,Open the issue log; one named helper in each team for the first week,Cutover lead,15m,20,Sat 2027-11-13 12:35,Sat 2027-11-13 12:50,
+22,Hypercare,Keep the old site read-only for the agreed period; set the date it is archived and put it in the calendar,Platform admin,5m,21,Sat 2027-11-13 12:50,Sat 2027-11-13 12:55,

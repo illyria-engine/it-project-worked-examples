@@ -1,0 +1,19 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,A certificate nobody listed expires and takes a service down,Security lead,4,5,20,Open,2027-01-22,"Discovery from three sides: network scan, public issuance logs, exports from each authority account; an owner per certificate"
+R-05,Risk,Proof of domain control cannot be automated: every DNS change needs a ticket and a person,DNS admin,4,4,16,Open,2027-01-29,"Interface access limited to validation records, or a separate zone delegated for validation"
+R-02,Risk,"Devices that cannot renew by themselves: load balancers, firewalls, appliances, printers, old applications",Network lead,4,4,16,Open,2027-02-05,List them; ask each maker for automation support; put a proxy in front or move to a private authority where public trust is not needed
+R-03,Risk,Renewal succeeds but the service keeps serving the old certificate until it expires,Platform lead,4,4,16,Open,2027-02-05,"Every renewal reloads its service; monitoring reads the certificate actually served, not the file"
+R-04,Risk,"Hand renewals double, then double again, and steps get skipped",Platform lead,5,3,15,Open,2027-01-29,Count renewals per month at each lifetime; automate the largest groups first
+R-06,Risk,An application or a partner system pins our certificate and breaks when it changes,Application portfolio lead,3,5,15,Open,2027-02-12,Find the pins; remove them or pin to something longer-lived; tell partners the new rhythm in writing
+R-10,Risk,The change process demands an approval for every renewal,Change manager,4,3,12,Open,2027-01-22,"Automated renewal registered as a standard change, approved once"
+R-09,Risk,"One wildcard certificate is copied by hand to many servers, with its private key",Security lead,3,4,12,Open,2027-02-19,"Replace with a certificate per service, each issued where it is used"
+R-07,Risk,The automation's own credentials can issue for any name or change any DNS record,Security lead,2,5,10,Monitoring,2027-02-12,Least privilege per system; secrets in the vault; rotation; alerts on unexpected issuance
+R-08,Risk,The authority is unreachable or limits requests on the day a renewal is due,Platform lead,2,4,8,Monitoring,2027-02-19,"Renew at two thirds of the lifetime, retry daily; a second authority configured and tested"
+A-02,Assumption,Our certificate authority offers an automated issuance protocol under our contract,Vendor manager,,,,Open,2027-01-22,"Confirm with the authority; if not, it is a selection criterion at renewal"
+A-03,Assumption,"Monitoring can alert on days to expiry for every endpoint, internal ones included",Operations lead,,,,Open,2027-01-29,Prove on ten endpoints of different kinds
+A-01,Assumption,Internal services that need no public trust can move to a private authority with its own rules,Security lead,,,,Open,2027-02-05,Confirm per service with its owner; list the clients that must trust the private root
+I-02,Issue,Expiry warnings go to a shared mailbox that nobody reads,Operations lead,5,4,20,Open,2027-01-15,Warnings to the on-call queue with the service owner named
+I-01,Issue,There is no single inventory: several teams buy certificates on separate accounts,Security lead,5,4,20,Open,2027-01-22,One inventory owned by security; buying outside it stops on an agreed date
+D-01,Dependency,The DNS provider grants interface access for validation records before the pilot,DNS admin,,,,Open,2027-01-29,Request raised; scope agreed with security
+D-03,Dependency,Procurement brings the authority accounts under one contract,Procurement lead,,,,Open,2027-02-26,Spend by account collected; renewal dates aligned
+D-02,Dependency,Appliance makers ship firmware that can renew automatically,Network lead,,,,Monitoring,2027-03-05,Dates requested from each maker; a proxy is the fallback

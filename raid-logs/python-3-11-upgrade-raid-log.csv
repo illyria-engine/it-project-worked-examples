@@ -1,0 +1,18 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,Scheduled scripts on shared servers and desktops are missed because no repository holds them,Platform lead,4,4,16,Open,2027-02-12,Read the interpreter version from every server and job scheduler; ask each department for the scripts it runs
+R-08,Risk,Teams leave the upgrade until after the summer and meet the October date in the busiest quarter,Delivery manager,4,4,16,Open,2027-05-28,All moves planned to finish by July 2027; progress counted per service at every fortnightly review
+R-04,Risk,Reports produce slightly different numbers after the upgrade and nobody notices,Data lead,3,5,15,Open,2027-04-16,Run each report on old and new versions side by side for one month-end and compare the totals line by line
+R-03,Risk,Pinned package versions from 2023 do not install on the new interpreter,Lead developer,4,3,12,Open,2027-03-05,"Refresh the lock file per service on the new version; fix what breaks in test, one service at a time"
+R-02,Risk,A data or scientific package the jobs depend on has no release for the new version,Data engineering lead,3,4,12,Open,2027-03-12,List every package from the lock files with its support for the new version; test the most used first
+R-06,Risk,Scripts written by business users have no tests and no owner in IT,IT manager,4,3,12,Open,2027-04-02,Each script gets a named owner and one run with known results before and after the move
+R-05,Risk,Removed standard library modules break older scripts,Lead developer,3,3,9,Open,2027-03-19,Scan the code for modules removed in the newer versions; replace them while still on 3.11
+R-09,Risk,A rollback is needed and the old environment was already removed,Platform lead,2,4,8,Monitoring,2027-06-25,Keep the old environment or image for a month after each move
+R-07,Risk,The managed cloud runtime for functions is not yet allowed for the new version,Cloud platform lead,2,3,6,Monitoring,2027-03-26,Check each provider's runtime list and our policies; plan a container image where needed
+A-02,Assumption,"Python 3.13 is the default target, and 3.14 where every package already supports it",Architect,,,,Open,2027-01-29,Agreed at the architecture board and written in the plan
+A-03,Assumption,Each service has tests good enough to show an interpreter problem,QA lead,,,,Open,2027-02-19,Measure coverage per service; add a smoke test to any service that has none
+A-01,Assumption,"The October 2027 date, marked as scheduled on the versions page, does not move",Security lead,,,,Monitoring,2027-03-31,Read the versions page every quarter; a change goes to the steering group the same week
+I-02,Issue,"Five jobs still run on Python 3.10, which reached end of life on 1 October 2026",Data engineering lead,5,4,20,Open,2027-01-15,"Move those five first, straight to the target version, so they change only once"
+I-01,Issue,"No list says which interpreter each service, job and script uses, or who owns it",Platform lead,5,4,20,Open,2027-01-22,"Inventory from repositories, schedulers and servers; one sheet with an owner per item"
+D-02,Dependency,The platform team publishes base images and server builds with the target version,Platform lead,,,,Open,2027-02-26,Images and builds published before the first wave; date in the plan
+D-01,Dependency,Package makers publish releases that support the target version,Data engineering lead,,,,Monitoring,2027-03-12,Blockers listed with each maker's stated plan; checked every month
+D-03,Dependency,Finance and actuarial leads give time for the month-end comparison runs,Delivery manager,,,,Open,2027-03-26,Comparison runs booked for the March and April month-ends

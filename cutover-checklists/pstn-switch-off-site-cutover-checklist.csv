@@ -1,0 +1,22 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: every line at the site is on the inventory with what uses it, and each device has a tested replacement or a decision to cease it",Project manager,20m,Start,Tue 2027-01-12 07:00,Tue 2027-01-12 07:20,
+2,Preparation,"Confirm the new service works on a spare number: the connection, the router, and battery backup where a device needs it",Network lead,30m,1,Tue 2027-01-12 07:20,Tue 2027-01-12 07:50,
+3,Preparation,"Confirm that each maintainer attends today: lift, fire alarm, intruder alarm, door entry",Facilities manager,30m,2,Tue 2027-01-12 07:50,Tue 2027-01-12 08:20,
+4,Preparation,Tell staff and reception; ask the alarm receiving centre to put the alarms on test,Facilities manager,20m,3,Tue 2027-01-12 08:20,Tue 2027-01-12 08:40,Ask the receiving centre to take the alarms off test
+5,Preparation,"Print the number list: main numbers, direct dials, hunt groups, fax, out-of-hours diverts",Telecoms lead,15m,4,Tue 2027-01-12 08:40,Tue 2027-01-12 08:55,
+6,Go / no-go,"Checkpoint 1, start: maintainers on site or booked, new service proven, provider confirms today's port",Project manager,10m,5,Tue 2027-01-12 08:55,Tue 2027-01-12 09:05,
+7,Cutover,The provider ports the numbers to the new service,Telecoms lead,2h,6,Tue 2027-01-12 09:05,Tue 2027-01-12 11:05,Ask the provider to reverse the port; agree beforehand until when that is possible
+8,Cutover,"Connect the handsets and reception to the new service; set hunt groups, voicemail and diverts",Telecoms lead,1h,7,Tue 2027-01-12 11:05,Tue 2027-01-12 12:05,
+9,Cutover,Lift emergency phone: the maintainer moves it to its new connection and makes a test call to the rescue service,Facilities manager,45m,6,Tue 2027-01-12 09:05,Tue 2027-01-12 09:50,"Reconnect it to the old line, which is still live"
+10,Cutover,Fire and intruder alarms: the maintainer moves the signalling to its new path and sends a test signal to the receiving centre,Facilities manager,45m,9,Tue 2027-01-12 09:50,Tue 2027-01-12 10:35,Reconnect the signalling to the old line
+11,Cutover,"Door entry, gate and intercom units that dial out: move and test each",Facilities manager,30m,10,Tue 2027-01-12 10:35,Tue 2027-01-12 11:05,
+12,Cutover,Card machines: move them to the network or to mobile and take a test payment and a refund,Site manager,20m,8,Tue 2027-01-12 12:05,Tue 2027-01-12 12:25,
+13,Cutover,"Every other device on the inventory that dials out: postage meter, building controls, telemetry, any remaining fax",Site manager,30m,12,Tue 2027-01-12 12:25,Tue 2027-01-12 12:55,
+14,Validation,"Test calls in and out on every number, the hunt groups, voicemail and the out-of-hours divert",Telecoms lead,30m,13,Tue 2027-01-12 12:55,Tue 2027-01-12 13:25,
+15,Validation,Power-cut test: unplug the router and note what still works and for how long,Network lead,20m,14,Tue 2027-01-12 13:25,Tue 2027-01-12 13:45,
+16,Validation,Confirm with the receiving centre and the lift rescue service that the test signals arrived; take the alarms off test,Facilities manager,15m,15,Tue 2027-01-12 13:45,Tue 2027-01-12 14:00,
+17,Go / no-go,"Checkpoint 2: every device on the inventory is working on the new service, replaced or ceased on purpose. Nothing still uses the old lines",Project manager,15m,16,Tue 2027-01-12 14:00,Tue 2027-01-12 14:15,
+18,Cutover,"Order the cease of the old lines, after checking that no broadband still rides on one of them",Telecoms lead,15m,17,Tue 2027-01-12 14:15,Tue 2027-01-12 14:30,
+19,Hypercare,"Update the records: number list, emergency plan, site contact sheet, maintainers' contracts",Site manager,20m,18,Tue 2027-01-12 14:30,Tue 2027-01-12 14:50,
+20,Hypercare,Check the next bill: old lines ceased and no longer charged,Finance lead,10m,19,Tue 2027-01-12 14:50,Tue 2027-01-12 15:00,
+21,Hypercare,"One week later, repeat the lift and alarm test calls",Facilities manager,15m,20,Tue 2027-01-12 15:00,Tue 2027-01-12 15:15,

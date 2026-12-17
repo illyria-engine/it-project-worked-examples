@@ -1,0 +1,20 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the new profile serves every path correctly on test host names, the firewall policy was tested in detection mode for a week, the rollback was rehearsed",Cutover lead,20m,Start,Wed 2027-01-20 21:00,Wed 2027-01-20 21:20,
+2,Preparation,"Freeze changes to the classic profile, the new profile and the back ends",Release manager,10m,1,Wed 2027-01-20 21:20,Wed 2027-01-20 21:30,Lift the freeze
+3,Preparation,Lower the time to live on the public names so a change takes effect within minutes,Network engineer,10m,2,Wed 2027-01-20 21:30,Wed 2027-01-20 21:40,
+4,Preparation,"Compare the two profiles rule by rule: routes, redirects, headers, caching, health probes, firewall rules",Platform engineer,45m,3,Wed 2027-01-20 21:40,Wed 2027-01-20 22:25,
+5,Preparation,"Check the certificates for every custom domain are valid on the new profile, with their renewal set up",Security engineer,20m,4,Wed 2027-01-20 22:25,Wed 2027-01-20 22:45,
+6,Preparation,"Record the before pictures: requests per minute, error rate, cache hit ratio, response times by region",Operations lead,15m,5,Wed 2027-01-20 22:45,Wed 2027-01-20 23:00,
+7,Go / no-go,"Checkpoint 1, start the move: the profiles match, certificates are in place, monitoring watches both",Cutover lead,10m,6,Wed 2027-01-20 23:00,Wed 2027-01-20 23:10,
+8,Cutover,"Validate the custom domains on the new profile, one domain at a time, starting with the least used",Network engineer,30m,7,Wed 2027-01-20 23:10,Wed 2027-01-20 23:40,Leave the domain on the classic profile
+9,Cutover,Point the least used domain's public name at the new profile,Network engineer,15m,8,Wed 2027-01-20 23:40,Wed 2027-01-20 23:55,Point the name back at the classic profile
+10,Validation,"Test the least used domain from outside: pages, redirects, sign-in, a blocked request reaching the firewall",Platform engineer,30m,9,Wed 2027-01-20 23:55,Thu 2027-01-21 00:25,
+11,Cutover,Point the other two domains' public names at the new profile,Network engineer,20m,10,Thu 2027-01-21 00:25,Thu 2027-01-21 00:45,Point the names back at the classic profile
+12,Validation,"Test the portal end to end: sign in, a transaction, a file download, a path routed to the second back end",Key users,45m,11,Thu 2027-01-21 00:45,Thu 2027-01-21 01:30,
+13,Validation,"Compare against the before pictures, and check the back ends see requests only from the new profile",Operations lead,20m,12,Thu 2027-01-21 01:30,Thu 2027-01-21 01:50,
+14,Go / no-go,"Checkpoint 2: keep the new profile, or point the names back while the classic profile still serves",Application owner,15m,13,Thu 2027-01-21 01:50,Thu 2027-01-21 02:05,
+15,Cutover,"Switch the firewall policy on the new profile from detection to prevention, as agreed in testing",Security engineer,10m,14,Thu 2027-01-21 02:05,Thu 2027-01-21 02:15,Switch back to detection
+16,Hypercare,Restore the normal time to live on the public names,Network engineer,10m,15,Thu 2027-01-21 02:15,Thu 2027-01-21 02:25,
+17,Hypercare,Keep the classic profile in place but unused for a week; set the date it is deleted and put it in the calendar,Platform engineer,10m,16,Thu 2027-01-21 02:25,Thu 2027-01-21 02:35,
+18,Hypercare,"Hand over to the on-call engineer: what to watch, the way back, and who decides to use it",Operations lead,15m,17,Thu 2027-01-21 02:35,Thu 2027-01-21 02:50,
+19,Hypercare,"Book the review of the first week: errors, blocked requests, cache and cost against the old profile",Application owner,10m,18,Thu 2027-01-21 02:50,Thu 2027-01-21 03:00,

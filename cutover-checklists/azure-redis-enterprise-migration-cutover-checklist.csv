@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the application ran its load test against the new cache, every feature it uses was tested there, the rollback was rehearsed",Cutover lead,20m,Start,Tue 2027-02-16 21:00,Tue 2027-02-16 21:20,
+2,Preparation,Freeze releases of the application and of the cache settings,Release manager,10m,1,Tue 2027-02-16 21:20,Tue 2027-02-16 21:30,Lift the freeze
+3,Preparation,"Check the new cache's network access, encryption, access keys or identities, and the features turned on match what the application expects",Platform engineer,30m,2,Tue 2027-02-16 21:30,Tue 2027-02-16 22:00,
+4,Preparation,"Record the before pictures: hits and misses, memory used, connections, search response times, booking pages' response times",Operations lead,15m,3,Tue 2027-02-16 22:00,Tue 2027-02-16 22:15,
+5,Preparation,"Tell customer support the booking pause tonight, its length and the message customers will see",Service manager,10m,4,Tue 2027-02-16 22:15,Tue 2027-02-16 22:25,
+6,Go / no-go,"Checkpoint 1, start the move: settings match, support is told, monitoring watches both caches",Cutover lead,10m,5,Tue 2027-02-16 22:25,Tue 2027-02-16 22:35,
+7,Cutover,Pause new bookings with the tested message; let bookings already in progress finish,Application owner,15m,6,Tue 2027-02-16 22:35,Tue 2027-02-16 22:50,Open bookings again on the old cache
+8,Cutover,"Copy the data that must survive, the seat holds and the rate-limit counters, to the new cache by the method rehearsed",Platform engineer,30m,7,Tue 2027-02-16 22:50,Tue 2027-02-16 23:20,Nothing to undo: the old cache is untouched
+9,Cutover,Change the application's cache connection setting to the new cache and restart the application servers one at a time,Platform engineer,30m,8,Tue 2027-02-16 23:20,Tue 2027-02-16 23:50,Set the connection back to the old cache and restart the application servers one at a time
+10,Cutover,Run the job that rebuilds the event search index from the database in the new cache,Application owner,40m,9,Tue 2027-02-16 23:50,Wed 2027-02-17 00:30,Nothing to undo: the old index is untouched
+11,Validation,"Check the search index: the count of events matches the database, and ten known searches give the expected results",Application owner,20m,10,Wed 2027-02-17 00:30,Wed 2027-02-17 00:50,
+12,Validation,"Test a booking end to end: search, hold seats, pay, receive the ticket, and see the hold released",Key users,30m,10,Wed 2027-02-17 00:30,Wed 2027-02-17 01:00,
+13,Validation,"Check the public API's rate limits: a test client over its limit is refused, one under it is served",Platform engineer,15m,9,Tue 2027-02-16 23:50,Wed 2027-02-17 00:05,
+14,Go / no-go,"Checkpoint 2: open bookings on the new cache, or point the application back at the old one, which still holds the old data",Application owner,15m,12,Wed 2027-02-17 01:00,Wed 2027-02-17 01:15,
+15,Cutover,Open new bookings again and take down the pause message,Application owner,10m,14,Wed 2027-02-17 01:15,Wed 2027-02-17 01:25,
+16,Validation,"Watch the first hour of bookings: errors, response times, memory and connections against the before pictures",Operations lead,1h,15,Wed 2027-02-17 01:25,Wed 2027-02-17 02:25,
+17,Hypercare,"Keep the old Enterprise cache running but unused for a week, well before its retirement date; set the day it is deleted and put it in the calendar",Platform engineer,10m,16,Wed 2027-02-17 02:25,Wed 2027-02-17 02:35,
+18,Hypercare,"Hand over to the on-call engineer: what to watch at the next sales peak, the way back, and who decides to use it",Operations lead,15m,17,Wed 2027-02-17 02:35,Wed 2027-02-17 02:50,
+19,Hypercare,"Check whether reserved capacity was bought for the old cache, and who arranges the reservation for the new one",Service manager,10m,18,Wed 2027-02-17 02:50,Wed 2027-02-17 03:00,
+20,Hypercare,"Book the review of the first week: memory, evictions, search response times and cost against the old cache",Application owner,10m,19,Wed 2027-02-17 03:00,Wed 2027-02-17 03:10,

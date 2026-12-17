@@ -1,0 +1,19 @@
+#,Requirement,Priority,Weight,Option A,Option B,Option C
+1,"The supplier states in writing that the product meets the Spanish regulation on invoicing systems, and names the version that does",Must,5,4,4,3
+2,Each invoice record is created at the moment the invoice is issued and cannot be changed or deleted afterwards without a trace,Must,5,4,4,4
+3,Records are chained so that a missing or altered record can be detected,Must,5,4,3,4
+4,"Invoices carry the QR code and the wording the rules ask for, and it prints and reads on our own invoice layouts",Must,5,4,4,3
+5,"Records can be sent to the tax agency as the rules describe, or kept and produced on request, and we can switch between the two",Must,5,4,2,0
+6,"Corrections, credit notes and cancellations are recorded as new records and keep a link to the invoice they correct",Must,5,4,4,3
+7,"An event log records what the system did, with dates, and cannot be edited by our own users",Must,5,3,4,3
+8,"Both of our legal entities, each with its own tax number, series and settings, run on one installation",Must,5,5,2,2
+9,"Invoices from our webshop, our ERP and manual entry all pass through the same recording step",Should,3,4,2,2
+10,"Sending errors are shown to the finance team with the invoice and the reason, and can be retried without issuing a second invoice",Should,3,3,4,3
+11,"Test mode against the tax agency's test service, so we can rehearse before the date",Should,3,4,4,3
+12,"Three-year cost: licences or usage, the move itself, changes to our invoice layouts, testing, training",Should,5,2,3,5
+13,"Existing customers, tax rates, series and open invoices move across with a reconciliation we can check",Should,3,4,3,3
+14,"Finance staff can learn it in a month, with training and support in Spanish",Should,3,3,4,4
+15,Exports of invoice records and the event log in a form our auditors and our adviser can read,Could,1,4,3,2
+16,Notice from the supplier when the rules or the tax agency's technical specification change,Could,1,4,3,2
+,Weighted score,,,74.8%,66.8%,59.4%
+,Rank,,,1,2,3 (fails a Must)

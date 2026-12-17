@@ -1,0 +1,22 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the new platform passed the load test at peak volume, the release on it matches the one running in production, the rollback was rehearsed",Cutover lead,20m,Start,Tue 2027-02-16 20:00,Tue 2027-02-16 20:20,
+2,Preparation,Freeze releases to both the old and the new platform,Release manager,10m,1,Tue 2027-02-16 20:20,Tue 2027-02-16 20:30,Lift the freeze
+3,Preparation,Lower the time to live on the public name so a change takes effect within minutes,Network engineer,10m,2,Tue 2027-02-16 20:30,Tue 2027-02-16 20:40,
+4,Preparation,"Compare settings and secrets on both platforms: connection strings, keys, certificates, feature switches",Platform engineer,30m,3,Tue 2027-02-16 20:40,Tue 2027-02-16 21:10,
+5,Preparation,"Record the before pictures: queue lengths, requests per minute, error rate, the last booking number",Operations lead,15m,4,Tue 2027-02-16 21:10,Tue 2027-02-16 21:25,
+6,Go / no-go,"Checkpoint 1, start the move: settings match, the load test result stands, monitoring is in place on both",Cutover lead,10m,5,Tue 2027-02-16 21:25,Tue 2027-02-16 21:35,
+7,Cutover,Start the workers on the new platform with processing paused,Platform engineer,15m,6,Tue 2027-02-16 21:35,Tue 2027-02-16 21:50,Stop the new workers
+8,Cutover,Stop the old worker roles taking new messages and let them finish what they hold,Platform engineer,30m,7,Tue 2027-02-16 21:50,Tue 2027-02-16 22:20,Let the old workers take messages again
+9,Cutover,Release processing on the new workers and watch the queues drain,Platform engineer,20m,8,Tue 2027-02-16 22:20,Tue 2027-02-16 22:40,Pause the new workers; restart the old ones
+10,Cutover,Send a small share of web traffic to the new platform,Network engineer,30m,9,Tue 2027-02-16 22:40,Tue 2027-02-16 23:10,Send all traffic back to the old web role
+11,Validation,Compare errors and response times of the two platforms side by side,Operations lead,30m,10,Tue 2027-02-16 23:10,Tue 2027-02-16 23:40,
+12,Cutover,Move the rest of the web traffic to the new platform,Network engineer,20m,11,Tue 2027-02-16 23:40,Wed 2027-02-17 00:00,Send all traffic back to the old web role
+13,Validation,"Test bookings end to end: search, book, pay, confirmation mail, the booking reaches the back office",Key users,45m,12,Wed 2027-02-17 00:00,Wed 2027-02-17 00:45,
+14,Validation,"Check scheduled work and anything that called the old role's own address: reports, partner callbacks, health checks",Integration lead,30m,12,Wed 2027-02-17 00:00,Wed 2027-02-17 00:30,
+15,Validation,"Compare against the before pictures: queues empty, error rate, request rate, the next booking numbers in sequence",Operations lead,15m,13,Wed 2027-02-17 00:45,Wed 2027-02-17 01:00,
+16,Go / no-go,"Checkpoint 2: keep the new platform, or send traffic back while the old roles are still running",Application owner,15m,15,Wed 2027-02-17 01:00,Wed 2027-02-17 01:15,
+17,Hypercare,Lift the release freeze for the new platform only,Release manager,10m,16,Wed 2027-02-17 01:15,Wed 2027-02-17 01:25,
+18,Hypercare,Keep the old deployment running but idle for a week; set the date it is deleted and put it in the calendar,Platform engineer,10m,17,Wed 2027-02-17 01:25,Wed 2027-02-17 01:35,
+19,Hypercare,Restore the normal time to live on the public name,Network engineer,10m,18,Wed 2027-02-17 01:35,Wed 2027-02-17 01:45,
+20,Hypercare,"Hand over to the on-call engineer: what to watch at the morning peak, the way back, and who decides to use it",Operations lead,15m,19,Wed 2027-02-17 01:45,Wed 2027-02-17 02:00,
+21,Hypercare,"Book the review of the first week: errors, response times and cost of the new platform against the old",Application owner,10m,20,Wed 2027-02-17 02:00,Wed 2027-02-17 02:10,

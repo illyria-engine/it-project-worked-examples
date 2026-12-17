@@ -1,0 +1,20 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the G2 group tested at full load, the model's answers on the L4 compared with the T4 on 5,000 test images, enough L4 quota in the region, the load test numbers signed off",Cutover lead,15m,Start,Wed 2027-04-14 21:00,Wed 2027-04-14 21:15,
+2,Preparation,"Freeze changes to the inference service, the upload service and the model registry until the window closes",Release manager,10m,1,Wed 2027-04-14 21:15,Wed 2027-04-14 21:25,
+3,Preparation,"Record the before pictures: requests a second, response time at the 50th and 99th percentile, error rate, queue depth, GPU use per instance, and the share of photos flagged",ML engineer,20m,2,Wed 2027-04-14 21:25,Wed 2027-04-14 21:45,
+4,Preparation,Scale the G2 group to 8 instances and check each passes the load balancer's health check and loads the model,Platform engineer,25m,3,Wed 2027-04-14 21:45,Wed 2027-04-14 22:10,Scale the G2 group back to zero
+5,Go / no-go,"Checkpoint 1: T4 service healthy, G2 instances healthy and warm, the rollback read through, on call present",Cutover lead,10m,4,Wed 2027-04-14 22:10,Wed 2027-04-14 22:20,
+6,Cutover,"Add the G2 group to the load balancer's backend service beside the T4 group, with its capacity set to take about one request in ten",Platform engineer,15m,5,Wed 2027-04-14 22:20,Wed 2027-04-14 22:35,Remove the G2 group from the backend service
+7,Validation,"Compare the two groups for 20 minutes: response times, errors and the share of photos flagged",ML engineer,25m,6,Wed 2027-04-14 22:35,Wed 2027-04-14 23:00,
+8,Cutover,Raise the G2 group's share to half of the traffic,Platform engineer,10m,7,Wed 2027-04-14 23:00,Wed 2027-04-14 23:10,Set the G2 group's share back to one in ten
+9,Validation,"Watch for 20 minutes at half the traffic: queue depth, GPU memory on the L4s, response times at the 99th percentile",ML engineer,25m,8,Wed 2027-04-14 23:10,Wed 2027-04-14 23:35,
+10,Go / no-go,"Checkpoint 2: send all traffic to the G2 group, or stay at half and keep the T4 group running until the next window",Cutover lead,10m,9,Wed 2027-04-14 23:35,Wed 2027-04-14 23:45,
+11,Cutover,"Set the T4 group to drain and let its requests finish, so all new traffic goes to the G2 group",Platform engineer,15m,10,Wed 2027-04-14 23:45,Thu 2027-04-15 00:00,Set the T4 group back to full capacity in the backend service
+12,Cutover,"Turn on autoscaling for the G2 group with the limits from the load test, and switch off autoscaling on the T4 group",Platform engineer,15m,11,Thu 2027-04-15 00:00,Thu 2027-04-15 00:15,Restore the T4 group's autoscaling settings
+13,Validation,"Compare with the before pictures at full traffic: response times, errors, flagged share and cost per thousand images",ML engineer,30m,12,Thu 2027-04-15 00:15,Thu 2027-04-15 00:45,
+14,Validation,"Upload test photos through the marketplace app: an allowed item, a flagged one and one with text, and check each answer",Key users,20m,13,Thu 2027-04-15 00:45,Thu 2027-04-15 01:05,
+15,Hypercare,Lift the change freeze and tell the trust and safety team what changed,Release manager,10m,14,Thu 2027-04-15 01:05,Thu 2027-04-15 01:15,
+16,Hypercare,"Watch the service through the next day's upload peak, with the T4 group kept at 2 instances, detached but ready",ML engineer,2h,15,Thu 2027-04-15 01:15,Thu 2027-04-15 03:15,
+17,Hypercare,"After a week without a fault, delete the T4 group and its instance template, and update the quota and the capacity plan",Platform engineer,20m,16,Thu 2027-04-15 03:15,Thu 2027-04-15 03:35,
+18,Hypercare,"Check the T4 committed use discounts: when each ends and what spend it covered, and tell finance before the bill changes",Cloud cost analyst,20m,17,Thu 2027-04-15 03:35,Thu 2027-04-15 03:55,
+19,Hypercare,Write down what the move showed and book the window for the P4 video preview group; close the window,Cutover lead,15m,18,Thu 2027-04-15 03:55,Thu 2027-04-15 04:10,

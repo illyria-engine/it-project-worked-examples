@@ -1,0 +1,21 @@
+ID,Area,Test case,Tester,Result,Defect severity,Defect status,Note,Check
+TC-01,Issuing,A standard domestic invoice is created in the tool and accepted by KSeF with its number,Office manager,Pass,,,,OK
+TC-02,Issuing,An invoice with two VAT rates and a discount is accepted and the totals match,Office manager,Pass,,,,OK
+TC-03,Issuing,An invoice to a customer without a tax number is handled the way the accountant agreed,Accountant,Pass,,,,OK
+TC-04,Issuing,An invoice to a customer abroad is accepted and shows the right currency,Office manager,Pass,,,,OK
+TC-05,Sending,The customer receives a readable copy with a way to check it in KSeF,Office manager,Pass,,,,OK
+TC-06,Sending,An invoice rejected by KSeF shows the reason in the tool and is not counted as issued,Office manager,Fail,Medium,Open,The reason is shown only as a code,OK
+TC-07,Receiving,Purchase invoices issued to us in KSeF appear in the tool,Accountant,Pass,,,,OK
+TC-08,Receiving,A purchase invoice is matched to the supplier already in our records,Accountant,Pass,,,,OK
+TC-09,Corrections,A correcting invoice refers to the KSeF number of the invoice it corrects,Accountant,Pass,,,,OK
+TC-10,Corrections,"A cancelled sale is handled by a correction, not by deleting the invoice",Accountant,Pass,,,,OK
+TC-11,Offline,An invoice issued while KSeF is unreachable is sent automatically once it is back,Owner,Fail,High,Open,The invoice stayed in the tool marked as waiting,OK
+TC-12,Offline,An invoice issued while our internet is down follows the offline procedure the tool documents,Owner,Pass,,,,OK
+TC-13,Access,The owner has granted the office manager the right to issue invoices in KSeF,Owner,Pass,,,,OK
+TC-14,Access,The accountant's office can read our invoices with the access we granted,Accountant,Pass,,,,OK
+TC-15,Access,A former employee's access has been removed,Owner,Pass,,,,OK
+TC-16,Records,Every issued invoice is found by its KSeF number a week later,Office manager,Pass,,,,OK
+TC-17,Records,The monthly sales list matches the invoices in KSeF,Accountant,Pass,,,,OK
+TC-18,Customers,"Customer records hold the tax numbers KSeF needs, checked for the 20 largest customers",Office manager,Pass,,,,OK
+TC-19,Operations,Card and cash sales at the counter are invoiced the way the accountant agreed,Accountant,Pass,,,,OK
+TC-20,Operations,The first-day checklist names who checks that invoices are going out,Owner,Pass,,,,OK

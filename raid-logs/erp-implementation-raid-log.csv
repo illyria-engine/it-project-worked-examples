@@ -1,0 +1,22 @@
+ID,Type,Title,Owner,Likelihood,Impact,Rating,Status,Due / review,Response
+R-01,Risk,"Legacy data fails validation at load: duplicates, missing mandatory fields, codes that no longer exist",Data lead,4,5,20,Open,2027-02-12,Profile the data now; three trial loads with the error count falling to an agreed threshold; the business owns the cleansing
+R-03,Risk,"Key business users are not released from their day jobs for design, testing and training",Sponsor,4,4,16,Open,2027-01-22,Backfill agreed and funded per department before testing starts
+R-02,Risk,Scope grows through requests to make the new system work like the old one,Solution architect,4,4,16,Open,2027-01-29,Standard first: every gap goes to the design authority with a cost and a business owner
+R-04,Risk,"Interfaces to the bank, payroll and trading partners are late or never tested end to end",Integration lead,3,5,15,Monitoring,2027-03-05,An interface list with one owner each; end-to-end tests with the partners' real files
+R-05,Risk,The cutover does not fit the weekend,Cutover lead,3,5,15,Open,2027-03-26,Two timed dress rehearsals on full volumes; load history after go-live if the window is short
+R-07,Risk,Conflicts in the new access roles are found by audit after go-live,Security lead,3,4,12,Open,2027-03-05,Review the role design against the segregation-of-duties rules before UAT
+R-06,Risk,Reports the business runs every day are missing on day one,Reporting lead,3,4,12,Open,2027-03-12,"List the top reports per team; each is rebuilt, replaced or retired by a named owner"
+R-08,Risk,"Go-live lands on a period end, a peak trading week or the audit",Project manager,2,5,10,Monitoring,2027-02-26,A calendar of blocked dates agreed with finance and operations
+R-10,Risk,The implementation partner moves key consultants off the project,Vendor manager,3,3,9,Monitoring,2027-02-05,Named people in the contract; a handover period for any change
+R-09,Risk,"Users are trained too early, or on a build that then changes",Change lead,3,3,9,Open,2027-03-19,"Train in the last three weeks on the tested build, with exercises by role"
+A-01,Assumption,The business adopts the standard processes unless the design authority agrees a gap,Sponsor,,,,Open,2027-01-29,Confirm at the steering group and record it as a decision
+A-02,Assumption,"Only balances and open items migrate; history stays in the old system, read-only",Finance lead,,,,Open,2027-02-05,"Confirm with finance and audit, and agree how long the old system stays"
+A-04,Assumption,Test environments are refreshed with masked production data before each test cycle,Environment manager,,,,Open,2027-02-12,Refresh dates in the test plan; masking rules signed by the data protection lead
+A-03,Assumption,The old system stays available read-only for the agreed retention period,IT operations lead,,,,Open,2027-02-19,Confirm the licence and the hosting
+I-01,Issue,"The chart of accounts mapping is not signed off, which blocks the trial load",Finance lead,5,4,20,Open,2027-01-22,Escalated; decision at the next steering group
+I-02,Issue,No owner is named for customer master data,Sponsor,5,3,15,Open,2027-01-29,Sponsor names a data owner for each kind of master data
+I-03,Issue,The test environment is two builds behind development,Environment manager,4,3,12,Open,2027-01-25,"A weekly release into test, agreed with the partner"
+D-01,Dependency,The bank confirms the new payment file format and gives a test window,Treasury lead,,,,Open,2027-02-26,Test file sent; date requested
+D-02,Dependency,Network and label printers at the warehouses are upgraded before UAT,Infrastructure lead,,,,Open,2027-03-01,Order placed; site visits booked
+D-03,Dependency,The payroll provider delivers its interface change on its own release date,HR systems lead,,,,Open,2027-03-12,Date confirmed in writing; a manual file as fallback
+D-04,Dependency,The year-end audit finishes before the cutover freeze,Finance lead,,,,Monitoring,2027-03-19,Audit timetable shared with the project

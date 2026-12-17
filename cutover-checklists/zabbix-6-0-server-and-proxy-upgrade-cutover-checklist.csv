@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the upgrade was rehearsed on a copy of the production database and timed, the database version and the operating system meet the target release's requirements, last night's backups completed",Cutover lead,20m,Start,Sat 2027-02-06 08:00,Sat 2027-02-06 08:20,
+2,Preparation,Tell the on-call engineers and the service desk that monitoring will be blind during the window; agree who watches the most important services by hand,Service desk lead,10m,1,Sat 2027-02-06 08:20,Sat 2027-02-06 08:30,
+3,Preparation,"Record the before pictures: the number of hosts, items and triggers, the queue, the problems open now, and the time of the last value from each proxy",Monitoring engineer,20m,2,Sat 2027-02-06 08:30,Sat 2027-02-06 08:50,
+4,Preparation,"Export the templates, the media types and the alert actions as files, and copy the server, proxy and web interface configuration files and any custom scripts",Monitoring engineer,20m,3,Sat 2027-02-06 08:50,Sat 2027-02-06 09:10,
+5,Go / no-go,"Checkpoint 1, start the upgrade: rehearsal passed, backups good, every requirement of the target release met",Cutover lead,10m,4,Sat 2027-02-06 09:10,Sat 2027-02-06 09:20,
+6,Cutover,Stop the Zabbix server and the proxies; take a full backup of the database and check it can be listed,Database admin,40m,5,Sat 2027-02-06 09:20,Sat 2027-02-06 10:00,Start the old server and proxies again
+7,Cutover,Take a snapshot of the server and the web interface machines,Platform engineer,15m,6,Sat 2027-02-06 10:00,Sat 2027-02-06 10:15,
+8,Cutover,Install the new release of the server and the web interface packages; put back the configuration settings the new files replace,Monitoring engineer,30m,7,Sat 2027-02-06 10:15,Sat 2027-02-06 10:45,Return both machines to their snapshots
+9,Cutover,Start the server and let it upgrade the database; follow the server log until it says the database upgrade finished,Database admin,1h 30m,8,Sat 2027-02-06 10:45,Sat 2027-02-06 12:15,"Restore the database from the backup taken at the start, then return the machines to their snapshots"
+10,Cutover,"Upgrade the four proxies one by one, and their local databases where they keep one; start each and check it connects to the server",Monitoring engineer,1h,9,Sat 2027-02-06 12:15,Sat 2027-02-06 13:15,Reinstall the old proxy version from the saved packages and configuration
+11,Validation,"Compare with the before pictures: the same hosts, items and triggers, the queue going down, each proxy sending data",Monitoring engineer,25m,10,Sat 2027-02-06 13:15,Sat 2027-02-06 13:40,
+12,Validation,"Test the alert path end to end: raise a test problem on one host and check the email, the message and the ticket arrive",Service desk lead,20m,11,Sat 2027-02-06 13:40,Sat 2027-02-06 14:00,
+13,Validation,"Check the dashboards and the reports people use each morning, the custom scripts and the connection to the ticketing system",Key users,30m,12,Sat 2027-02-06 14:00,Sat 2027-02-06 14:30,
+14,Go / no-go,"Checkpoint 2: keep the new release, or go back to the backup and snapshots. Values collected after the upgrade are lost on the way back",Cutover lead,15m,13,Sat 2027-02-06 14:30,Sat 2027-02-06 14:45,
+15,Hypercare,Tell the on-call engineers and the service desk that monitoring is back; hand back the services watched by hand,Service desk lead,10m,14,Sat 2027-02-06 14:45,Sat 2027-02-06 14:55,
+16,Hypercare,"Watch the queue, the server's own health items and the database size for the first hours",Monitoring engineer,1h,15,Sat 2027-02-06 14:55,Sat 2027-02-06 15:55,
+17,Hypercare,"Update the agents on the hosts in batches over the next weeks, starting with the ones the release notes name",Monitoring engineer,15m,16,Sat 2027-02-06 15:55,Sat 2027-02-06 16:10,
+18,Hypercare,"Keep the snapshots and the database backup for the agreed days, then delete them; put the delete date in the calendar",Platform engineer,10m,17,Sat 2027-02-06 16:10,Sat 2027-02-06 16:20,
+19,Hypercare,"Update the inventory and the runbooks: the release, the date and what changed in the configuration",Monitoring engineer,20m,18,Sat 2027-02-06 16:20,Sat 2027-02-06 16:40,
+20,Hypercare,Hand over to the on-call engineer and close the window,Cutover lead,10m,19,Sat 2027-02-06 16:40,Sat 2027-02-06 16:50,

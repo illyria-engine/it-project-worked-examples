@@ -1,0 +1,19 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the new appliance arrived at the branch, claimed in the dashboard, on the agreed firmware, its settings cloned from the old one",Cutover lead,15m,Start,Tue 2027-03-09 18:30,Tue 2027-03-09 18:45,
+2,Preparation,"Record the before pictures: the uplink and the mobile backup, the VPN to head office, the wireless networks and their clients, and a card payment on each terminal",Network engineer,20m,1,Tue 2027-03-09 18:45,Tue 2027-03-09 19:05,
+3,Preparation,"Send the branch staff member the photo guide of which cable goes where, and agree the call time",Network engineer,10m,2,Tue 2027-03-09 19:05,Tue 2027-03-09 19:15,
+4,Preparation,Tell the store operations desk that this branch's tills and terminals may be offline for part of the evening after close,Service desk lead,10m,3,Tue 2027-03-09 19:15,Tue 2027-03-09 19:25,
+5,Go / no-go,"Checkpoint 1, start the swap: the branch closed, the last card payment settled, the staff member on the phone",Cutover lead,10m,4,Tue 2027-03-09 19:25,Tue 2027-03-09 19:35,
+6,Cutover,"Move the internet line, the mobile backup and the inside cables from the old appliance to the new one, one at a time, by the photo guide",Branch staff member,20m,5,Tue 2027-03-09 19:35,Tue 2027-03-09 19:55,Move every cable back to the old appliance by the same guide
+7,Cutover,Wait for the new appliance to come online in the dashboard and download its settings; check the uplink and the backup both show ready,Network engineer,15m,6,Tue 2027-03-09 19:55,Tue 2027-03-09 20:10,Cable the old appliance back in and put it back in the network
+8,Cutover,Check the VPN to head office comes up and the tills reach the store systems,Network engineer,15m,7,Tue 2027-03-09 20:10,Tue 2027-03-09 20:25,
+9,Cutover,"Check the staff and terminal wireless networks broadcast from the new appliance, and the old one's radio is off",Network engineer,10m,8,Tue 2027-03-09 20:25,Tue 2027-03-09 20:35,
+10,Validation,"Compare with the before pictures: uplink, backup, VPN, wireless clients rejoining",Network engineer,15m,9,Tue 2027-03-09 20:35,Tue 2027-03-09 20:50,
+11,Validation,Run a test card payment on each terminal and a test sale on each till,Branch staff member,20m,10,Tue 2027-03-09 20:50,Tue 2027-03-09 21:10,
+12,Validation,Unplug the internet line for two minutes and check traffic moves to the mobile backup and back,Branch staff member,10m,11,Tue 2027-03-09 21:10,Tue 2027-03-09 21:20,
+13,Go / no-go,"Checkpoint 2: keep the new appliance, or cable the old one back in before the branch opens",Cutover lead,10m,12,Tue 2027-03-09 21:20,Tue 2027-03-09 21:30,
+14,Hypercare,"Leave the old appliance boxed at the branch, labelled, until the next working day ends",Branch staff member,10m,13,Tue 2027-03-09 21:30,Tue 2027-03-09 21:40,
+15,Hypercare,Watch the dashboard's event log and the first payments when the branch opens; call the branch at ten,Network engineer,45m,14,Tue 2027-03-09 21:40,Tue 2027-03-09 22:25,
+16,Hypercare,"After a full trading day without a fault, unclaim the old appliance and have it sent back for recycling with a record of the wipe",Infrastructure lead,20m,15,Tue 2027-03-09 22:25,Tue 2027-03-09 22:45,
+17,Hypercare,"Update the inventory and the branch record with the new model, its serial number and its firmware",Network engineer,15m,16,Tue 2027-03-09 22:45,Tue 2027-03-09 23:00,
+18,Hypercare,Fix the photo guide with what this evening taught and book the next two branches; close the window,Cutover lead,15m,17,Tue 2027-03-09 23:00,Tue 2027-03-09 23:15,

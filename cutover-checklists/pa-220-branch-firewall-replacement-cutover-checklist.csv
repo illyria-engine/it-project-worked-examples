@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the new firewall shows connected on the management server with this branch's template, policies and VPN pushed, and the change approved",Cutover lead,15m,Start,Tue 2027-09-14 19:00,Tue 2027-09-14 19:15,
+2,Preparation,"Export the PA-220's running configuration and a tech support file, and save both with the change",Network engineer,15m,1,Tue 2027-09-14 19:15,Tue 2027-09-14 19:30,
+3,Preparation,"Save the before pictures: the VPN tunnel status, the routing table, the DHCP leases, and a test from a branch PC to the head office file server and the internet",Network engineer,20m,2,Tue 2027-09-14 19:30,Tue 2027-09-14 19:50,
+4,Preparation,"Check the office manager has the photo guide, the labelled cables and the new firewall on the desk, and that the out-of-band mobile router answers",Field technician,15m,3,Tue 2027-09-14 19:50,Tue 2027-09-14 20:05,
+5,Go / no-go,"Checkpoint 1: the configuration export saved, the before pictures taken, the remote way in tested, the office empty",Cutover lead,10m,4,Tue 2027-09-14 20:05,Tue 2027-09-14 20:15,
+6,Cutover,"Tell the office manager to label each cable on the PA-220 by port and unplug them, leaving the PA-220 powered on the shelf",Network engineer,15m,5,Tue 2027-09-14 20:15,Tue 2027-09-14 20:30,Plug each labelled cable back into the PA-220
+7,Cutover,"Plug the internet line, the office switch and the guest and printer networks into the new firewall's ports as the guide shows",Network engineer,15m,6,Tue 2027-09-14 20:30,Tue 2027-09-14 20:45,Move the cables back to the PA-220 by their labels
+8,Cutover,Check the new firewall gets its internet address and reaches the management server over the line,Network engineer,10m,7,Tue 2027-09-14 20:45,Tue 2027-09-14 20:55,Move the cables back to the PA-220
+9,Cutover,Bring up the VPN tunnel to head office and check its routes appear on both ends,Network engineer,15m,8,Tue 2027-09-14 20:55,Tue 2027-09-14 21:10,Disable the new tunnel at head office and move the cables back to the PA-220
+10,Cutover,"On the head office firewall, remove the old tunnel peer for this branch so the two do not compete",Firewall engineer,10m,9,Tue 2027-09-14 21:10,Tue 2027-09-14 21:20,Enable the old peer again
+11,Validation,"From a branch PC: open a file on the head office server, sign in to the accounting system, print to the branch printer and browse two outside sites",Office manager,20m,10,Tue 2027-09-14 21:20,Tue 2027-09-14 21:40,
+12,Validation,Join the guest wireless on a phone and check it reaches the internet and cannot reach the office network,Office manager,10m,11,Tue 2027-09-14 21:40,Tue 2027-09-14 21:50,
+13,Validation,Check the door entry panel reports to its server and a staff badge opens the door,Office manager,10m,12,Tue 2027-09-14 21:50,Tue 2027-09-14 22:00,
+14,Validation,"Compare the traffic and threat logs on the management server with the before pictures: same rules hit, no new denials",Firewall engineer,20m,13,Tue 2027-09-14 22:00,Tue 2027-09-14 22:20,
+15,Go / no-go,"Checkpoint 2: keep the new firewall for the morning or go back. The PA-220 stays on the shelf, unchanged, until the branch has run a full day",Cutover lead,10m,14,Tue 2027-09-14 22:20,Tue 2027-09-14 22:30,
+16,Hypercare,"Watch the VPN, the internet line and the first sign-ins at opening the next morning",Network engineer,1h,15,Tue 2027-09-14 22:30,Tue 2027-09-14 23:30,
+17,Hypercare,"After a full day, remove the PA-220 from the management server and wipe it to factory settings",Firewall engineer,20m,16,Tue 2027-09-14 23:30,Tue 2027-09-14 23:50,
+18,Hypercare,Ship the PA-220 to head office for recycling and update the asset register and the network diagram,Asset manager,15m,17,Tue 2027-09-14 23:50,Wed 2027-09-15 00:05,
+19,Hypercare,Add what the office manager found hard to the photo guide before the next branch,Cutover lead,15m,18,Wed 2027-09-15 00:05,Wed 2027-09-15 00:20,
+20,Hypercare,Close the change with the before and after pictures and tick the branch off the rollout list,Cutover lead,10m,19,Wed 2027-09-15 00:20,Wed 2027-09-15 00:30,

@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the pilot ran three weeks without missed alerts, every override is made again in the new group, the ticketing connector is installed and tested there",Cutover lead,15m,Start,Thu 2027-01-07 18:00,Thu 2027-01-07 18:15,
+2,Preparation,"Record the before pictures: servers with a healthy agent, open alerts by severity, alerts sent to tickets in the last week, the gateway servers and their certificates",Monitoring engineer,20m,1,Thu 2027-01-07 18:15,Thu 2027-01-07 18:35,
+3,Preparation,Freeze changes to management packs and overrides in the old group for the window and tell the service desk,Change manager,10m,2,Thu 2027-01-07 18:35,Thu 2027-01-07 18:45,
+4,Go / no-go,"Checkpoint 1, start wave 1: both groups healthy, the pilot servers clean, the rollback steps read through, the on-call engineers present",Cutover lead,10m,3,Thu 2027-01-07 18:45,Thu 2027-01-07 18:55,
+5,Cutover,Add the new management group to the agents of wave 1 (300 Windows servers) so each reports to both groups,Windows engineer,45m,4,Thu 2027-01-07 18:55,Thu 2027-01-07 19:40,Remove the new management group from those agents
+6,Cutover,Point the Linux servers of wave 1 at the new management servers with their run-as accounts and certificates,Linux engineer,40m,5,Thu 2027-01-07 19:40,Thu 2027-01-07 20:20,Remove them from the new group; the old group still monitors them
+7,Validation,Check that every wave 1 server sends a heartbeat to the new group and that the test alert from each server role becomes a ticket,Monitoring engineer,30m,6,Thu 2027-01-07 20:20,Thu 2027-01-07 20:50,
+8,Go / no-go,"Checkpoint 2: carry on with wave 2, or remove the new group from wave 1 and stop. The old group still monitors every server either way",Cutover lead,10m,7,Thu 2027-01-07 20:50,Thu 2027-01-07 21:00,
+9,Cutover,"Add the new management group to the agents of wave 2, including the servers behind the two gateway servers",Windows engineer,50m,8,Thu 2027-01-07 21:00,Thu 2027-01-07 21:50,Remove the new management group from those agents
+10,Cutover,Point the Linux servers of wave 2 at the new management servers,Linux engineer,30m,9,Thu 2027-01-07 21:50,Thu 2027-01-07 22:20,Remove them from the new group
+11,Validation,Compare the servers with a healthy agent in both groups; list every server missing from the new one and fix it or note it,Monitoring engineer,30m,10,Thu 2027-01-07 22:20,Thu 2027-01-07 22:50,
+12,Cutover,Switch the ticketing connector: turn it on in the new group and off in the old one,Service desk lead,20m,11,Thu 2027-01-07 22:50,Thu 2027-01-07 23:10,Turn the connector on in the old group again and off in the new one
+13,Cutover,Stop the old group's email and text notifications so nobody is paged twice,Monitoring engineer,10m,12,Thu 2027-01-07 23:10,Thu 2027-01-07 23:20,Turn the old group's notifications on again
+14,Validation,Raise one test alert per server role and check it reaches the right queue as one ticket,Service desk lead,25m,13,Thu 2027-01-07 23:20,Thu 2027-01-07 23:45,
+15,Validation,Check the dashboards and the scheduled reports the operations team uses each morning against the new data warehouse,Application owner,20m,14,Thu 2027-01-07 23:45,Fri 2027-01-08 00:05,
+16,Hypercare,"Tell the operations team and the service desk the work is done, which console to use, and that the old one is read only",Service desk lead,10m,15,Fri 2027-01-08 00:05,Fri 2027-01-08 00:15,
+17,Hypercare,"Watch heartbeat failures, alert volume and tickets through the next morning's peak",Monitoring engineer,3h,16,Fri 2027-01-08 00:15,Fri 2027-01-08 03:15,
+18,Hypercare,Compare the first day's alerts with the same day of last week and look at any role that went quiet,Monitoring engineer,30m,17,Fri 2027-01-08 03:15,Fri 2027-01-08 03:45,
+19,Hypercare,Update the server build scripts so new servers join only the new group,Windows engineer,20m,18,Fri 2027-01-08 03:45,Fri 2027-01-08 04:05,
+20,Hypercare,"Book the removal of the old group from every agent and the shutdown of its servers for two weeks later, hand over to on call and close the window",Cutover lead,10m,19,Fri 2027-01-08 04:05,Fri 2027-01-08 04:15,

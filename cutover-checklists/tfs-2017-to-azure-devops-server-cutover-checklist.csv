@@ -1,0 +1,21 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: both rehearsals passed, the readiness checks are clean, the new servers are patched, the build agents' new version is downloaded",Cutover lead,15m,Start,Sat 2027-01-02 08:00,Sat 2027-01-02 08:15,
+2,Preparation,"Record the before pictures: repositories, work items and pipelines per collection, the last build of each pipeline, the users and groups",Build engineer,20m,1,Sat 2027-01-02 08:15,Sat 2027-01-02 08:35,
+3,Preparation,Tell developers the server is closed until Monday and ask them to push their work,Delivery manager,10m,2,Sat 2027-01-02 08:35,Sat 2027-01-02 08:45,
+4,Go / no-go,"Checkpoint 1, close the old server: no build running, the rollback steps read through, the database administrator and the build engineer present",Cutover lead,10m,3,Sat 2027-01-02 08:45,Sat 2027-01-02 08:55,
+5,Cutover,Stop the old server's application tier and its build agents so nothing more is written,Build engineer,15m,4,Sat 2027-01-02 08:55,Sat 2027-01-02 09:10,Start the old application tier and its agents again
+6,Cutover,"Take full backups of the configuration database and both collection databases, and check each can be read",Database administrator,1h,5,Sat 2027-01-02 09:10,Sat 2027-01-02 10:10,
+7,Cutover,Restore the backups to the new SQL Server and check the sizes match,Database administrator,1h,6,Sat 2027-01-02 10:10,Sat 2027-01-02 11:10,
+8,Cutover,"Run the upgrade on the new application tier against the restored databases, keeping the service accounts agreed in the rehearsal",Build engineer,2h,7,Sat 2027-01-02 11:10,Sat 2027-01-02 13:10,Start the old server again; it still has its own databases
+9,Validation,Check the upgrade log has no errors and both collections are online,Build engineer,15m,8,Sat 2027-01-02 13:10,Sat 2027-01-02 13:25,
+10,Validation,"Compare repositories, work items, pipelines, users and groups per collection with the before pictures",Build engineer,30m,9,Sat 2027-01-02 13:25,Sat 2027-01-02 13:55,
+11,Go / no-go,"Checkpoint 2: move the alias and agents, or stop and start the old server again. Nothing outside the new servers has changed yet",Cutover lead,10m,10,Sat 2027-01-02 13:55,Sat 2027-01-02 14:05,
+12,Cutover,Point the DNS alias developers use at the new application tier and update the public address in its settings,Network engineer,20m,11,Sat 2027-01-02 14:05,Sat 2027-01-02 14:25,Point the alias back at the old server
+13,Cutover,Remove the old build agents and register the new agent version on each build server against the new server,Build engineer,1h,12,Sat 2027-01-02 14:25,Sat 2027-01-02 15:25,Register the agents with the old server again
+14,Validation,"Clone, push and open a pull request in one Git repository of each collection; check in to one older version-control repository",Key users,30m,13,Sat 2027-01-02 15:25,Sat 2027-01-02 15:55,
+15,Validation,Run the main pipeline of each product to a test environment and compare the result with its last build,Build engineer,1h,14,Sat 2027-01-02 15:55,Sat 2027-01-02 16:55,
+16,Validation,"Check the dashboards, queries and the board each team uses on Monday morning",Delivery manager,20m,15,Sat 2027-01-02 16:55,Sat 2027-01-02 17:15,
+17,Hypercare,"Tell developers the server is open, what changed and where to report problems",Delivery manager,10m,16,Sat 2027-01-02 17:15,Sat 2027-01-02 17:25,
+18,Hypercare,"Watch failed builds, sign-in errors and slow pages as the first developers try the server on Saturday evening",Build engineer,4h,17,Sat 2027-01-02 17:25,Sat 2027-01-02 21:25,
+19,Hypercare,Update the build server images and the onboarding guide for the new agent and address,Build engineer,30m,18,Sat 2027-01-02 21:25,Sat 2027-01-02 21:55,
+20,Hypercare,"Keep the old server switched off but intact for a month, book its removal and close the window",Cutover lead,10m,19,Sat 2027-01-02 21:55,Sat 2027-01-02 22:05,

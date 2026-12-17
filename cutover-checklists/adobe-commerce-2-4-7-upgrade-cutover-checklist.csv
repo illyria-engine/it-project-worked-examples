@@ -1,0 +1,20 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: staging passed the regression test, every extension has a version for 2.4.9, the servers meet its requirements, the upgrade was timed",Cutover lead,15m,Start,Sat 2027-11-20 22:00,Sat 2027-11-20 22:15,
+2,Preparation,"Freeze the catalogue, the prices and the customer group rules until the window closes, and pause the ERP price import",E-commerce manager,10m,1,Sat 2027-11-20 22:15,Sat 2027-11-20 22:25,
+3,Preparation,"Record the before pictures: order, customer and product counts, the last order number, the size of each index, and the time of three trade pages",Commerce developer,20m,2,Sat 2027-11-20 22:25,Sat 2027-11-20 22:45,
+4,Preparation,"Unpack the 2.4.9 release with its extensions into a new release folder on both web nodes, with the live configuration copied in",Commerce developer,30m,3,Sat 2027-11-20 22:45,Sat 2027-11-20 23:15,
+5,Go / no-go,"Checkpoint 1, start the upgrade: staging signed off, the new release in place on both nodes, the ERP team on call, the rollback steps read through",Cutover lead,10m,4,Sat 2027-11-20 23:15,Sat 2027-11-20 23:25,
+6,Cutover,"Put the store in maintenance mode, stop the cron jobs and the queue consumers, and check the last orders reached the ERP",Commerce developer,15m,5,Sat 2027-11-20 23:25,Sat 2027-11-20 23:40,Take the store out of maintenance mode and start the cron jobs and consumers on 2.4.7
+7,Cutover,Take a full database backup and a copy of the media folder; write down the file names and the time,Database administrator,30m,6,Sat 2027-11-20 23:40,Sun 2027-11-21 00:10,
+8,Cutover,Switch the live folder link on both web nodes to the new release,Commerce developer,10m,7,Sun 2027-11-21 00:10,Sun 2027-11-21 00:20,Switch the live folder link back to the 2.4.7 release
+9,Cutover,"Run the setup upgrade for the database changes, compile the code and deploy the static files",Commerce developer,1h,8,Sun 2027-11-21 00:20,Sun 2027-11-21 01:20,"Restore the database backup from task 7, then switch the folder link back"
+10,Cutover,Rebuild the search indexes and the other indexes; check each one reports ready,Commerce developer,40m,9,Sun 2027-11-21 01:20,Sun 2027-11-21 02:00,
+11,Validation,"Compare with the before pictures: the version in the admin, order, customer and product counts, index sizes and the three page times",Commerce developer,20m,10,Sun 2027-11-21 02:00,Sun 2027-11-21 02:20,
+12,Validation,"Run the test orders with the store still closed: two trade customer groups, a quote turned into an order, an account payment and a credit memo",Key users,45m,11,Sun 2027-11-21 02:20,Sun 2027-11-21 03:05,
+13,Validation,"Start the queue consumers and check the test orders and the credit memo reached the ERP, and a stock change came back",Integration lead,25m,12,Sun 2027-11-21 03:05,Sun 2027-11-21 03:30,Stop the consumers again before any rollback
+14,Go / no-go,"Checkpoint 2: open the store on 2.4.9, or restore the database backup and switch back to the 2.4.7 folder. Test orders placed after the upgrade are lost on the way back",Cutover lead,10m,13,Sun 2027-11-21 03:30,Sun 2027-11-21 03:40,
+15,Hypercare,"Take the store out of maintenance mode, start the cron jobs and the ERP price import, and place one real order end to end",Commerce developer,20m,14,Sun 2027-11-21 03:40,Sun 2027-11-21 04:00,
+16,Hypercare,Tell the sales team and the warehouse that the store is open and the freeze is over,Service desk lead,10m,15,Sun 2027-11-21 04:00,Sun 2027-11-21 04:10,
+17,Hypercare,"Watch errors, failed orders, the ERP queue and page times through Monday, the first full trading day",E-commerce manager,4h,16,Sun 2027-11-21 04:10,Sun 2027-11-21 08:10,
+18,Hypercare,"Update the inventory and the runbook: the version, the date, how long each step took, and keep the 2.4.7 folder until Friday",Platform engineer,15m,17,Sun 2027-11-21 08:10,Sun 2027-11-21 08:25,
+19,Hypercare,Hand over to the on-call engineer and close the window,Cutover lead,10m,18,Sun 2027-11-21 08:25,Sun 2027-11-21 08:35,

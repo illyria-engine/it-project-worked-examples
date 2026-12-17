@@ -1,0 +1,23 @@
+#,Phase,Task,Owner,Duration,After,Planned start,Planned end,Rollback
+1,Preparation,"Confirm the entry criteria: the move was rehearsed with full-size databases and timed, the application's maker supports the new version, the new instance is built and patched as in the rehearsal",Cutover lead,20m,Start,Fri 2027-09-17 19:00,Fri 2027-09-17 19:20,
+2,Preparation,Tell users and the service desk the outage has started; put monitoring into maintenance mode,Service desk lead,10m,1,Fri 2027-09-17 19:20,Fri 2027-09-17 19:30,Take monitoring out of maintenance mode
+3,Preparation,"Stop the applications and services that connect, and disable their sign-ins on the old instance so nothing reconnects",Application owner,20m,2,Fri 2027-09-17 19:30,Fri 2027-09-17 19:50,Enable the sign-ins and start the applications
+4,Preparation,Stop the scheduled jobs and the data feeds on the old instance,Database admin,15m,3,Fri 2027-09-17 19:50,Fri 2027-09-17 20:05,Start the jobs and the feeds
+5,Preparation,"Record the before pictures: row counts of the key tables, the control totals the business chose, database sizes, the time of the last transaction",Data lead,30m,4,Fri 2027-09-17 20:05,Fri 2027-09-17 20:35,
+6,Preparation,"Take the final backups with checksums, verify them, and set the old databases to read-only",Database admin,45m,5,Fri 2027-09-17 20:35,Fri 2027-09-17 21:20,Set the old databases back to read-write
+7,Go / no-go,"Checkpoint 1, start the move: no connections left on the old instance, final backups verified",Cutover lead,10m,6,Fri 2027-09-17 21:20,Fri 2027-09-17 21:30,
+8,Cutover,Restore the databases on the new instance and run an integrity check on each,Database admin,2h,7,Fri 2027-09-17 21:30,Fri 2027-09-17 23:30,Drop the restored copies; the old instance is untouched
+9,Cutover,"Bring over what lives outside the databases: sign-ins with their identifiers and passwords, scheduled jobs, linked servers, stored credentials, mail settings, server-level settings",Database admin,45m,8,Fri 2027-09-17 23:30,Sat 2027-09-18 00:15,
+10,Cutover,Fix database users that lost their sign-in; compare owners and permissions with the list from the old instance,Database admin,20m,9,Sat 2027-09-18 00:15,Sat 2027-09-18 00:35,
+11,Cutover,Set the compatibility level agreed in testing and refresh the statistics,Database admin,40m,10,Sat 2027-09-18 00:35,Sat 2027-09-18 01:15,
+12,Cutover,"Repoint the applications: move the alias or name they connect to, or change the connection settings",Application owner,30m,11,Sat 2027-09-18 01:15,Sat 2027-09-18 01:45,Point the alias or the settings back to the old instance
+13,Cutover,"Repoint reports, data loads and every other thing with a connection of its own",Integration lead,30m,11,Sat 2027-09-18 01:15,Sat 2027-09-18 01:45,
+14,Validation,"Reconcile to the before pictures: row counts, control totals, last transaction",Data lead,30m,13,Sat 2027-09-18 01:45,Sat 2027-09-18 02:15,
+15,Validation,"Technical checks: each job runs on demand, linked servers answer, mail sends, a backup runs to its new target",Database admin,30m,14,Sat 2027-09-18 02:15,Sat 2027-09-18 02:45,
+16,Validation,"Application smoke test: sign in, one read and one write per main function, the slowest known report",Key users,45m,14,Sat 2027-09-18 02:15,Sat 2027-09-18 03:00,
+17,Validation,Compare the response of the ten heaviest queries with the baseline taken on the old instance,Database admin,30m,15,Sat 2027-09-18 02:45,Sat 2027-09-18 03:15,
+18,Go / no-go,"Checkpoint 2: open to users or go back. After the first write on the new instance, going back means moving data again",Application owner,15m,17,Sat 2027-09-18 03:15,Sat 2027-09-18 03:30,
+19,Cutover,Enable the scheduled jobs and the feeds on the new instance and open the application to users,Database admin,20m,18,Sat 2027-09-18 03:30,Sat 2027-09-18 03:50,Stop the jobs and close the application again
+20,Hypercare,Take monitoring out of maintenance mode; tell users and the service desk,Service desk lead,10m,19,Sat 2027-09-18 03:50,Sat 2027-09-18 04:00,
+21,Hypercare,Leave the old instance read-only and reachable; set the date it is shut down and put it in the calendar,Database admin,5m,20,Sat 2027-09-18 04:00,Sat 2027-09-18 04:05,
+22,Hypercare,Review the slowest queries at the start of each working day in the first week,Database admin,15m,21,Sat 2027-09-18 04:05,Sat 2027-09-18 04:20,
